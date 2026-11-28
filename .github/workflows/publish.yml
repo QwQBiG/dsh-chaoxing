@@ -36,5 +36,15 @@ jobs:
       - name: Test before publishing anything
         run: npm test
 
+      # Refuse to run before the package exists. The first version had to be published by hand
+      # (npm will not attach a trusted publisher to a package that is not there yet), and a red run
+      # from an early tag push is pure noise.
+      - name: The package has to exist already
+        run: |
+          if ! npm view "$(node -p "require('./package.json').name")" version >/dev/null 2>&1; then
+            echo "::error::This package is not on npm yet. Publish the first version by hand — see docs/RELEASE.md, phase 1. Then configure the trusted publisher and re-run."
+            exit 1
+          fi
+
       - name: Publish
         run: npm publish --provenance --access public
