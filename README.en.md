@@ -205,6 +205,8 @@ The session lives in the browser profile (`~/.dsh/chaoxing/browser`, or `browser
 
 Layering and dependency direction: [docs/ARCHITECTURE.en.md](docs/ARCHITECTURE.en.md).
 
+Maintainer release steps: [docs/RELEASE.md](docs/RELEASE.md).
+
 ## Requirements and platforms
 
 | | |
