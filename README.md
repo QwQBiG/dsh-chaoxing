@@ -40,13 +40,35 @@ DSH 插件。答题用的是你正在对话的模型，不需要另外配 API ke
 
 ## 安装
 
+三种方式，从上往下推荐。
+
+**① 插件市场**——在 DSH Go 的插件市场里搜「学习通」或 `chaoxing`，选精确版本安装。（条目名 `dsh-chaoxing`，二进制和校验由市场做。）
+
+**② npm**——包名 `dsh-chaoxing`：
+
 ```
 plugin_manager
   action: install_bundle
-  target: D:\Projects\MyDsh\dsh-chaoxing
+  target: dsh-chaoxing@0.1.0
 ```
 
-装完立即生效：六个 `chaoxing_*` 工具和 `/chaoxing` 命令。改了插件脚本要 `set_bundle` 关一次再开一次才重载。
+`@0.1.0` 是精确版本；不带版本号会装 `latest`。装完立即生效：六个 `chaoxing_*` 工具和 `/chaoxing` 命令。改了插件源码要 `set_bundle` 关一次再开一次才重载。
+
+**③ 本地目录**——改代码时用：
+
+```
+plugin_manager
+  action: install_bundle
+  target: link:D:\Projects\MyDsh\dsh-chaoxing
+```
+
+### 装不上时
+
+| 报错 | 真正的原因 | 处理 |
+|---|---|---|
+| `EPERM ... rename '...dsh-chaoxing_tmp_...' -> '...dsh-chaoxing'` | 旧的安装条目还占着这个目录，常见于从本地 link 换成 npm / 市场安装 | 删掉 `<profile>\node_modules\dsh-chaoxing` 再重试。提示里的"修权限"是误导 |
+| 找不到 `pnpm.mjs` | 发行版把 `resources/runtime/primary-runtime/dependencies` 清空了 | 见下面折叠段 |
+| 装完工具没出现 | 插件装了但没启用，或本会话没重载 | `set_bundle` 关一次再开一次；仍没有就 `plugin_manager list_plugins` 看有没有 `dsh-chaoxing` |
 
 <details>
 <summary>如果 <code>install_bundle</code> 报 pnpm 缺失</summary>
