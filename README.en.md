@@ -40,12 +40,12 @@ Day to day it is one sentence:
 
 ## Install
 
-**1. GitHub Release (works today)** — download the [0.1.0 tarball](https://github.com/QwQBiG/dsh-chaoxing/releases/tag/0.1.0), then:
+**1. GitHub Release (works today)** — download the [0.2.0 tarball](https://github.com/QwQBiG/dsh-chaoxing/releases/tag/0.2.0), then:
 
 ```
 plugin_manager
   action: install_bundle
-  target: file:<full path to the download>\dsh-chaoxing-0.1.0.tgz
+  target: file:<full path to the download>\dsh-chaoxing-0.2.0.tgz
 ```
 
 **2. npm** — package `dsh-chaoxing`, available once the first version is published:
@@ -53,7 +53,7 @@ plugin_manager
 ```
 plugin_manager
   action: install_bundle
-  target: dsh-chaoxing@0.1.0
+  target: dsh-chaoxing@0.2.0
 ```
 
 **3. Plugin market** — once the DSH Go market lists it, search “学习通” or `chaoxing`.
@@ -228,8 +228,8 @@ macOS and Linux browser paths are covered by tests but have not been exercised e
 ## Development
 
 ```powershell
-npm test          # pure logic + config surface + layering guards, 76 tests, no browser
-npm run test:e2e  # browser regression, 23 tests, local fixture, dedicated port and temp profile
+npm test          # pure logic + config surface + layering guards, 87 tests, no browser
+npm run test:e2e  # browser regression, 25 tests, local fixture, dedicated port and temp profile
 npm run probe     # one manual read → fill → verify run, prints JSON
 ```
 

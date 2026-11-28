@@ -40,12 +40,12 @@ DSH 插件。答题用的是你正在对话的模型，不需要另外配 API ke
 
 ## 安装
 
-**① GitHub Release（现在就能装）**——下载 [0.1.0 的 tgz](https://github.com/QwQBiG/dsh-chaoxing/releases/tag/0.1.0)，然后：
+**① GitHub Release（现在就能装）**——下载 [0.2.0 的 tgz](https://github.com/QwQBiG/dsh-chaoxing/releases/tag/0.2.0)，然后：
 
 ```
 plugin_manager
   action: install_bundle
-  target: file:<你下载的完整路径>\dsh-chaoxing-0.1.0.tgz
+  target: file:<你下载的完整路径>\dsh-chaoxing-0.2.0.tgz
 ```
 
 **② npm**——包名 `dsh-chaoxing`，首版发布后会出现在这里：
@@ -53,7 +53,7 @@ plugin_manager
 ```
 plugin_manager
   action: install_bundle
-  target: dsh-chaoxing@0.1.0
+  target: dsh-chaoxing@0.2.0
 ```
 
 **③ 插件市场**——DSH Go 市场收录之后，在市场里搜「学习通」或 `chaoxing` 即可。
@@ -228,8 +228,8 @@ macOS / Linux 的浏览器路径已有测试覆盖，但没在真机上跑过完
 ## 开发
 
 ```powershell
-npm test          # 纯函数 + 配置面 + 分层守卫，76 项，不需要浏览器
-npm run test:e2e  # 浏览器回归，23 项，起本地 fixture，独立端口 + 临时 profile
+npm test          # 纯函数 + 配置面 + 分层守卫，87 项，不需要浏览器
+npm run test:e2e  # 浏览器回归，25 项，起本地 fixture，独立端口 + 临时 profile
 npm run probe     # 手工跑一遍 读→填→校验，打 JSON 报告
 ```
 
