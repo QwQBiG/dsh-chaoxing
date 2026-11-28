@@ -40,11 +40,15 @@ Day to day it is one sentence:
 
 ## Install
 
-Three routes, best first.
+**1. GitHub Release (works today)** — download the [0.1.0 tarball](https://github.com/QwQBiG/dsh-chaoxing/releases/tag/0.1.0), then:
 
-**1. Plugin market** — search “学习通” or `chaoxing` in the DSH Go market and install an exact version. The entry is named `dsh-chaoxing`; the market does the tarball and integrity checks.
+```
+plugin_manager
+  action: install_bundle
+  target: file:<full path to the download>\dsh-chaoxing-0.1.0.tgz
+```
 
-**2. npm** — package `dsh-chaoxing`:
+**2. npm** — package `dsh-chaoxing`, available once the first version is published:
 
 ```
 plugin_manager
@@ -52,15 +56,17 @@ plugin_manager
   target: dsh-chaoxing@0.1.0
 ```
 
-`@0.1.0` is the exact version; omit it to take `latest`. Takes effect immediately: six `chaoxing_*` tools and the `/chaoxing` command. After you edit the plugin's own source, toggle `set_bundle` off and on to reload.
+**3. Plugin market** — once the DSH Go market lists it, search “学习通” or `chaoxing`.
 
-**3. Local directory** — for development:
+**4. Local directory** — for development:
 
 ```
 plugin_manager
   action: install_bundle
   target: link:D:\Projects\MyDsh\dsh-chaoxing
 ```
+
+Takes effect immediately: six `chaoxing_*` tools and the `/chaoxing` command. After you edit the plugin's own source, toggle `set_bundle` off and on to reload.
 
 ### When the install fails
 

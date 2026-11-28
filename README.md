@@ -40,11 +40,15 @@ DSH 插件。答题用的是你正在对话的模型，不需要另外配 API ke
 
 ## 安装
 
-三种方式，从上往下推荐。
+**① GitHub Release（现在就能装）**——下载 [0.1.0 的 tgz](https://github.com/QwQBiG/dsh-chaoxing/releases/tag/0.1.0)，然后：
 
-**① 插件市场**——在 DSH Go 的插件市场里搜「学习通」或 `chaoxing`，选精确版本安装。（条目名 `dsh-chaoxing`，二进制和校验由市场做。）
+```
+plugin_manager
+  action: install_bundle
+  target: file:<你下载的完整路径>\dsh-chaoxing-0.1.0.tgz
+```
 
-**② npm**——包名 `dsh-chaoxing`：
+**② npm**——包名 `dsh-chaoxing`，首版发布后会出现在这里：
 
 ```
 plugin_manager
@@ -52,15 +56,17 @@ plugin_manager
   target: dsh-chaoxing@0.1.0
 ```
 
-`@0.1.0` 是精确版本；不带版本号会装 `latest`。装完立即生效：六个 `chaoxing_*` 工具和 `/chaoxing` 命令。改了插件源码要 `set_bundle` 关一次再开一次才重载。
+**③ 插件市场**——DSH Go 市场收录之后，在市场里搜「学习通」或 `chaoxing` 即可。
 
-**③ 本地目录**——改代码时用：
+**④ 本地目录**——改代码时用：
 
 ```
 plugin_manager
   action: install_bundle
   target: link:D:\Projects\MyDsh\dsh-chaoxing
 ```
+
+装完立即生效：六个 `chaoxing_*` 工具和 `/chaoxing` 命令。改了插件源码要 `set_bundle` 关一次再开一次才重载。
 
 ### 装不上时
 
