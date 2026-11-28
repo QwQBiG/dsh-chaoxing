@@ -135,7 +135,19 @@ export function apply(ctx, rawConfig = {}) {
         url: { type: 'string', description: '没挂页面时是空字符串。' },
         login: { type: 'string' },
         attached: { type: 'boolean' },
-        pages: { type: 'array', items: { type: 'string' } },
+        pages: {
+          type: 'array',
+          description: '打开的页面；attached 为 true 的那个就是当前正在驱动的。',
+          items: {
+            type: 'object',
+            additionalProperties: true,
+            properties: {
+              url: { type: 'string' },
+              title: { type: 'string' },
+              attached: { type: 'boolean' },
+            },
+          },
+        },
       },
     },
     statusReport,
