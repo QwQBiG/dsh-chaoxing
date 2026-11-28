@@ -241,7 +241,7 @@ npm run test:e2e
 - Selectors track the platform: Chaoxing has three generations of pages (`mooc2-ans` / `mooc-ans` / the old `mycourse`), and a redesign may need extractor fixes. The `frames` field in `chaoxing_read` tells you which frame actually matched.
 - Image and formula questions: `<img>` sources are returned as URLs, not fetched; the model has to look at them.
 - Essays: fillable, but the real page's rich-text editor (`contenteditable`) is not covered end to end — only `input`/`textarea` are.
-- Type code `7` (some physics problems) is not in the known table yet and is treated as a text question.
+- Type codes 0–7 are all recognised: single, multiple, blank, judge, essay, glossary, discussion, calculation. 5–7 are long answers — validated as free text, and by project policy not typed into the page.
 - The desktop client (`cxstudy.exe`) is not supported; web pages only.
 - The sign-in lives in the browser profile; if it drops, scan again.
 
