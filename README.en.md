@@ -1,5 +1,7 @@
 # dsh-chaoxing · Chaoxing assignment filler
 
+[![test](https://github.com/QwQBiG/dsh-chaoxing/actions/workflows/test.yml/badge.svg)](https://github.com/QwQBiG/dsh-chaoxing/actions/workflows/test.yml)
+
 [中文](README.md) ｜ **English**
 
 Opens a Chaoxing (Xuexitong) assignment page, reads every question, answers them, clicks the options and fills the blanks — then **stops right before Submit** so you decide whether to hand it in.
