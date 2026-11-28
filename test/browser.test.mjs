@@ -11,23 +11,23 @@ const fsWith = (...paths) => (candidate) => paths.includes(candidate)
 
 test('the configured channel decides which family wins', () => {
   const both = fsWith(EDGE, CHROME)
-  assert.equal(resolveBrowserExe({ browser: 'auto', exists: both }), EDGE)
-  assert.equal(resolveBrowserExe({ browser: 'edge', exists: both }), EDGE)
-  assert.equal(resolveBrowserExe({ browser: 'chrome', exists: both }), CHROME)
-  assert.equal(resolveBrowserExe({ exists: both }), EDGE, 'no channel means auto')
+  assert.equal(resolveBrowserExe({ platform: 'win32', browser: 'auto', exists: both }), EDGE)
+  assert.equal(resolveBrowserExe({ platform: 'win32', browser: 'edge', exists: both }), EDGE)
+  assert.equal(resolveBrowserExe({ platform: 'win32', browser: 'chrome', exists: both }), CHROME)
+  assert.equal(resolveBrowserExe({ platform: 'win32', exists: both }), EDGE, 'no channel means auto')
 })
 
 test('an explicit chrome request never silently launches Edge', () => {
-  assert.equal(resolveBrowserExe({ browser: 'chrome', exists: fsWith(EDGE) }), null)
-  assert.equal(resolveBrowserExe({ browser: 'edge', exists: fsWith(CHROME) }), null)
-  assert.equal(resolveBrowserExe({ browser: 'auto', exists: fsWith(CHROME) }), CHROME)
+  assert.equal(resolveBrowserExe({ platform: 'win32', browser: 'chrome', exists: fsWith(EDGE) }), null)
+  assert.equal(resolveBrowserExe({ platform: 'win32', browser: 'edge', exists: fsWith(CHROME) }), null)
+  assert.equal(resolveBrowserExe({ platform: 'win32', browser: 'auto', exists: fsWith(CHROME) }), CHROME)
 })
 
 test('an explicit path wins over the channel, and a stale path falls through', () => {
   const custom = 'D:/custom/my-browser.exe'
-  assert.equal(resolveBrowserExe({ exe: custom, browser: 'chrome', exists: fsWith(custom) }), custom)
-  assert.equal(resolveBrowserExe({ exe: 'D:/gone/my-browser.exe', browser: 'auto', exists: fsWith(EDGE) }), EDGE)
-  assert.equal(resolveBrowserExe({ exe: 'D:/gone/my-browser.exe', browser: 'chrome', exists: fsWith(EDGE, CHROME) }), CHROME)
+  assert.equal(resolveBrowserExe({ platform: 'win32', exe: custom, browser: 'chrome', exists: fsWith(custom) }), custom)
+  assert.equal(resolveBrowserExe({ platform: 'win32', exe: 'D:/gone/my-browser.exe', browser: 'auto', exists: fsWith(EDGE) }), EDGE)
+  assert.equal(resolveBrowserExe({ platform: 'win32', exe: 'D:/gone/my-browser.exe', browser: 'chrome', exists: fsWith(EDGE, CHROME) }), CHROME)
 })
 
 test('chrome keeps its own profile directory so the Edge sign-in survives', () => {

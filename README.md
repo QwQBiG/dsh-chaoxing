@@ -1,5 +1,7 @@
 # dsh-chaoxing · 学习通答题填充
 
+[![test](https://github.com/QwQBiG/dsh-chaoxing/actions/workflows/test.yml/badge.svg)](https://github.com/QwQBiG/dsh-chaoxing/actions/workflows/test.yml)
+
 **中文** ｜ [English](README.en.md)
 
 打开一页学习通作业，读完全部题目，把答案点好、填好，**停在「提交」前面**让你自己决定交不交。
