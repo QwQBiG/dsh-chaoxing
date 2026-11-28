@@ -1,0 +1,35 @@
+{
+  "name": "dsh-chaoxing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reads a whole Chaoxing (Xuexitong) assignment, answers it, fills the options and blanks, then stops before Submit.",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "tools",
+    "fixtures",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:e2e": "node --test --test-concurrency=1 --test-timeout=120000 test/e2e/*.test.mjs",
+    "probe": "node tools/probe.mjs"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

@@ -1,0 +1,76 @@
+name: 🐞 Bug report / 问题反馈
+description: 行为不对、报错、页面读不出来、点击没落地
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        先用一句话说结论，再补细节。中英文都可以。
+        Bug report in Chinese or English — lead with the one-line conclusion.
+
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 一句话说结论，再写实际看到的东西。
+      placeholder: |
+        chaoxing_read 读到 25 题，但第 3 题选项是空的。
+        期望：4 个选项。
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 越短越好；能给 URL（脱敏）最好。
+      placeholder: |
+        1. 打开 <作业页 URL>
+        2. 调 chaoxing_read
+        3. 看第 3 题
+    validations:
+      required: true
+
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 卡在哪个阶段
+      options:
+        - read（读题）
+        - fill（点击/填写）
+        - check（回读）
+        - status / open（浏览器/登录）
+        - glyphs（字体加密）
+        - 安装 / 加载插件
+        - 其它
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 插件版本 + DSH 版本 + 系统 + 浏览器
+      placeholder: dsh-chaoxing 0.1.0 · DSH x.y.z · Windows 11 · Edge 158
+    validations:
+      required: true
+
+  - type: textarea
+    id: output
+    attributes:
+      label: 工具返回的原文
+      description: |
+        把 `chaoxing_*` 的返回贴进来（脱敏）。有 `verdict` / `issues` 的，原样贴。
+        Paste the raw tool output; keep `verdict` and `issues` intact.
+      render: text
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我贴的内容里没有自己的账号、姓名、学号等个人信息
+          required: true

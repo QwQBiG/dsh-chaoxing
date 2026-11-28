@@ -1,0 +1,52 @@
+name: 💡 Feature request / 功能建议
+description: 想让它多做一件事，或者换个做法
+title: "[feat] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        写清"现在怎么不行"比"加个功能"有用得多。
+        Describe the gap, not just the feature.
+
+  - type: textarea
+    id: gap
+    attributes:
+      label: 现在哪里不够
+      description: 具体场景 + 现在得怎么绕。
+      placeholder: |
+        每次填空都要自己判断该不该打字。希望它能按字数自动分流。
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你希望它怎么做
+      description: 一句话说清期望行为；有替代方案也写上。
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及哪块
+      options:
+        - 读题 / 抽取
+        - 答案与格式
+        - 点击 / 填写
+        - 校验 / 闸门
+        - 字体加密
+        - 设置项
+        - 文档
+        - 其它
+    validations:
+      required: true
+
+  - type: textarea
+    id: cost
+    attributes:
+      label: 你觉得代价是什么（可选）
+      description: 会不会让默认流程变慢、变吵、变复杂？有没有更小的做法？
+    validations:
+      required: false

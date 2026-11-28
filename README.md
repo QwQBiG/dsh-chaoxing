@@ -1,0 +1,216 @@
+# dsh-chaoxing · 学习通答题填充
+
+**中文** ｜ [English](README.en.md)
+
+打开一页学习通作业，读完全部题目，把答案点好、填好，**停在「提交」前面**让你自己决定交不交。
+
+DSH 插件。答题用的是你正在对话的模型，不需要另外配 API key；读数是真读数，点击是真点击，回读比对的是页面自己的状态。
+
+---
+
+## 它做什么
+
+| | |
+|---|---|
+| **读** | 一页 25 题一次读完：题干、选项、每题现在选的是什么、一道题几个空 |
+| **答** | 用当前会话的模型答，不需要额外 key |
+| **填** | 真的点、真的输入，不是改网页假装 |
+| **查** | 填完自己回读；对不上就指出是哪一题、期望什么、页面是什么 |
+
+## 它不做什么
+
+- **不点「提交」，不点「暂时保存」。** 插件里根本没有这两个按钮的代码路径，它们只以 `present (left untouched)` 的形式出现在返回值里。
+- **不绕过验证码、不做人脸/活体核验。** 遇到就停，报告停在一步。
+- **不替你决定有争议的答案。** 拿不准的题单独列出来，把两种口径都写给你。
+- 不代刷课、不刷观看时长、不改成绩。
+
+## 三步上手
+
+1. **装**：见下面「安装」。
+2. **读**：让模型调 `chaoxing_read`。第一次会自动开一个浏览器窗口，在里面登录一次学习通，之后登录态一直留着。
+3. **填**：让模型调 `chaoxing_fill`。逐题点选项、填文字，然后回读确认。
+
+没有别的步骤。所有配置都有默认值，不配也能用。
+
+日常就一句话：
+
+> 打开这张卷子把题都做了，不要提交：`<url>`
+
+## 安装
+
+```
+plugin_manager
+  action: install_bundle
+  target: D:\Projects\MyDsh\dsh-chaoxing
+```
+
+装完立即生效：六个 `chaoxing_*` 工具和 `/chaoxing` 命令。改了插件脚本要 `set_bundle` 关一次再开一次才重载。
+
+<details>
+<summary>如果 <code>install_bundle</code> 报 pnpm 缺失</summary>
+
+有些发行版把 `resources/runtime/primary-runtime/dependencies` 清空了，`install_bundle` 会因为找不到 `pnpm.mjs` 失败。这时手工 link（等价于 pnpm 的 `link:` 依赖）：
+
+```powershell
+$p = "$env:USERPROFILE\.dsh\profiles\desktop"   # 换成你的 profile
+Copy-Item "$p\package.json" "$p\package.json.bak"
+# package.json 加两处：
+#   dependencies: "dsh-chaoxing": "link:D:/Projects/MyDsh/dsh-chaoxing"
+#   dsh.profile.bundles 末尾追加 "dsh-chaoxing"
+New-Item -ItemType Junction -Path "$p\node_modules\dsh-chaoxing" `
+  -Target "D:\Projects\MyDsh\dsh-chaoxing"
+```
+
+重启 DSH 生效。卸载就删掉联接和 `package.json` 里那两处。
+
+</details>
+
+## 工具
+
+只记两个就够：**`chaoxing_read` 读题，`chaoxing_fill` 落地**。其余是排查用的可选步骤。
+
+| 工具 | 作用 |
+|---|---|
+| `chaoxing_read` | 读全页题目（题干、选项、当前已选、qid）。第一次调用会自动把浏览器拉起来 |
+| `chaoxing_fill` | 逐题点选项/填文字 + 回读确认。**不点提交**，也不点暂时保存 |
+| `chaoxing_status` | 可选：浏览器/页面/登录状态 |
+| `chaoxing_open` | 可选：换页面，或第一次扫码登录 |
+| `chaoxing_glyphs` | 可选：字体加密时回来填「字形 → 字符」 |
+| `chaoxing_check` | 可选：独立回读，报每题有没有答案 |
+
+`/chaoxing` 命令是不经过模型的自查入口：
+
+```
+/chaoxing                 浏览器在不在、当前页、登录态、开着几个标签
+/chaoxing open <url>       导航过去，并告诉你登没登录
+/chaoxing read             读一次，报题量和题型分布
+/chaoxing check            每题有没有答案
+/chaoxing stop             断开调试连接（浏览器窗口保留，登录态保留）
+```
+
+## 两遍：第一遍快，第二遍准（可选）
+
+**第一遍不求证**——一次答完，低置信度的题只在结果里标一行，不额外花时间。
+
+想更稳就做第二遍，只针对那几题：自己去查依据（搜规范、写几行代码让编译器验证、翻课程材料都行），查完只对这几题再调一次：
+
+```
+chaoxing_fill { answers: [ {qid: "…", answer: "…", confidence: 0.95} ],
+                allowBlank: true, check: "readback" }
+```
+
+其他题一次都不点；`strict` 在这里会拒绝（它要求整页都有答案）。查不出结果就保留第一遍的答案，把分歧写清楚。
+
+## 大题与填空
+
+- **填空（短、纯文本）**：直接填，包括 `-13/64`、`2πr²` 这类能打出来的表达式。
+- **简答 / 论述 / 编程 / 物理大题**：不在页面上打字。正文放在对话里，配上手写方案（见下）。
+- 判不准就按大题处理——先给人看。
+
+手写这步不在插件里做：本仓库没有生图能力。正文拿去 ChatGPT / Gemini / Claude 里用 [handwrite-page](https://github.com/QwQBiG/skills/blob/main/skills/handwrite-page/SKILL.md) 生成手写页，或者自己誊写。
+
+## 三条硬规矩
+
+1. **闸门在点击之前跑完**：qid 不在页面上、答案格式非法、题型不符 → 整批拒绝，**0 次点击**。
+2. **字体只要有字形没识别出来，就返回原文 + sprite 图片，不做半解码**。半解码的文本会让模型照着乱码答。
+3. **多选题先读当前值，只点差集**，不会把已选项取消掉。
+
+## 设置
+
+全部参数都在 **设置 → 插件 → dsh-chaoxing** 的表单里，改完即生效（脚本改动才要重新加载插件）。
+
+| 参数 | 默认 | 作用 |
+|---|---|---|
+| `edgePort` | `9411` | 调试端口。插件自己起的浏览器用它 |
+| `browser` | `auto` | `auto` 先找 Edge 再找 Chrome；`edge` / `chrome` 只认那一个 |
+| `browserExe` | 空 | 写死可执行文件路径，优先于 `browser` |
+| `edgeExe` | 空 | 旧字段，等价 `browserExe`，保留兼容 |
+| `userDataDir` | 空 | 浏览器配置目录；留空时 Edge 用 `~/.dsh/chaoxing/browser`，Chrome 用 `browser-chrome` |
+| `headless` | `false` | 无头模式。首次登录必须关掉，否则看不到窗口 |
+| `attachTimeoutMs` | `15000` | 连 DevTools 的等待上限。超时报错而不是卡死 |
+| `decodeGlyphs` | `true` | 自动解析字体加密的乱码文字并导出字形图 |
+| `dataDir` | 空 | 字形缓存和字形图目录，留空用 `~/.dsh/chaoxing` |
+| `checkMode` | `readback` | 默认校验强度：`none` / `readback` / `strict` |
+| `minConfidence` | `0.75` | 低于这个置信度的题只报警告，不拦截 |
+| `allowBlank` | `false` | 允许有题没答案也照样填 |
+| `clickDelayMs` | `60` | 两次点击的间隔，页面卡就调大 |
+| `settleMs` | `350` | 填完到回读之间的等待 |
+| `maxQuestions` | `200` | 单页题目上限，超过直接拒绝 |
+
+单次调用还能覆盖：`chaoxing_read {includeGlyphs}`、`chaoxing_fill {check, allowBlank, minConfidence, dryRun}`。
+
+### 用哪个浏览器
+
+| 值 | 行为 | 配置目录 |
+|---|---|---|
+| `auto`（默认） | 先找 Edge，找不到再找 Chrome | `~/.dsh/chaoxing/browser` |
+| `edge` | 只用 Edge，找不到就报错，不会偷偷换成 Chrome | `~/.dsh/chaoxing/browser` |
+| `chrome` | 只用 Chrome，找不到就报错 | `~/.dsh/chaoxing/browser-chrome` |
+
+Chrome 用独立目录，**登录态和 Edge 分开**：切到 Chrome 要单独扫码一次，切回 Edge 原来的登录还在。
+
+一个端口只能被一个浏览器占。配置写 `chrome` 但端口已被 Edge 占着时，`chaoxing_status` 第一行会写明，避免以为在用 Chrome 其实在点 Edge。
+
+也可以直接写 `cordis.patch.yml`：
+
+```yaml
+- id: chaoxing
+  config:
+    checkMode: strict
+    minConfidence: 0.8
+    browser: chrome
+```
+
+## 原理（可以不看）
+
+- **题目藏在三层 iframe 里**（`studentstudy → knowledge/cards → work/index.html → doHomeWorkNew`），其中一层跨域。插件遍历所有执行上下文，每帧跑同一个抽取器，按 `qid` 合并去重。
+- **字体反爬**（`font-cxsecret`）：DOM 里是假字符，靠内嵌字体渲染成正确字形。插件把字形渲到 canvas、算形状签名、查本地缓存；未命中的拼成一张 sprite PNG 交给模型读一次，读完按签名永久缓存。不维护两万字对照表，越用越准。
+- **回读比的是页面自己的状态**，不是「我刚才点过了」：看选中类、hidden 输入框的值、多选集合排序后是否一致。
+
+分层与依赖方向见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
+
+## 依赖与平台
+
+| | |
+|---|---|
+| DSH | 桌面版（Electron），宿主提供 `tools` / `commands` 服务 |
+| 浏览器 | Windows 上 Edge 或 Chrome；macOS 走 `/Applications/*.app`；Linux 走 `/usr/bin`、`/snap/bin` |
+| Node | **22.13+**（用到全局 `WebSocket`） |
+| 其它 | 运行时零依赖：不装 npm 包、不装 Python 包 |
+
+macOS / Linux 的浏览器路径已有测试覆盖，但没在真机上跑过完整流程，见 [issues](https://github.com/QwQBiG/dsh-chaoxing/issues)。
+
+## 开发
+
+```powershell
+npm test          # 纯函数 + 配置面 + 分层守卫，76 项，不需要浏览器
+npm run test:e2e  # 浏览器回归，23 项，起本地 fixture，独立端口 + 临时 profile
+npm run probe     # 手工跑一遍 读→填→校验，打 JSON 报告
+```
+
+`fixtures/quiz.html` 复刻了四种题型的真实 DOM 结构与 `addChoice` / `addMultipleChoice` 行为；`fixtures/fonts.html` 复刻了 `style#cxSecretStyle` + `font-cxsecret` 的字体加载方式。两个都是合成样本，不含任何平台内容。
+
+平台改版后：
+
+```powershell
+node tools/inspect.mjs --url "<出问题的页面>" --q 0
+node tools/capture-fixture.mjs --url "<同一页面>" --out fixtures/paper.html
+npm run test:e2e
+```
+
+## 已知限制
+
+- 选择器跟平台改版：学习通有三代页面（`mooc2-ans` / `mooc-ans` / 老 `mycourse`），换版后抽取器可能要跟着修。`chaoxing_read` 的 `frames` 字段会告诉你是哪一帧读到的。
+- 图片题、公式题：题干里的 `<img>` 只回传 URL，不去取内容；这类题要模型自己看图。
+- 主观题（简答/论述）：能填，但真实页面里的富文本编辑器（`contenteditable`）没有端到端验证过，只在 fixture 上验过 `input`/`textarea`。
+- 题型码 `7`（部分物理大题）不在已知表里，目前按文本题兜底。
+- 桌面客户端（`cxstudy.exe`）里打开的节点不支持，只支持网页版。
+- 登录态存在浏览器配置目录里，掉登录就重扫一次。
+
+## 免责声明
+
+自用工具，只在你自己的账号、你有权处理的课程上用。填错的答案进了成绩通常撤不回来——每次提交前都自己看一眼。
+
+## License
+
+[MIT](LICENSE)

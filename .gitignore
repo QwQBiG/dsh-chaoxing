@@ -1,0 +1,10 @@
+node_modules/
+tmp-inspect/
+tmp-glyph/
+out/
+runs/
+questions.json
+chrome-questions.json
+answers.json
+shot*.png
+*.local.json

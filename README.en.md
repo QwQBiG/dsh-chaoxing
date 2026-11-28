@@ -1,0 +1,216 @@
+# dsh-chaoxing · Chaoxing assignment filler
+
+[中文](README.md) ｜ **English**
+
+Opens a Chaoxing (Xuexitong) assignment page, reads every question, answers them, clicks the options and fills the blanks — then **stops right before Submit** so you decide whether to hand it in.
+
+A DSH plugin. Answers come from the model you are already talking to, so there is no extra API key. The reads are real reads, the clicks are real clicks, and the verification compares against what the page itself reports.
+
+---
+
+## What it does
+
+| | |
+|---|---|
+| **Read** | All 25 questions on a page at once: stems, options, what is currently selected, how many blanks each question has |
+| **Answer** | Answered by the current session's model, no extra key |
+| **Fill** | Real clicks and real typing, not DOM faking |
+| **Verify** | Reads the page back; when something does not match it names the question, the expectation and the observed value |
+
+## What it does not do
+
+- **Never clicks Submit or Save-draft.** There is no code path to those buttons; they only appear in results as `present (left untouched)`.
+- **Never bypasses a CAPTCHA, liveness check or face verification.** It stops and reports where it stopped.
+- **Never decides a contested answer for you.** Low-confidence questions are listed separately, with both readings spelled out.
+- No course-watching bots, no watch-time inflation, no grade changes.
+
+## Three steps
+
+1. **Install** — see below.
+2. **Read** — ask the model to call `chaoxing_read`. The first call launches a browser window; sign in to Chaoxing there once, and the session sticks.
+3. **Fill** — ask for `chaoxing_fill`. It clicks and types question by question, then reads the page back.
+
+That is all. Every setting has a default; no configuration is required.
+
+Day to day it is one sentence:
+
+> Do this assignment without submitting it: `<url>`
+
+## Install
+
+```
+plugin_manager
+  action: install_bundle
+  target: D:\Projects\MyDsh\dsh-chaoxing
+```
+
+Takes effect immediately: six `chaoxing_*` tools and the `/chaoxing` command. After you edit the plugin's own source, toggle `set_bundle` off and on to reload.
+
+<details>
+<summary>If <code>install_bundle</code> complains about a missing pnpm</summary>
+
+Some distributions ship `resources/runtime/primary-runtime/dependencies` empty, so `install_bundle` fails on a missing `pnpm.mjs`. Link it by hand instead (this is exactly what pnpm's `link:` dependency does):
+
+```powershell
+$p = "$env:USERPROFILE\.dsh\profiles\desktop"   # your profile
+Copy-Item "$p\package.json" "$p\package.json.bak"
+# in package.json add:
+#   dependencies: "dsh-chaoxing": "link:D:/Projects/MyDsh/dsh-chaoxing"
+#   and append "dsh-chaoxing" to dsh.profile.bundles
+New-Item -ItemType Junction -Path "$p\node_modules\dsh-chaoxing" `
+  -Target "D:\Projects\MyDsh\dsh-chaoxing"
+```
+
+Restart DSH. To uninstall, delete the junction and those two entries.
+
+</details>
+
+## Tools
+
+Two are enough: **`chaoxing_read` to read, `chaoxing_fill` to apply**. The rest are for troubleshooting.
+
+| Tool | Purpose |
+|---|---|
+| `chaoxing_read` | Read the whole page (stems, options, current selections, qids). Launches the browser on first call |
+| `chaoxing_fill` | Click options / type text, then read back. **Never submits** |
+| `chaoxing_status` | Optional: browser, page, sign-in state |
+| `chaoxing_open` | Optional: navigate, or sign in the first time |
+| `chaoxing_glyphs` | Optional: map obfuscated glyphs to real characters |
+| `chaoxing_check` | Optional: independent readback of what is answered |
+
+The `/chaoxing` command inspects the same state without going through the model:
+
+```
+/chaoxing                 browser, current page, sign-in state, open tabs
+/chaoxing open <url>      navigate, and report whether you are signed in
+/chaoxing read            read once; report question count and type mix
+/chaoxing check           which questions have an answer
+/chaoxing stop            drop the DevTools connection (window and session stay)
+```
+
+## Two passes: fast first, precise second (optional)
+
+**The first pass does not research anything.** It answers everything in one go; low-confidence questions get a single marker line and nothing slower.
+
+For a second pass, research only those questions (search the spec, run a snippet through the compiler, read the course material), then re-fill just them:
+
+```
+chaoxing_fill { answers: [ {qid: "…", answer: "…", confidence: 0.95} ],
+                allowBlank: true, check: "readback" }
+```
+
+Every other question is left untouched; `strict` refuses here because it demands the whole page be answered. If the research is inconclusive, keep the first-pass answer and write the conflict down.
+
+## Blanks and long answers
+
+- **Blanks (short, plain text)** — filled directly, including expressions like `-13/64` or `2πr²`.
+- **Essays, programming and physics problems** — not typed into the page. The text goes in the reply, with a handwriting route.
+- When unsure, treat it as a long answer and show the user first.
+
+Handwriting happens outside this plugin; there is no image generation here. Take the text to ChatGPT / Gemini / Claude and use [handwrite-page](https://github.com/QwQBiG/skills/blob/main/skills/handwrite-page/SKILL.md), or copy it by hand.
+
+## Three hard rules
+
+1. **The gate runs before any click.** A qid that is not on the page, an invalid answer format, or a type mismatch rejects the whole batch: **zero clicks**.
+2. **If even one obfuscated glyph is unresolved, it returns the raw text plus a sprite image — never a half-decoded string.** Half-decoded text makes the model answer the noise.
+3. **Multiple choice reads the current value and clicks only the difference**, so it never toggles an answer off by accident.
+
+## Settings
+
+Everything lives in **Settings → Plugins → dsh-chaoxing** and applies immediately (source edits need a reload).
+
+| Key | Default | Meaning |
+|---|---|---|
+| `edgePort` | `9411` | DevTools port for the browser the plugin launches |
+| `browser` | `auto` | `auto` tries Edge then Chrome; `edge` / `chrome` accept only that one |
+| `browserExe` | empty | Explicit executable path; wins over `browser` |
+| `edgeExe` | empty | Legacy alias for `browserExe` |
+| `userDataDir` | empty | Browser profile; defaults to `~/.dsh/chaoxing/browser` (Chrome: `browser-chrome`) |
+| `headless` | `false` | Headless mode. Keep it off for the first sign-in |
+| `attachTimeoutMs` | `15000` | DevTools attach deadline; fails loudly instead of hanging |
+| `decodeGlyphs` | `true` | Decode font-obfuscated text and export a sprite |
+| `dataDir` | empty | Glyph cache directory; defaults to `~/.dsh/chaoxing` |
+| `checkMode` | `readback` | Default verification: `none` / `readback` / `strict` |
+| `minConfidence` | `0.75` | Below this, questions are flagged but not blocked |
+| `allowBlank` | `false` | Fill even when some questions have no answer |
+| `clickDelayMs` | `60` | Delay between clicks |
+| `settleMs` | `350` | Wait between filling and reading back |
+| `maxQuestions` | `200` | Page size guard; exceeding it refuses the batch |
+
+Per-call overrides: `chaoxing_read {includeGlyphs}`, `chaoxing_fill {check, allowBlank, minConfidence, dryRun}`.
+
+### Which browser
+
+| Value | Behaviour | Profile |
+|---|---|---|
+| `auto` (default) | Edge first, then Chrome | `~/.dsh/chaoxing/browser` |
+| `edge` | Edge only; fails rather than silently switching | `~/.dsh/chaoxing/browser` |
+| `chrome` | Chrome only; fails if absent | `~/.dsh/chaoxing/browser-chrome` |
+
+Chrome keeps its own profile, so **the sign-in is separate from Edge's**: switching to Chrome means scanning once, and switching back keeps the old Edge session.
+
+One port belongs to one browser. If the config asks for Chrome while Edge already holds the port, `chaoxing_status` says so on the first line.
+
+Or configure it in `cordis.patch.yml`:
+
+```yaml
+- id: chaoxing
+  config:
+    checkMode: strict
+    minConfidence: 0.8
+    browser: chrome
+```
+
+## How it works (skippable)
+
+- **The questions sit three iframes deep** (`studentstudy → knowledge/cards → work/index.html → doHomeWorkNew`), one of them cross-origin. The plugin walks every execution context, runs the same extractor in each frame, then merges and de-duplicates by `qid`.
+- **Font obfuscation** (`font-cxsecret`): the DOM holds fake characters that an embedded font renders as the real glyph. The plugin rasterizes the glyph to a canvas, hashes its shape, and checks a local cache; misses are composited into one sprite PNG for the model to read once, then cached forever by signature. No 20,000-entry lookup table, and it gets better with use.
+- **Verification compares against the page's own state**, not "did I click it": selection classes, hidden input values, and sorted multiple-choice sets.
+
+Layering and dependency direction: [docs/ARCHITECTURE.en.md](docs/ARCHITECTURE.en.md).
+
+## Requirements and platforms
+
+| | |
+|---|---|
+| DSH | Desktop (Electron), providing the `tools` / `commands` services |
+| Browser | Edge or Chrome on Windows; `/Applications/*.app` on macOS; `/usr/bin`, `/snap/bin` on Linux |
+| Node | **22.13+** (uses the global `WebSocket`) |
+| Other | Zero runtime dependencies: no npm installs, no Python packages |
+
+macOS and Linux browser paths are covered by tests but have not been exercised end to end on real hardware — see [issues](https://github.com/QwQBiG/dsh-chaoxing/issues).
+
+## Development
+
+```powershell
+npm test          # pure logic + config surface + layering guards, 76 tests, no browser
+npm run test:e2e  # browser regression, 23 tests, local fixture, dedicated port and temp profile
+npm run probe     # one manual read → fill → verify run, prints JSON
+```
+
+`fixtures/quiz.html` mirrors the real DOM structure and the `addChoice` / `addMultipleChoice` behaviour of four question types; `fixtures/fonts.html` mirrors the `style#cxSecretStyle` + `font-cxsecret` loading path. Both are synthetic and contain no platform content.
+
+After a platform redesign:
+
+```powershell
+node tools/inspect.mjs --url "<broken page>" --q 0
+node tools/capture-fixture.mjs --url "<same page>" --out fixtures/paper.html
+npm run test:e2e
+```
+
+## Known limits
+
+- Selectors track the platform: Chaoxing has three generations of pages (`mooc2-ans` / `mooc-ans` / the old `mycourse`), and a redesign may need extractor fixes. The `frames` field in `chaoxing_read` tells you which frame actually matched.
+- Image and formula questions: `<img>` sources are returned as URLs, not fetched; the model has to look at them.
+- Essays: fillable, but the real page's rich-text editor (`contenteditable`) is not covered end to end — only `input`/`textarea` are.
+- Type code `7` (some physics problems) is not in the known table yet and is treated as a text question.
+- The desktop client (`cxstudy.exe`) is not supported; web pages only.
+- The sign-in lives in the browser profile; if it drops, scan again.
+
+## Disclaimer
+
+A personal tool: use it on your own account and on coursework you are entitled to handle. A wrong answer that reaches a grade usually cannot be taken back — look before you submit.
+
+## License
+
+[MIT](LICENSE)

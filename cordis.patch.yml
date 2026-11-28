@@ -1,0 +1,19 @@
+- insert:
+    - id: chaoxing
+      name: dsh-chaoxing
+      config:
+        edgePort: 9411
+        browser: auto
+        browserExe: ''
+        edgeExe: ''
+        userDataDir: ''
+        headless: false
+        attachTimeoutMs: 15000
+        decodeGlyphs: true
+        dataDir: ''
+        checkMode: readback
+        minConfidence: 0.75
+        allowBlank: false
+        clickDelayMs: 60
+        settleMs: 350
+        maxQuestions: 200

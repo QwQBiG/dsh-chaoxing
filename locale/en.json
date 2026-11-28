@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Chaoxing answer filler",
+    "description": "Reads a whole Chaoxing assignment, answers it, fills the options and blanks, then stops before Submit.",
+    "detail": "docs/DETAIL.en.md"
+  }
+}

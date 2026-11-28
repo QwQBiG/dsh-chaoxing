@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 使用问题 / 装不上
+    url: https://github.com/QwQBiG/dsh-chaoxing/blob/main/docs/DETAIL.md
+    about: 先看这一页：怎么装、怎么用、出问题怎么排查。English: docs/DETAIL.en.md
+  - name: 安全与边界
+    url: https://github.com/QwQBiG/dsh-chaoxing/blob/main/README.md#它不做什么
+    about: 它不会提交、不处理验证码。请不要为"能不能自动交卷"提需求。

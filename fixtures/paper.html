@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>作业作答</title>
+<!--
+  Captured from a live Chaoxing paper by tools/capture-fixture.mjs.
+  Markup is verbatim; inline handlers are stripped and replaced by the shim at the end of the body,
+  because the platform's own script bundle cannot be captured. Source: https://mooc1-api.chaoxing.com/mooc-ans/mooc2/work/dowork?courseId=241209981&classId=160231034&cpi=496214951&workId=59009627&answerId=0&standardEnc=e0fc87e65ba86c6982621dbfe7902136&enc=8c0614c04c5d2e26dad2ea2dea1553b7
+-->
+<style>
+  body { font-family: "Microsoft YaHei", system-ui, sans-serif; margin: 0; background: #f5f7fb; }
+  .questionLi { background: #fff; padding: 16px 20px; margin: 10px auto; max-width: 980px; border-radius: 6px; }
+  .answerBg { padding: 8px 10px; border-radius: 4px; cursor: pointer; }
+  .answerBg.check_answer { background: #e7eeff; }
+  #paperBar { position: sticky; top: 0; background: #3b4a63; color: #fff; padding: 10px 20px; display: flex; gap: 12px; align-items: center; }
+  #paperBar button { padding: 6px 18px; }
+</style>
+</head>
+<body>
+<div id="paperBar">
+  <span>作业作答</span>
+  <span style="margin-left:auto"></span>
+  <button type="button" onclick="savePaper()">暂时保存</button>
+  <button type="button" onclick="btnBlueSubmit()">提交</button>
+</div>
+<form action="/mooc-ans/work/addStudentWorkNewWeb?_classId=160231034&amp;courseid=241209981&amp;token=d91660d1f4777298c8623c42a84f327b&amp;totalQuestionNum=8496297023626fcab9f6e0da20b6b71e&amp;wMicroNodeId=" method="post" id="submitForm" name="submitForm" onkeydown="if(event.keyCode==13){ if(event.srcElement.type=='textarea'){ return true; } else {return false;}}">
+			<input type="hidden" id="workObj" value="true">
+			<input type="hidden" id="courseId" name="courseId" value="241209981">
+			<input type="hidden" id="classId" name="classId" value="160231034">
+			<input type="hidden" id="knowledgeId" name="knowledgeid" value="0">
+			<input type="hidden" id="cpi" name="cpi" value="496214951">
+			<input type="hidden" id="workId" name="workRelationId" value="59009627">
+			<input type="hidden" id="answerId" name="workAnswerId" value="55625386">
+			<input type="hidden" id="jobid" name="jobid" value="">
+			<input type="hidden" id="standardEnc" name="standardEnc" value="e0fc87e65ba86c6982621dbfe7902136">
+			<input type="hidden" id="enc_work" name="enc_work" value="d91660d1f4777298c8623c42a84f327b">
+			<input type="hidden" id="totalQuestionNum" name="totalQuestionNum" value="8496297023626fcab9f6e0da20b6b71e">
+			<input type="hidden" id="pyFlag" name="pyFlag" value="">
+			<input type="hidden" id="questionIds" name="answerwqbid" value="">
+			<input type="hidden" id="mooc2" name="mooc2" value="1">
+			<input type="hidden" id="uploadTimeStamp" value="1795846508518">
+			<input type="hidden" id="userId" value="413178422">
+			<input type="hidden" id="uploadUid" value="413178422">
+			<input type="hidden" id="uploadEnc" value="66f75ba91062baebecf3e0ef50f6227d">
+			<input type="hidden" id="uploadtype" value="work">
+			<input type="hidden" id="creatorId" value="496214951">
+			<input type="hidden" id="enc" value="8c0614c04c5d2e26dad2ea2dea1553b7">
+			<input type="hidden" id="matchEnc" value="b810c032eec7a59f602b0fd9d67fcad7">
+			<input type="hidden" id="submitStep" value="1">
+			<input type="hidden" id="cfid" value="21990">
+			<input type="hidden" id="randomOptions" name="randomOptions" value="false">
+			<input type="hidden" id="workTimesEnc" name="workTimesEnc" value="">
+			
+				
+				
+								<div class="whiteDiv">
+                                    <h2 class="type_tit" tabindex="0" role="option">一. 单选题（共10题，40分）</h2>
+                																													<div class="padBom50 questionLi fontLabel singleQuesId" typename="单选题" id="question403572673" data="403572673" tabindex="0" role="option" aria-label="题目 1. ">
+																					<h3 aria-hidden="true" class="mark_name colorDeep fontLabel workTextWrap" tabindex="0" role="option">1.
+																<span class="colorShallow">(单选题)</span>
+																<p><br><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">Java中定义接口的关键字是（ &nbsp;）。</span></p>															</h3>
+							<div class="clear"></div>
+														<input type="hidden" id="answertype403572673" name="answertype403572673" value="0">
+
+																						<input type="hidden" id="answer403572673" name="answer403572673" value="">
+								<div class="stem_answer qtDetail">
+																																											<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="A implements选择" qid="403572673" qtype="0">
+										<span aria-hidden="true" data="A" class="choice403572673 num_option fl " tabindex="-1">A</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">implements</span></p><p></p></div>
+									</div>
+																																												<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="B interface选择" qid="403572673" qtype="0">
+										<span aria-hidden="true" data="B" class="choice403572673 num_option fl " tabindex="-1">B</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">interface</span></p><p></p></div>
+									</div>
+																																			<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="C extends选择" qid="403572673" qtype="0">
+										<span aria-hidden="true" data="C" class="choice403572673 num_option fl " tabindex="-1">C</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">extends</span></p><p></p></div>
+									</div>
+																																			<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="D class选择" qid="403572673" qtype="0">
+										<span aria-hidden="true" data="D" class="choice403572673 num_option fl " tabindex="-1">D</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">class</span></p><p></p></div>
+									</div>
+																</div>
+								
+																
+							
+													</div>
+																																			<div class="padBom50 questionLi fontLabel singleQuesId" typename="单选题" id="question403572674" data="403572674" tabindex="0" role="option" aria-label="题目 2. ">
+																					<h3 aria-hidden="true" class="mark_name colorDeep fontLabel workTextWrap" tabindex="0" role="option">2.
+																<span class="colorShallow">(单选题)</span>
+																<p><br><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">Java中用哪个关键字实现接口（ &nbsp;）。</span></p>															</h3>
+							<div class="clear"></div>
+														<input type="hidden" id="answertype403572674" name="answertype403572674" value="0">
+
+																						<input type="hidden" id="answer403572674" name="answer403572674" value="">
+								<div class="stem_answer qtDetail">
+																																											<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="A interface选择" qid="403572674" qtype="0">
+										<span aria-hidden="true" data="A" class="choice403572674 num_option fl " tabindex="-1">A</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">interface</span></p><p></p></div>
+									</div>
+																																			<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="B extends选择" qid="403572674" qtype="0">
+										<span aria-hidden="true" data="B" class="choice403572674 num_option fl " tabindex="-1">B</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">extends</span></p><p></p></div>
+									</div>
+																																			<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="C abstract选择" aria-checked="false" aria-pressed="true" qid="403572674" qtype="0">
+										<span aria-hidden="true" data="C" class="choice403572674 num_option fl" tabindex="-1">C</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">abstract</span></p><p></p></div>
+									</div>
+																																												<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="D implements选择" qid="403572674" qtype="0">
+										<span aria-hidden="true" data="D" class="choice403572674 num_option fl " tabindex="-1">D</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">implements</span></p><p></p></div>
+									</div>
+																</div>
+								
+																
+							
+													</div>
+																																			<div class="padBom50 questionLi fontLabel singleQuesId" typename="单选题" id="question403572675" data="403572675" tabindex="0" role="option" aria-label="题目 3. ">
+																					<h3 aria-hidden="true" class="mark_name colorDeep fontLabel workTextWrap" tabindex="0" role="option">3.
+																<span class="colorShallow">(单选题)</span>
+																<p><br><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">Java语言接口间的继承关系是(&nbsp; &nbsp;)。</span></p>															</h3>
+							<div class="clear"></div>
+														<input type="hidden" id="answertype403572675" name="answertype403572675" value="0">
+
+																						<input type="hidden" id="answer403572675" name="answer403572675" value="">
+								<div class="stem_answer qtDetail">
+																																											<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="A 单继承选择" qid="403572675" qtype="0">
+										<span aria-hidden="true" data="A" class="choice403572675 num_option fl " tabindex="-1">A</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">单继承</span></p><p></p></div>
+									</div>
+																																												<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="B 多重继承选择" qid="403572675" qtype="0">
+										<span aria-hidden="true" data="B" class="choice403572675 num_option fl " tabindex="-1">B</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">多重继承</span></p><p></p></div>
+									</div>
+																																			<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="C 不能继承选择" qid="403572675" qtype="0">
+										<span aria-hidden="true" data="C" class="choice403572675 num_option fl " tabindex="-1">C</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">不能继承</span></p><p></p></div>
+									</div>
+																																			<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="D 不一定选择" qid="403572675" qtype="0">
+										<span aria-hidden="true" data="D" class="choice403572675 num_option fl " tabindex="-1">D</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">不一定</span></p><p></p></div>
+									</div>
+																</div>
+								
+																
+							
+													</div>
+																																			<div class="padBom50 questionLi fontLabel singleQuesId" typename="单选题" id="question403572676" data="403572676" tabindex="0" role="option" aria-label="题目 4. ">
+																					<h3 aria-hidden="true" class="mark_name colorDeep fontLabel workTextWrap" tabindex="0" role="option">4.
+																<span class="colorShallow">(单选题)</span>
+																<p><br><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">下列关于接口的描述中，错误的是(&nbsp; &nbsp;)。</span></p>															</h3>
+							<div class="clear"></div>
+														<input type="hidden" id="answertype403572676" name="answertype403572676" value="0">
+
+																						<input type="hidden" id="answer403572676" name="answer403572676" value="">
+								<div class="stem_answer qtDetail">
+																																											<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="A 接口是一种引用数据类型选择" qid="403572676" qtype="0">
+										<span aria-hidden="true" data="A" class="choice403572676 num_option fl " tabindex="-1">A</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">接口是一种引用数据类型</span></p><p></p></div>
+									</div>
+																																			<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="B 一个类可以实现多个接口选择" qid="403572676" qtype="0">
+										<span aria-hidden="true" data="B" class="choice403572676 num_option fl " tabindex="-1">B</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p>一个类可以实现多个接口</p><p></p></div>
+									</div>
+																																												<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="C 接口可以用来创建对象选择" qid="403572676" qtype="0">
+										<span aria-hidden="true" data="C" class="choice403572676 num_option fl " tabindex="-1">C</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">接口可以用来创建对象</span></p><p></p></div>
+									</div>
+																																			<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="D 接口引用变量可以引用其子类对象选择" qid="403572676" qtype="0">
+										<span aria-hidden="true" data="D" class="choice403572676 num_option fl " tabindex="-1">D</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">接口引用变量可以引用其子类对象</span></p><p></p></div>
+									</div>
+																</div>
+								
+																
+							
+													</div>
+																																			<div class="padBom50 questionLi fontLabel singleQuesId" typename="单选题" id="question403572677" data="403572677" tabindex="0" role="option" aria-label="题目 5. ">
+																					<h3 aria-hidden="true" class="mark_name colorDeep fontLabel workTextWrap" tabindex="0" role="option">5.
+																<span class="colorShallow">(单选题)</span>
+																<p><br><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">下列关于继承性的描述中，错误的是(&nbsp; ）。</span></p>															</h3>
+							<div class="clear"></div>
+														<input type="hidden" id="answertype403572677" name="answertype403572677" value="0">
+
+																						<input type="hidden" id="answer403572677" name="answer403572677" value="">
+								<div class="stem_answer qtDetail">
+																																											<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="A 一个类可以同时生成多个子类选择" qid="403572677" qtype="0">
+										<span aria-hidden="true" data="A" class="choice403572677 num_option fl " tabindex="-1">A</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">一个类可以同时生成多个子类</span></p><p></p></div>
+									</div>
+																																			<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="B 子类继承了父类中除私有的成员以外的其他成员选择" qid="403572677" qtype="0">
+										<span aria-hidden="true" data="B" class="choice403572677 num_option fl " tabindex="-1">B</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">子类继承了父类中除私有的成员以外的其他成员</span></p><p></p></div>
+									</div>
+																																												<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="C Java支持单重继承和多重继承选择" qid="403572677" qtype="0">
+										<span aria-hidden="true" data="C" class="choice403572677 num_option fl " tabindex="-1">C</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">Java支持单重继承和多重继承</span></p><p></p></div>
+									</div>
+																																			<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="D Java通过接口可使子类使用多个父类的成员选择" qid="403572677" qtype="0">
+										<span aria-hidden="true" data="D" class="choice403572677 num_option fl " tabindex="-1">D</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">Java通过接口可使子类使用多个父类的成员</span></p><p></p></div>
+									</div>
+																</div>
+								
+																
+							
+													</div>
+																																			<div class="padBom50 questionLi fontLabel singleQuesId" typename="单选题" id="question403572678" data="403572678" tabindex="0" role="option" aria-label="题目 6. ">
+																					<h3 aria-hidden="true" class="mark_name colorDeep fontLabel workTextWrap" tabindex="0" role="option">6.
+																<span class="colorShallow">(单选题)</span>
+																<p><br></p>
+<p style="white-space: normal; line-height: 1.75em; color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255); margin-block-start: 0px !important; margin-block-end: 0px !important;">如下Java代码运行的结果是（ &nbsp; &nbsp;）。</p>
+<p style="white-space: normal; line-height: 1.75em; color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255); margin-left: 0cm; margin-block-start: 0px !important; margin-block-end: 0px !important;">public class Test {&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</p>
+<p style="white-space: normal; line-height: 1.75em; color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255); margin-left: 0cm; margin-block-start: 0px !important; margin-block-end: 0px !important;">&nbsp; final int age;&nbsp; &nbsp; &nbsp; &nbsp;</p>
+<p style="white-space: normal; line-height: 1.75em; color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255); margin-left: 0cm; margin-block-start: 0px !important; margin-block-end: 0px !important;">&nbsp; public Test(){&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</p>
+<p style="white-space: normal; line-height: 1.75em; color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255); margin-left: 0cm; margin-block-start: 0px !important; margin-block-end: 0px !important;">&nbsp; &nbsp; age=10;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</p>
+<p style="white-space: normal; line-height: 1.75em; color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255); margin-left: 0cm; margin-block-start: 0px !important; margin-block-end: 0px !important;">&nbsp; }&nbsp; &nbsp; &nbsp; &nbsp;</p>
+<p style="white-space: normal; line-height: 1.75em; color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255); margin-left: 0cm; margin-block-start: 0px !important; margin-block-end: 0px !important;">&nbsp; public static void main(String[ ] args) {&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</p>
+<p style="white-space: normal; line-height: 1.75em; color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255); margin-left: 0cm; margin-block-start: 0px !important; margin-block-end: 0px !important;">&nbsp; &nbsp; System.out.println(new Test().age);&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</p>
+<p style="white-space: normal; line-height: 1.75em; color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255); margin-left: 0cm; margin-block-start: 0px !important; margin-block-end: 0px !important;">&nbsp; }</p>
+<p style="white-space: normal; line-height: 1.75em; color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255); margin-left: 0cm; margin-block-start: 0px !important; margin-block-end: 0px !important;">}</p>
+<p><br></p>															</h3>
+							<div class="clear"></div>
+														<input type="hidden" id="answertype403572678" name="answertype403572678" value="0">
+
+																						<input type="hidden" id="answer403572678" name="answer403572678" value="">
+								<div class="stem_answer qtDetail">
+																																											<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="A 输出：0选择" qid="403572678" qtype="0">
+										<span aria-hidden="true" data="A" class="choice403572678 num_option fl " tabindex="-1">A</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">输出：0</span></p><p></p></div>
+									</div>
+																																												<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="B 输出：10选择" qid="403572678" qtype="0">
+										<span aria-hidden="true" data="B" class="choice403572678 num_option fl " tabindex="-1">B</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">输出：10</span></p><p></p></div>
+									</div>
+																																			<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="C 输出：null选择" qid="403572678" qtype="0">
+										<span aria-hidden="true" data="C" class="choice403572678 num_option fl " tabindex="-1">C</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">输出：null</span></p><p></p></div>
+									</div>
+																																			<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="D 运行时出现异常选择" qid="403572678" qtype="0">
+										<span aria-hidden="true" data="D" class="choice403572678 num_option fl " tabindex="-1">D</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">运行时出现异常</span></p><p></p></div>
+									</div>
+																</div>
+								
+																
+							
+													</div>
+																																			<div class="padBom50 questionLi fontLabel singleQuesId" typename="单选题" id="question403572679" data="403572679" tabindex="0" role="option" aria-label="题目 7. ">
+																					<h3 aria-hidden="true" class="mark_name colorDeep fontLabel workTextWrap" tabindex="0" role="option">7.
+																<span class="colorShallow">(单选题)</span>
+																<p><br><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">关于异常的含义，下列描述中最正确的一个是（ &nbsp; &nbsp; ）。</span></p>															</h3>
+							<div class="clear"></div>
+														<input type="hidden" id="answertype403572679" name="answertype403572679" value="0">
+
+																						<input type="hidden" id="answer403572679" name="answer403572679" value="">
+								<div class="stem_answer qtDetail">
+																																											<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="A 程序编译错误选择" qid="403572679" qtype="0">
+										<span aria-hidden="true" data="A" class="choice403572679 num_option fl " tabindex="-1">A</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">程序编译错误</span></p><p></p></div>
+									</div>
+																																			<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="B 程序语法错误选择" qid="403572679" qtype="0">
+										<span aria-hidden="true" data="B" class="choice403572679 num_option fl " tabindex="-1">B</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">程序语法错误</span></p><p></p></div>
+									</div>
+																																			<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="C 程序自定义的异常事件选择" qid="403572679" qtype="0">
+										<span aria-hidden="true" data="C" class="choice403572679 num_option fl " tabindex="-1">C</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">程序自定义的异常事件</span></p><p></p></div>
+									</div>
+																																												<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="D 程序编译或运行时发生的异常事件选择" qid="403572679" qtype="0">
+										<span aria-hidden="true" data="D" class="choice403572679 num_option fl " tabindex="-1">D</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">程序编译或运行时发生的异常事件</span></p><p></p></div>
+									</div>
+																</div>
+								
+																
+							
+													</div>
+																																			<div class="padBom50 questionLi fontLabel singleQuesId" typename="单选题" id="question403572680" data="403572680" tabindex="0" role="option" aria-label="题目 8. ">
+																					<h3 aria-hidden="true" class="mark_name colorDeep fontLabel workTextWrap" tabindex="0" role="option">8.
+																<span class="colorShallow">(单选题)</span>
+																<p><br><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">自定义异常时，可以通过对下列哪一项进行继承？（ &nbsp; ）</span></p>															</h3>
+							<div class="clear"></div>
+														<input type="hidden" id="answertype403572680" name="answertype403572680" value="0">
+
+																						<input type="hidden" id="answer403572680" name="answer403572680" value="">
+								<div class="stem_answer qtDetail">
+																																											<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="A Error类选择" qid="403572680" qtype="0">
+										<span aria-hidden="true" data="A" class="choice403572680 num_option fl " tabindex="-1">A</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">Error类</span></p><p></p></div>
+									</div>
+																																			<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="B Applet类选择" qid="403572680" qtype="0">
+										<span aria-hidden="true" data="B" class="choice403572680 num_option fl " tabindex="-1">B</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">Applet类</span></p><p></p></div>
+									</div>
+																																												<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="C Exception类及其子类选择" qid="403572680" qtype="0">
+										<span aria-hidden="true" data="C" class="choice403572680 num_option fl " tabindex="-1">C</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">Exception类及其子类</span></p><p></p></div>
+									</div>
+																																			<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="D AssertionError类选择" qid="403572680" qtype="0">
+										<span aria-hidden="true" data="D" class="choice403572680 num_option fl " tabindex="-1">D</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">AssertionError类</span></p><p></p></div>
+									</div>
+																</div>
+								
+																
+							
+													</div>
+																																			<div class="padBom50 questionLi fontLabel singleQuesId" typename="单选题" id="question403572681" data="403572681" tabindex="0" role="option" aria-label="题目 9. ">
+																					<h3 aria-hidden="true" class="mark_name colorDeep fontLabel workTextWrap" tabindex="0" role="option">9.
+																<span class="colorShallow">(单选题)</span>
+																<p><br><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">运行下面程序时，会产生什么异常？（ &nbsp;）。</span><br style="white-space: normal; color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);"><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">public class X7_1_4&nbsp;{</span><br style="white-space: normal; color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);"><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">public static void main(String[] args) {</span><br style="white-space: normal; color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);"><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">int x = 0;</span><br style="white-space: normal; color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);"><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">int y = 5/x;</span><br style="white-space: normal; color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);"><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">int[] z = {1,2,3,4};</span><br style="white-space: normal; color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);"><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">int p = z[4];</span><br style="white-space: normal; color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);"><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">}</span><br style="white-space: normal; color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);"><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">}</span></p>															</h3>
+							<div class="clear"></div>
+														<input type="hidden" id="answertype403572681" name="answertype403572681" value="0">
+
+																						<input type="hidden" id="answer403572681" name="answer403572681" value="">
+								<div class="stem_answer qtDetail">
+																																																				<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="A ArithmeticException选择" qid="403572681" qtype="0">
+										<span aria-hidden="true" data="A" class="choice403572681 num_option fl " tabindex="-1">A</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">ArithmeticException</span></p><p></p></div>
+									</div>
+																																			<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="B NumberFormatException选择" qid="403572681" qtype="0">
+										<span aria-hidden="true" data="B" class="choice403572681 num_option fl " tabindex="-1">B</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">NumberFormatException</span></p><p></p></div>
+									</div>
+																																			<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="C ArrayIndexOutOfBoundsException选择" qid="403572681" qtype="0">
+										<span aria-hidden="true" data="C" class="choice403572681 num_option fl " tabindex="-1">C</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">ArrayIndexOutOfBoundsException</span></p><p></p></div>
+									</div>
+																																			<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="D IOException选择" qid="403572681" qtype="0">
+										<span aria-hidden="true" data="D" class="choice403572681 num_option fl " tabindex="-1">D</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">IOException</span></p><p></p></div>
+									</div>
+																</div>
+								
+																
+							
+													</div>
+																																			<div class="padBom50 questionLi fontLabel singleQuesId" typename="单选题" id="question403572682" data="403572682" tabindex="0" role="option" aria-label="题目 10. ">
+																					<h3 aria-hidden="true" class="mark_name colorDeep fontLabel workTextWrap" tabindex="0" role="option">10.
+																<span class="colorShallow">(单选题)</span>
+																<p><br><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">下列代码中给出正确的在方法体内抛出异常的是（ &nbsp; &nbsp; ）。</span></p>															</h3>
+							<div class="clear"></div>
+														<input type="hidden" id="answertype403572682" name="answertype403572682" value="0">
+
+																						<input type="hidden" id="answer403572682" name="answer403572682" value="">
+								<div class="stem_answer qtDetail">
+																																											<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="A new throw Exception(&quot; &quot;);选择" qid="403572682" qtype="0">
+										<span aria-hidden="true" data="A" class="choice403572682 num_option fl " tabindex="-1">A</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">new throw Exception("&nbsp;");</span></p><p></p></div>
+									</div>
+																																												<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="B throw new Exception(&quot; &quot;);选择" qid="403572682" qtype="0">
+										<span aria-hidden="true" data="B" class="choice403572682 num_option fl " tabindex="-1">B</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">throw new Exception("&nbsp;");</span></p><p></p></div>
+									</div>
+																																			<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="C throws IOException();选择" qid="403572682" qtype="0">
+										<span aria-hidden="true" data="C" class="choice403572682 num_option fl " tabindex="-1">C</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">throws IOException();</span></p><p></p></div>
+									</div>
+																																			<div class="clearfix answerBg workTextWrap" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="D throws IOException;选择" qid="403572682" qtype="0">
+										<span aria-hidden="true" data="D" class="choice403572682 num_option fl " tabindex="-1">D</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p></p><p><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; background-color: rgb(255, 255, 255);">throws IOException;</span></p><p></p></div>
+									</div>
+																</div>
+								
+																
+							
+													</div>
+															</div>
+							
+				
+				
+								<div class="whiteDiv">
+                                    <h2 class="type_tit" tabindex="0" role="option">二. 判断题（共15题，60分）</h2>
+                																													<div class="padBom50 questionLi fontLabel singleQuesId" typename="判断题" id="question403572683" data="403572683" tabindex="0" role="option" aria-label="题目 11. ">
+																					<h3 aria-hidden="true" class="mark_name colorDeep fontLabel workTextWrap" tabindex="0" role="option">11.
+																<span class="colorShallow">(判断题)</span>
+																<p><br><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">一个java类可以实现多个接口。（ &nbsp; &nbsp;）</span></p>															</h3>
+							<div class="clear"></div>
+														<input type="hidden" id="answertype403572683" name="answertype403572683" value="3">
+
+																						<input type="hidden" id="answer403572683" name="answer403572683" value="">
+								<div class="stem_answer qtDetail">
+									<div class="clearfix answerBg" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="A对选择" qid="403572683" qtype="3">
+										<span aria-hidden="true" data="true" class="choice403572683 num_option fl " tabindex="-1">A</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p>对</p></div>
+									</div>
+									<div class="clearfix answerBg" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="B错选择" qid="403572683" qtype="3">
+										<span aria-hidden="true" data="false" class="choice403572683 num_option fl " tabindex="-1">B</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p>错</p></div>
+									</div>					
+								</div>
+								
+																
+							
+													</div>
+																																			<div class="padBom50 questionLi fontLabel singleQuesId" typename="判断题" id="question403572684" data="403572684" tabindex="0" role="option" aria-label="题目 12. ">
+																					<h3 aria-hidden="true" class="mark_name colorDeep fontLabel workTextWrap" tabindex="0" role="option">12.
+																<span class="colorShallow">(判断题)</span>
+																<p><br><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">Java通过接口支持多重继承。（ &nbsp; &nbsp;）</span></p>															</h3>
+							<div class="clear"></div>
+														<input type="hidden" id="answertype403572684" name="answertype403572684" value="3">
+
+																						<input type="hidden" id="answer403572684" name="answer403572684" value="">
+								<div class="stem_answer qtDetail">
+									<div class="clearfix answerBg" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="A对选择" qid="403572684" qtype="3">
+										<span aria-hidden="true" data="true" class="choice403572684 num_option fl " tabindex="-1">A</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p>对</p></div>
+									</div>
+									<div class="clearfix answerBg" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="B错选择" qid="403572684" qtype="3">
+										<span aria-hidden="true" data="false" class="choice403572684 num_option fl " tabindex="-1">B</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p>错</p></div>
+									</div>					
+								</div>
+								
+																
+							
+													</div>
+																																			<div class="padBom50 questionLi fontLabel singleQuesId" typename="判断题" id="question403572685" data="403572685" tabindex="0" role="option" aria-label="题目 13. ">
+																					<h3 aria-hidden="true" class="mark_name colorDeep fontLabel workTextWrap" tabindex="0" role="option">13.
+																<span class="colorShallow">(判断题)</span>
+																<p><br><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">Java的接口可以有构造方法。（ &nbsp; &nbsp;）</span></p>															</h3>
+							<div class="clear"></div>
+														<input type="hidden" id="answertype403572685" name="answertype403572685" value="3">
+
+																						<input type="hidden" id="answer403572685" name="answer403572685" value="">
+								<div class="stem_answer qtDetail">
+									<div class="clearfix answerBg" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="A对选择" qid="403572685" qtype="3">
+										<span aria-hidden="true" data="true" class="choice403572685 num_option fl " tabindex="-1">A</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p>对</p></div>
+									</div>
+									<div class="clearfix answerBg" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="B错选择" qid="403572685" qtype="3">
+										<span aria-hidden="true" data="false" class="choice403572685 num_option fl " tabindex="-1">B</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p>错</p></div>
+									</div>					
+								</div>
+								
+																
+							
+													</div>
+																																			<div class="padBom50 questionLi fontLabel singleQuesId" typename="判断题" id="question403572686" data="403572686" tabindex="0" role="option" aria-label="题目 14. ">
+																					<h3 aria-hidden="true" class="mark_name colorDeep fontLabel workTextWrap" tabindex="0" role="option">14.
+																<span class="colorShallow">(判断题)</span>
+																<p><br><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">Java一个接口可以继承多个接口。（ &nbsp; &nbsp;）</span></p>															</h3>
+							<div class="clear"></div>
+														<input type="hidden" id="answertype403572686" name="answertype403572686" value="3">
+
+																						<input type="hidden" id="answer403572686" name="answer403572686" value="">
+								<div class="stem_answer qtDetail">
+									<div class="clearfix answerBg" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="A对选择" qid="403572686" qtype="3">
+										<span aria-hidden="true" data="true" class="choice403572686 num_option fl " tabindex="-1">A</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p>对</p></div>
+									</div>
+									<div class="clearfix answerBg" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="B错选择" qid="403572686" qtype="3">
+										<span aria-hidden="true" data="false" class="choice403572686 num_option fl " tabindex="-1">B</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p>错</p></div>
+									</div>					
+								</div>
+								
+																
+							
+													</div>
+																																			<div class="padBom50 questionLi fontLabel singleQuesId" typename="判断题" id="question403572687" data="403572687" tabindex="0" role="option" aria-label="题目 15. ">
+																					<h3 aria-hidden="true" class="mark_name colorDeep fontLabel workTextWrap" tabindex="0" role="option">15.
+																<span class="colorShallow">(判断题)</span>
+																<p><br><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">Java的接口不允许被继承。（ &nbsp; &nbsp;）</span></p>															</h3>
+							<div class="clear"></div>
+														<input type="hidden" id="answertype403572687" name="answertype403572687" value="3">
+
+																						<input type="hidden" id="answer403572687" name="answer403572687" value="">
+								<div class="stem_answer qtDetail">
+									<div class="clearfix answerBg" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="A对选择" qid="403572687" qtype="3">
+										<span aria-hidden="true" data="true" class="choice403572687 num_option fl " tabindex="-1">A</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p>对</p></div>
+									</div>
+									<div class="clearfix answerBg" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="B错选择" qid="403572687" qtype="3">
+										<span aria-hidden="true" data="false" class="choice403572687 num_option fl " tabindex="-1">B</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p>错</p></div>
+									</div>					
+								</div>
+								
+																
+							
+													</div>
+																																			<div class="padBom50 questionLi fontLabel singleQuesId" typename="判断题" id="question403572688" data="403572688" tabindex="0" role="option" aria-label="题目 16. ">
+																					<h3 aria-hidden="true" class="mark_name colorDeep fontLabel workTextWrap" tabindex="0" role="option">16.
+																<span class="colorShallow">(判断题)</span>
+																<p><br><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">Java一个接口可以实现另一个Java接口。（ &nbsp; &nbsp;）</span></p>															</h3>
+							<div class="clear"></div>
+														<input type="hidden" id="answertype403572688" name="answertype403572688" value="3">
+
+																						<input type="hidden" id="answer403572688" name="answer403572688" value="">
+								<div class="stem_answer qtDetail">
+									<div class="clearfix answerBg" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="A对选择" qid="403572688" qtype="3">
+										<span aria-hidden="true" data="true" class="choice403572688 num_option fl " tabindex="-1">A</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p>对</p></div>
+									</div>
+									<div class="clearfix answerBg" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="B错选择" qid="403572688" qtype="3">
+										<span aria-hidden="true" data="false" class="choice403572688 num_option fl " tabindex="-1">B</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p>错</p></div>
+									</div>					
+								</div>
+								
+																
+							
+													</div>
+																																			<div class="padBom50 questionLi fontLabel singleQuesId" typename="判断题" id="question403572689" data="403572689" tabindex="0" role="option" aria-label="题目 17. ">
+																					<h3 aria-hidden="true" class="mark_name colorDeep fontLabel workTextWrap" tabindex="0" role="option">17.
+																<span class="colorShallow">(判断题)</span>
+																<p><br><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">在Java中一个接口可以继承多个接口，继承的接口之间使用;隔开即可。（ &nbsp; &nbsp;）</span></p>															</h3>
+							<div class="clear"></div>
+														<input type="hidden" id="answertype403572689" name="answertype403572689" value="3">
+
+																						<input type="hidden" id="answer403572689" name="answer403572689" value="">
+								<div class="stem_answer qtDetail">
+									<div class="clearfix answerBg" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="A对选择" qid="403572689" qtype="3">
+										<span aria-hidden="true" data="true" class="choice403572689 num_option fl " tabindex="-1">A</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p>对</p></div>
+									</div>
+									<div class="clearfix answerBg" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="B错选择" qid="403572689" qtype="3">
+										<span aria-hidden="true" data="false" class="choice403572689 num_option fl " tabindex="-1">B</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p>错</p></div>
+									</div>					
+								</div>
+								
+																
+							
+													</div>
+																																			<div class="padBom50 questionLi fontLabel singleQuesId" typename="判断题" id="question403572690" data="403572690" tabindex="0" role="option" aria-label="题目 18. ">
+																					<h3 aria-hidden="true" class="mark_name colorDeep fontLabel workTextWrap" tabindex="0" role="option">18.
+																<span class="colorShallow">(判断题)</span>
+																<p><br><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">接口定义的方法都是抽象方法。（ &nbsp; &nbsp;）</span></p>															</h3>
+							<div class="clear"></div>
+														<input type="hidden" id="answertype403572690" name="answertype403572690" value="3">
+
+																						<input type="hidden" id="answer403572690" name="answer403572690" value="">
+								<div class="stem_answer qtDetail">
+									<div class="clearfix answerBg" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="A对选择" qid="403572690" qtype="3">
+										<span aria-hidden="true" data="true" class="choice403572690 num_option fl " tabindex="-1">A</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p>对</p></div>
+									</div>
+									<div class="clearfix answerBg" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="B错选择" qid="403572690" qtype="3">
+										<span aria-hidden="true" data="false" class="choice403572690 num_option fl " tabindex="-1">B</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p>错</p></div>
+									</div>					
+								</div>
+								
+																
+							
+													</div>
+																																			<div class="padBom50 questionLi fontLabel singleQuesId" typename="判断题" id="question403572691" data="403572691" tabindex="0" role="option" aria-label="题目 19. ">
+																					<h3 aria-hidden="true" class="mark_name colorDeep fontLabel workTextWrap" tabindex="0" role="option">19.
+																<span class="colorShallow">(判断题)</span>
+																<p><br><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">接口可以升级，即提供给用户的接口可以再改变。（ &nbsp; &nbsp;）</span></p>															</h3>
+							<div class="clear"></div>
+														<input type="hidden" id="answertype403572691" name="answertype403572691" value="3">
+
+																						<input type="hidden" id="answer403572691" name="answer403572691" value="">
+								<div class="stem_answer qtDetail">
+									<div class="clearfix answerBg" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="A对选择" qid="403572691" qtype="3">
+										<span aria-hidden="true" data="true" class="choice403572691 num_option fl " tabindex="-1">A</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p>对</p></div>
+									</div>
+									<div class="clearfix answerBg" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="B错选择" qid="403572691" qtype="3">
+										<span aria-hidden="true" data="false" class="choice403572691 num_option fl " tabindex="-1">B</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p>错</p></div>
+									</div>					
+								</div>
+								
+																
+							
+													</div>
+																																			<div class="padBom50 questionLi fontLabel singleQuesId" typename="判断题" id="question403572692" data="403572692" tabindex="0" role="option" aria-label="题目 20. ">
+																					<h3 aria-hidden="true" class="mark_name colorDeep fontLabel workTextWrap" tabindex="0" role="option">20.
+																<span class="colorShallow">(判断题)</span>
+																<p><br><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">捕获异常try语句后面通常跟有一个或多个catch()方法用来处理try块内生成的异常事件。（ &nbsp; &nbsp; ）</span></p>															</h3>
+							<div class="clear"></div>
+														<input type="hidden" id="answertype403572692" name="answertype403572692" value="3">
+
+																						<input type="hidden" id="answer403572692" name="answer403572692" value="">
+								<div class="stem_answer qtDetail">
+									<div class="clearfix answerBg" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="A对选择" qid="403572692" qtype="3">
+										<span aria-hidden="true" data="true" class="choice403572692 num_option fl " tabindex="-1">A</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p>对</p></div>
+									</div>
+									<div class="clearfix answerBg" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="B错选择" qid="403572692" qtype="3">
+										<span aria-hidden="true" data="false" class="choice403572692 num_option fl " tabindex="-1">B</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p>错</p></div>
+									</div>					
+								</div>
+								
+																
+							
+													</div>
+																																			<div class="padBom50 questionLi fontLabel singleQuesId" typename="判断题" id="question403572693" data="403572693" tabindex="0" role="option" aria-label="题目 21. ">
+																					<h3 aria-hidden="true" class="mark_name colorDeep fontLabel workTextWrap" tabindex="0" role="option">21.
+																<span class="colorShallow">(判断题)</span>
+																<p><br><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">使用try-catch-finally语句只能捕获一个异常。（&nbsp; &nbsp; ）</span></p>															</h3>
+							<div class="clear"></div>
+														<input type="hidden" id="answertype403572693" name="answertype403572693" value="3">
+
+																						<input type="hidden" id="answer403572693" name="answer403572693" value="">
+								<div class="stem_answer qtDetail">
+									<div class="clearfix answerBg" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="A对选择" qid="403572693" qtype="3">
+										<span aria-hidden="true" data="true" class="choice403572693 num_option fl " tabindex="-1">A</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p>对</p></div>
+									</div>
+									<div class="clearfix answerBg" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="B错选择" qid="403572693" qtype="3">
+										<span aria-hidden="true" data="false" class="choice403572693 num_option fl " tabindex="-1">B</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p>错</p></div>
+									</div>					
+								</div>
+								
+																
+							
+													</div>
+																																			<div class="padBom50 questionLi fontLabel singleQuesId" typename="判断题" id="question403572694" data="403572694" tabindex="0" role="option" aria-label="题目 22. ">
+																					<h3 aria-hidden="true" class="mark_name colorDeep fontLabel workTextWrap" tabindex="0" role="option">22.
+																<span class="colorShallow">(判断题)</span>
+																<p><br><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">try-catch语句不可以嵌套使用。（&nbsp; &nbsp; &nbsp;）</span></p>															</h3>
+							<div class="clear"></div>
+														<input type="hidden" id="answertype403572694" name="answertype403572694" value="3">
+
+																						<input type="hidden" id="answer403572694" name="answer403572694" value="">
+								<div class="stem_answer qtDetail">
+									<div class="clearfix answerBg" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="A对选择" qid="403572694" qtype="3">
+										<span aria-hidden="true" data="true" class="choice403572694 num_option fl " tabindex="-1">A</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p>对</p></div>
+									</div>
+									<div class="clearfix answerBg" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="B错选择" qid="403572694" qtype="3">
+										<span aria-hidden="true" data="false" class="choice403572694 num_option fl " tabindex="-1">B</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p>错</p></div>
+									</div>					
+								</div>
+								
+																
+							
+													</div>
+																																			<div class="padBom50 questionLi fontLabel singleQuesId" typename="判断题" id="question403572695" data="403572695" tabindex="0" role="option" aria-label="题目 23. ">
+																					<h3 aria-hidden="true" class="mark_name colorDeep fontLabel workTextWrap" tabindex="0" role="option">23.
+																<span class="colorShallow">(判断题)</span>
+																<p><br><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">Error类所定义的异常是无法捕获的。（&nbsp; &nbsp; &nbsp;）</span></p>															</h3>
+							<div class="clear"></div>
+														<input type="hidden" id="answertype403572695" name="answertype403572695" value="3">
+
+																						<input type="hidden" id="answer403572695" name="answer403572695" value="">
+								<div class="stem_answer qtDetail">
+									<div class="clearfix answerBg" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="A对选择" qid="403572695" qtype="3">
+										<span aria-hidden="true" data="true" class="choice403572695 num_option fl " tabindex="-1">A</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p>对</p></div>
+									</div>
+									<div class="clearfix answerBg" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="B错选择" qid="403572695" qtype="3">
+										<span aria-hidden="true" data="false" class="choice403572695 num_option fl " tabindex="-1">B</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p>错</p></div>
+									</div>					
+								</div>
+								
+																
+							
+													</div>
+																																			<div class="padBom50 questionLi fontLabel singleQuesId" typename="判断题" id="question403572696" data="403572696" tabindex="0" role="option" aria-label="题目 24. ">
+																					<h3 aria-hidden="true" class="mark_name colorDeep fontLabel workTextWrap" tabindex="0" role="option">24.
+																<span class="colorShallow">(判断题)</span>
+																<p><br><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">内部类作为外部类成员，权限修饰符和其他成员一样，可声明为private、默认、protected或public。( &nbsp; &nbsp; )</span></p>															</h3>
+							<div class="clear"></div>
+														<input type="hidden" id="answertype403572696" name="answertype403572696" value="3">
+
+																						<input type="hidden" id="answer403572696" name="answer403572696" value="">
+								<div class="stem_answer qtDetail">
+									<div class="clearfix answerBg" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="A对选择" qid="403572696" qtype="3">
+										<span aria-hidden="true" data="true" class="choice403572696 num_option fl " tabindex="-1">A</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p>对</p></div>
+									</div>
+									<div class="clearfix answerBg" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="B错选择" qid="403572696" qtype="3">
+										<span aria-hidden="true" data="false" class="choice403572696 num_option fl " tabindex="-1">B</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p>错</p></div>
+									</div>					
+								</div>
+								
+																
+							
+													</div>
+																																			<div class="padBom50 questionLi fontLabel singleQuesId" typename="判断题" id="question403572697" data="403572697" tabindex="0" role="option" aria-label="题目 25. ">
+																					<h3 aria-hidden="true" class="mark_name colorDeep fontLabel workTextWrap" tabindex="0" role="option">25.
+																<span class="colorShallow">(判断题)</span>
+																<p><br><span style="color: rgb(51, 51, 51); font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, SimSun, sans-serif; font-size: 14px; font-weight: 700; background-color: rgb(255, 255, 255);">匿名内部类适合创建那种只需要使用一次的类，它可以实现一个或多个接口，或者继承一个父类。（ &nbsp; &nbsp; &nbsp;）</span></p>															</h3>
+							<div class="clear"></div>
+														<input type="hidden" id="answertype403572697" name="answertype403572697" value="3">
+
+																						<input type="hidden" id="answer403572697" name="answer403572697" value="">
+								<div class="stem_answer qtDetail">
+									<div class="clearfix answerBg" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="A对选择" qid="403572697" qtype="3">
+										<span aria-hidden="true" data="true" class="choice403572697 num_option fl " tabindex="-1">A</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p>对</p></div>
+									</div>
+									<div class="clearfix answerBg" onclick="addChoice(this);" onkeydown="addChoiceKeyDown(this)" tabindex="0" role="radio" aria-label="B错选择" qid="403572697" qtype="3">
+										<span aria-hidden="true" data="false" class="choice403572697 num_option fl " tabindex="-1">B</span>
+										<div aria-hidden="true" class="fl answer_p" tabindex="-1"><p>错</p></div>
+									</div>					
+								</div>
+								
+																
+							
+													</div>
+															</div>
+										</form>
+
+<script>
+  function addChoice(el) {
+    var qid = el.getAttribute('qid')
+    var root = document.getElementById('question' + qid)
+    if (!root) return
+    Array.prototype.forEach.call(root.querySelectorAll('[qid][qtype]'), function (x) { x.classList.remove('check_answer') })
+    el.classList.add('check_answer')
+    var span = el.querySelector('.num_option')
+    var data = span ? span.getAttribute('data') : ''
+    var input = root.querySelector('input[name="answer' + qid + '"]')
+    if (input) input.value = data
+  }
+  function addChoiceKeyDown(event) {
+    if (event && (event.key === 'Enter' || event.key === ' ')) addChoice(event.currentTarget || event.target)
+  }
+  function addMultipleChoice(el) {
+    var qid = el.getAttribute('qid')
+    var root = document.getElementById('question' + qid)
+    if (!root) return
+    el.classList.toggle('check_answer')
+    var letters = []
+    Array.prototype.forEach.call(root.querySelectorAll('[qid][qtype].check_answer'), function (x) {
+      var span = x.querySelector('.num_option')
+      if (span) letters.push(span.getAttribute('data'))
+    })
+    var input = root.querySelector('input[name="answer' + qid + '"]')
+    if (input) input.value = letters.sort().join('')
+  }
+  function btnBlueSubmit() { window.__submitted = true }
+  function savePaper() { window.__saved = true }
+</script>
+
+</body>
+</html>
