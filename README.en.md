@@ -40,13 +40,35 @@ Day to day it is one sentence:
 
 ## Install
 
+Three routes, best first.
+
+**1. Plugin market** — search “学习通” or `chaoxing` in the DSH Go market and install an exact version. The entry is named `dsh-chaoxing`; the market does the tarball and integrity checks.
+
+**2. npm** — package `dsh-chaoxing`:
+
 ```
 plugin_manager
   action: install_bundle
-  target: D:\Projects\MyDsh\dsh-chaoxing
+  target: dsh-chaoxing@0.1.0
 ```
 
-Takes effect immediately: six `chaoxing_*` tools and the `/chaoxing` command. After you edit the plugin's own source, toggle `set_bundle` off and on to reload.
+`@0.1.0` is the exact version; omit it to take `latest`. Takes effect immediately: six `chaoxing_*` tools and the `/chaoxing` command. After you edit the plugin's own source, toggle `set_bundle` off and on to reload.
+
+**3. Local directory** — for development:
+
+```
+plugin_manager
+  action: install_bundle
+  target: link:D:\Projects\MyDsh\dsh-chaoxing
+```
+
+### When the install fails
+
+| Error | Real cause | Fix |
+|---|---|---|
+| `EPERM ... rename '...dsh-chaoxing_tmp_...' -> '...dsh-chaoxing'` | The old install entry still occupies that directory — typical when switching from a local link to npm/market | Delete `<profile>\node_modules\dsh-chaoxing` and retry. The “fix permissions” hint is misleading |
+| `pnpm.mjs` not found | The distribution shipped `resources/runtime/primary-runtime/dependencies` empty | See the collapsible block below |
+| Installed but no tools | The bundle is installed but disabled, or this session did not reload | Toggle `set_bundle`; if still missing, check `plugin_manager list_plugins` for `dsh-chaoxing` |
 
 <details>
 <summary>If <code>install_bundle</code> complains about a missing pnpm</summary>
