@@ -205,6 +205,8 @@ Chrome 用独立目录，**登录态和 Edge 分开**：切到 Chrome 要单独�
 
 分层与依赖方向见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
 
+维护者发布流程见 [docs/RELEASE.md](docs/RELEASE.md)。
+
 ## 依赖与平台
 
 | | |

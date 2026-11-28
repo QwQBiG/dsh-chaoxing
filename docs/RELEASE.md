@@ -1,0 +1,89 @@
+# 发布
+
+给维护者看的。三道门：npm → 市场 → 自检。
+
+## 0. 前置
+
+- npm 登录：`npm whoami` 能返回用户名（本机当前 token 是 401，要先 `npm login` 或换一个新 token）
+- `package.json` 的 `version` 是**要发的那个精确版本**，市场只接受精确版本
+- 许可证是 OSI 认可的（本仓库：`Apache-2.0`）
+
+## 1. 发 npm
+
+```powershell
+npm whoami                                  # 必须先能返回用户名
+npm test                                    # 76 项，秒级
+npm pack --dry-run                          # 看一眼内容：12 个文件，不该有 fixtures/
+npm publish --access public                 # 非 scoped 包不需要 --access，写上无害
+npm view dsh-chaoxing@0.1.0 dist.tarball    # 确认能查到，市场会去下这个 tarball
+```
+
+发布后这两条应该都对：
+
+```powershell
+npm view dsh-chaoxing version               # 0.1.0
+npm view dsh-chaoxing license               # Apache-2.0
+```
+
+## 2. 上市场
+
+市场：DSH Go 插件市场，仓库 `ccch1mneyyy/dsh-go-market`。
+规则摘要：**一个 PR 只加/改一个条目**，条目里写精确版本，不写 `tier`、风险、完整性或审核结论。
+
+条目文件路径：`plugins/dsh-chaoxing.json`（非 scoped 包用 `<包名>.json`）
+
+```json
+{
+  "name": "dsh-chaoxing",
+  "version": "0.1.0",
+  "title": {
+    "zh": "学习通答题填充",
+    "en": "Chaoxing answer filler"
+  },
+  "summary": {
+    "zh": "读完一页学习通作业，答好、点好、填好，停在提交按钮前面",
+    "en": "Reads a whole Chaoxing assignment, answers it, fills it, then stops before Submit"
+  },
+  "category": "productivity",
+  "screenshots": [],
+  "homepage": "https://github.com/QwQBiG/dsh-chaoxing"
+}
+```
+
+`category` 只能是 `tools` / `media` / `productivity` / `communication` / `other`；这里选 `productivity`（学习/作业场景），如果市场方倾向 `tools` 就改一个词。
+
+```powershell
+gh repo fork ccch1mneyyy/dsh-go-market --clone
+# 在 fork 里：新增 plugins/dsh-chaoxing.json，内容如上
+git checkout -b add/dsh-chaoxing
+git add plugins/dsh-chaoxing.json
+git commit -m "add dsh-chaoxing 0.1.0"
+git push -u origin add/dsh-chaoxing
+gh pr create --repo ccch1mneyyy/dsh-go-market --base main --head <你的账号>:add/dsh-chaoxing \
+  --title "add dsh-chaoxing 0.1.0" --body "Chaoxing (Xuexitong) assignment filler for DSH. $npm 包 dsh-chaoxing@0.1.0，Apache-2.0。"
+```
+
+市场的自动检查会：重新下载 npm tarball、核对 SHA-512、读包内真实 `package.json` 与 bundle patch、查 npm 公告。**不会执行包内脚本**。全部通过后自动合并，无需人工审批。
+
+会挡住的：版本不存在、许可不在 SPDX OSI 清单、包体积 > 50 MiB、包身份 / SHA-512 / bundle patch 不一致、格式 1 无效、上了 high/critical 公告、提交了 `tier`、必需的网络查询失败。
+
+只标记不挡的：安装生命周期脚本或原生二进制（high）、子进程 / 文件写入 / 大型压缩源码（medium）、网络调用（low）。本插件会被标出「子进程」和「文件写入」——它要起浏览器、写字形缓存，这是事实，不是误报。
+
+## 3. 发完自检
+
+```powershell
+# 从 npm 装一遍（不是 link），确认能起来
+plugin_manager
+  action: install_bundle
+  target: dsh-chaoxing@0.1.0
+```
+
+然后 `chaoxing_status` 有返回、`/chaoxing` 能列状态。切回开发链接见 README 的安装段。
+
+## 版本号
+
+- 修 bug、改文案：`patch`
+- 加功能、加设置项：`minor`
+- 破坏兼容（改工具参数、改答案格式）：`major`
+
+市场里同一个文件只留最新版本号，**不追加历史版本**。
