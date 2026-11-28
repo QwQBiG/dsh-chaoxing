@@ -232,15 +232,15 @@ node tools/cli.mjs shot   --out shot.png
 | `lib/format.mjs` | 题型码、答案格式归一化与校验 |
 | `lib/guard.mjs` | 闸门：计划审计、回读比对 |
 | `fixtures/paper.html` | 真实试卷 DOM（`tools/capture-fixture.mjs` 抓的） |
-| `test/` | 单测 71 项 + 浏览器回归 23 项 |
+| `test/` | 单测 87 项 + 浏览器回归 25 项 |
 
 ## 改代码时
 
 工具 schema 的 `type` 只写单个字符串。写成 `type: ['string', 'null']` 这种联合类型，DSH 注册时直接抛 `JsonSchemaError: schema.properties.<x>.type must be a single type string`，整个插件激活失败、6 个工具全部消失。可空字段用空字符串 / 空对象表达，别用 null。
 
 ```powershell
-npm test           # 纯函数 + 配置面检查，71 项，秒级
-npm run test:e2e   # 浏览器回归，23 项，用 9412 端口和临时 profile，不碰你的登录态
+npm test           # 纯函数 + 配置面检查，87 项，秒级
+npm run test:e2e   # 浏览器回归，25 项，用 9412 端口和临时 profile，不碰你的登录态
 npm run probe      # 一次冒烟：读→填→校验
 ```
 
