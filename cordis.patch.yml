@@ -10,6 +10,7 @@
         headless: false
         attachTimeoutMs: 15000
         decodeGlyphs: true
+        downloadImages: true
         dataDir: ''
         checkMode: readback
         minConfidence: 0.75
