@@ -232,3 +232,24 @@ test('strict refuses a partial pass instead of pretending the page is complete',
   assert.ok(missing.length >= 24, `expected the other questions to be reported, got ${missing.length}`)
   assert.match(missing[0].detail, /readback/)
 })
+
+/**
+ * Stability coverage for the window a navigation race lived in.
+ *
+ * The original flake was a fill starting while the previous document was still going away, so this
+ * reloads and fills immediately, five times. What it does **not** do: prove the `performance.timeOrigin`
+ * check in `Page.navigate` is what fixes it — removing that check on purpose leaves this test green,
+ * because the 800 ms URL-stability window already covers a local fixture. The guard stays as a
+ * defensive check on document identity; the evidence for the original flake is the before/after of
+ * this suite, not this test.
+ */
+test('five reloads in a row never click into a dying document', async () => {
+  for (let attempt = 1; attempt <= 5; attempt++) {
+    await freshPage()
+    const answers = buildAnswers(read.questions).slice(0, 3)
+    // Three of 25 questions, so blanks have to be allowed; the point is where the clicks land.
+    const result = await session.fill({ answers, check: 'readback', allowBlank: true })
+    assert.equal(result.verdict, 'verified', `reload ${attempt}: ${JSON.stringify(result.verify?.issues)}`)
+    assert.equal(result.applied.clicks, 3, `reload ${attempt} must click three times, no more`)
+  }
+})
