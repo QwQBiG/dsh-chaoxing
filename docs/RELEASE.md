@@ -20,6 +20,17 @@
 在浏览器里做一次——要么临时取消「Require two-factor authentication for write actions」，要么用
 `Manage Recovery Codes` 生成一个恢复码当 `--otp` 用。
 
+> **别用恢复码去发布。** npm 对"使用恢复码"这个动作有 **72 小时安全冻结**：期间不能发布、不能建
+> token、不能改账号设置，到期自动解除。冻结期内反复重试没有意义。
+> 出处：[npm Docs](https://docs.npmjs.com/recovering-your-2fa-enabled-account/)、
+> [GitHub Changelog](https://github.blog/changelog/2026-09-09-npm-extends-recovery-code-security-holds-to-all-accounts/)
+>
+> 可行的替代：在浏览器里生成一个**带 Bypass 2FA 的 granular token**（安全钥匙确认），写进本机
+> `~/.npmrc`，再用它发布——不触发冻结，也不需要 TOTP。
+
+`.github/workflows/publish.yml` 在包还不存在时会直接报错退出，所以 trusted publisher 配好之前
+不要推 `v*` tag，否则只会多一条红色的运行记录。
+
 首版发成功后的一次性配置：npmjs.com → 包 → Settings → Publishing access → Add trusted publisher，
 填 GitHub 仓库 `QwQBiG/dsh-chaoxing`、workflow `publish.yml`。之后 `.github/workflows/publish.yml`
 接管，`v*` tag 一推就发，带 provenance 证明。
