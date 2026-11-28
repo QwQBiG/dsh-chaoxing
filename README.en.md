@@ -163,6 +163,18 @@ Or configure it in `cordis.patch.yml`:
     browser: chrome
 ```
 
+## Sign-in state
+
+The session lives in the browser profile (`~/.dsh/chaoxing/browser`, or `browser-chrome` for Chrome). It drops in three different ways, and they look different:
+
+| Symptom | Cause | What to do |
+|---|---|---|
+| `chaoxing_read` says the browser is not signed in, and the page is `passport2.chaoxing.com/...` | The session expired, or that window was closed | Scan once in that window, then read again |
+| `chaoxing_status` says `login-page` while the window looks signed in | The page was read while still bouncing through the referral chain | Let it settle; `chaoxing_open` waits for the URL to stop moving |
+| Signed in on Edge, then Chrome asks again | Each browser keeps its own profile directory | By design. Switching back keeps the Edge session; pin `browser` if you only want to sign in once |
+
+**Do not close that browser window.** Closing it loses the non-persistent session cookies and you will have to scan again. `headless: true` hides the window, so the first sign-in cannot work there.
+
 ## How it works (skippable)
 
 - **The questions sit three iframes deep** (`studentstudy → knowledge/cards → work/index.html → doHomeWorkNew`), one of them cross-origin. The plugin walks every execution context, runs the same extractor in each frame, then merges and de-duplicates by `qid`.

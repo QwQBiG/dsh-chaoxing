@@ -163,6 +163,18 @@ Chrome 用独立目录，**登录态和 Edge 分开**：切到 Chrome 要单独�
     browser: chrome
 ```
 
+## 登录态
+
+登录态存在浏览器配置目录里（`~/.dsh/chaoxing/browser`，Chrome 是 `browser-chrome`）。三种掉法，表现不一样：
+
+| 现象 | 原因 | 怎么办 |
+|---|---|---|
+| `chaoxing_read` 说「这个浏览器还没登录学习通」，当前页是 `passport2.chaoxing.com/...` | 会话过期，或那个浏览器窗口被关过 | 在那个窗口里扫码一次，然后直接再读一次 |
+| `chaoxing_status` 报 `login-page`，但窗口里看起来已经登录 | 页面还在跳转链上就被读了 | 等页面停稳再看；`chaoxing_open` 会等 URL 稳定才返回 |
+| Edge 里登录着，切到 Chrome 又要登录 | 两个浏览器各用一份配置目录 | 设计如此。换回 Edge 原来的登录还在；只想登一次就把 `browser` 固定成那个浏览器 |
+
+**别关那个浏览器窗口。** 关掉之后非持久化的会话 cookie 会丢，下次要重扫。`headless: true` 首次登录时看不到窗口，也会卡在这一步。
+
 ## 原理（可以不看）
 
 - **题目藏在三层 iframe 里**（`studentstudy → knowledge/cards → work/index.html → doHomeWorkNew`），其中一层跨域。插件遍历所有执行上下文，每帧跑同一个抽取器，按 `qid` 合并去重。
