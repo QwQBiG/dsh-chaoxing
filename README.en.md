@@ -213,4 +213,4 @@ A personal tool: use it on your own account and on coursework you are entitled t
 
 ## License
 
-[MIT](LICENSE)
+Apache License 2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE)

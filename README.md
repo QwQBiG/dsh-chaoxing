@@ -213,4 +213,4 @@ npm run test:e2e
 
 ## License
 
-[MIT](LICENSE)
+Apache License 2.0 —— 见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)
