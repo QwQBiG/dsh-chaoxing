@@ -43,7 +43,12 @@ before(async () => {
   profileDir = await mkdtemp(path.join(tmpdir(), 'cx-e2e-profile-'))
   server = http.createServer(async (req, res) => {
     try {
-      const rel = decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/^\/+/, '') || 'paper.html'
+      const request = new URL(req.url, 'http://x')
+      // `?delay=` widens the window between "navigate sent" and "new document committed", which is
+      // exactly the window the navigation race lived in.
+      const delay = Number(request.searchParams.get('delay') ?? 0)
+      if (delay > 0) await new Promise((resolve) => setTimeout(resolve, delay))
+      const rel = decodeURIComponent(request.pathname).replace(/^\/+/, '') || 'paper.html'
       const body = await readFile(path.join(fixtures, rel))
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' })
       res.end(body)
@@ -237,11 +242,7 @@ test('strict refuses a partial pass instead of pretending the page is complete',
  * Stability coverage for the window a navigation race lived in.
  *
  * The original flake was a fill starting while the previous document was still going away, so this
- * reloads and fills immediately, five times. What it does **not** do: prove the `performance.timeOrigin`
- * check in `Page.navigate` is what fixes it — removing that check on purpose leaves this test green,
- * because the 800 ms URL-stability window already covers a local fixture. The guard stays as a
- * defensive check on document identity; the evidence for the original flake is the before/after of
- * this suite, not this test.
+ * reloads and fills immediately, five times.
  */
 test('five reloads in a row never click into a dying document', async () => {
   for (let attempt = 1; attempt <= 5; attempt++) {
@@ -252,4 +253,24 @@ test('five reloads in a row never click into a dying document', async () => {
     assert.equal(result.verdict, 'verified', `reload ${attempt}: ${JSON.stringify(result.verify?.issues)}`)
     assert.equal(result.applied.clicks, 3, `reload ${attempt} must click three times, no more`)
   }
+})
+
+/**
+ * The contract `navigate` promises: when it returns, the document in the page is the new one.
+ *
+ * The stability window is zero here and the server holds the HTML for 1500ms, so the only thing that
+ * can keep a caller away from the outgoing document is the `performance.timeOrigin` check.
+ */
+test('navigate never returns while the outgoing document is still the live one', async () => {
+  const page = await session.page()
+  const before = await page.evaluate('performance.timeOrigin').catch(() => 0)
+
+  const fresh = await session.read({ url: `${target}?delay=1500`, reload: true, stableForMs: 0 })
+  const after = await page.evaluate('performance.timeOrigin').catch(() => 0)
+
+  assert.notEqual(after, before, 'read returned before the new document existed')
+  assert.equal(fresh.questions.length, 25, 'the slow response must still be the same paper')
+
+  // Let any still-pending navigation settle so later tests start from a quiet page.
+  await new Promise((resolve) => setTimeout(resolve, 2000))
 })
