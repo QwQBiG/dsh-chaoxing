@@ -153,6 +153,7 @@ chaoxing_fill { answers: [ {qid: "…", answer: "…", confidence: 0.95} ],
 | `headless` | `false` | 无头模式。首次登录必须关掉，否则看不到窗口 |
 | `attachTimeoutMs` | `15000` | 连 DevTools 的等待上限。超时报错而不是卡死 |
 | `decodeGlyphs` | `true` | 自动解析字体加密的乱码文字并导出字形图 |
+| `downloadImages` | `true` | 把题干里的图片/公式下载到本地，read 返回本地路径；关掉只给原始 URL |
 | `dataDir` | 空 | 字形缓存和字形图目录，留空用 `~/.dsh/chaoxing` |
 | `checkMode` | `readback` | 默认校验强度：`none` / `readback` / `strict` |
 | `minConfidence` | `0.75` | 低于这个置信度的题只报警告，不拦截 |
@@ -239,7 +240,7 @@ npm run test:e2e
 ## 已知限制
 
 - 选择器跟平台改版：学习通有三代页面（`mooc2-ans` / `mooc-ans` / 老 `mycourse`），换版后抽取器可能要跟着修。`chaoxing_read` 的 `frames` 字段会告诉你是哪一帧读到的。
-- 图片题、公式题：题干里的 `<img>` 只回传 URL，不去取内容；这类题要模型自己看图。
+- 图片题、公式题：题干里的图片会下载到 `~/.dsh/chaoxing/images/`（按 URL 内容寻址，重复读不重复下），`chaoxing_read` 返回本地路径；下载失败的那几张保留原始 URL，报告里会标出来。
 - 主观题（简答/论述）：能填，但真实页面里的富文本编辑器（`contenteditable`）没有端到端验证过，只在 fixture 上验过 `input`/`textarea`。
 - 题型码覆盖 0–7：0 单选 / 1 多选 / 2 填空 / 3 判断 / 4 简答 / 5 名词解释 / 6 论述 / 7 计算。5–7 一律按长答案处理（格式校验按文本，按项目规则不往页面里打字）。
 - 桌面客户端（`cxstudy.exe`）里打开的节点不支持，只支持网页版。

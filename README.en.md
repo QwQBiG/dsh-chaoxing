@@ -153,6 +153,7 @@ Everything lives in **Settings → Plugins → dsh-chaoxing** and applies immedi
 | `headless` | `false` | Headless mode. Keep it off for the first sign-in |
 | `attachTimeoutMs` | `15000` | DevTools attach deadline; fails loudly instead of hanging |
 | `decodeGlyphs` | `true` | Decode font-obfuscated text and export a sprite |
+| `downloadImages` | `true` | Cache stem images/formulas locally so `read` returns local paths; off means raw URLs only |
 | `dataDir` | empty | Glyph cache directory; defaults to `~/.dsh/chaoxing` |
 | `checkMode` | `readback` | Default verification: `none` / `readback` / `strict` |
 | `minConfidence` | `0.75` | Below this, questions are flagged but not blocked |
@@ -239,7 +240,7 @@ npm run test:e2e
 ## Known limits
 
 - Selectors track the platform: Chaoxing has three generations of pages (`mooc2-ans` / `mooc-ans` / the old `mycourse`), and a redesign may need extractor fixes. The `frames` field in `chaoxing_read` tells you which frame actually matched.
-- Image and formula questions: `<img>` sources are returned as URLs, not fetched; the model has to look at them.
+- Image and formula questions: stem images are cached under `~/.dsh/chaoxing/images/` (content-addressed by URL, so a repeated read downloads nothing) and `chaoxing_read` returns local paths; any image that failed to download keeps its original URL and is counted in the report.
 - Essays: fillable, but the real page's rich-text editor (`contenteditable`) is not covered end to end — only `input`/`textarea` are.
 - Type codes 0–7 are all recognised: single, multiple, blank, judge, essay, glossary, discussion, calculation. 5–7 are long answers — validated as free text, and by project policy not typed into the page.
 - The desktop client (`cxstudy.exe`) is not supported; web pages only.
