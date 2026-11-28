@@ -4,9 +4,25 @@
 
 ## 0. 前置
 
-- npm 登录：`npm whoami` 能返回用户名（本机当前 token 是 401，要先 `npm login` 或换一个新 token）
+- npm 登录：`npm whoami` 能返回用户名
 - `package.json` 的 `version` 是**要发的那个精确版本**，市场只接受精确版本
 - 许可证是 OSI 认可的（本仓库：`Apache-2.0`）
+
+### 首版与后续，走两条不同的路
+
+| | 首版（包还不存在） | 之后每一版 |
+|---|---|---|
+| 方式 | 手工 `npm publish`，需要过 2FA | 打 tag，CI 用 OIDC 发布 |
+| 验证码 | 要（TOTP 或恢复码），或临时关掉「写操作要 2FA」 | **不要**，也不需要 npm token |
+| 为什么 | npm 不允许给不存在的包配 trusted publisher | 已经配好 trusted publisher |
+
+**账号只有 WebAuthn 安全钥匙、没有 TOTP 时**（本仓库作者的情况）：CLI 的 `--otp=` 拿不到码，只能
+在浏览器里做一次——要么临时取消「Require two-factor authentication for write actions」，要么用
+`Manage Recovery Codes` 生成一个恢复码当 `--otp` 用。
+
+首版发成功后的一次性配置：npmjs.com → 包 → Settings → Publishing access → Add trusted publisher，
+填 GitHub 仓库 `QwQBiG/dsh-chaoxing`、workflow `publish.yml`。之后 `.github/workflows/publish.yml`
+接管，`v*` tag 一推就发，带 provenance 证明。
 
 ## 1. 发 npm
 
