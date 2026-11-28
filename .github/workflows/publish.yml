@@ -1,0 +1,40 @@
+name: publish
+
+# Releases after the first one need no OTP and no npm token: npm mints a short-lived credential for
+# this exact repository + workflow (trusted publishing), and the artifact carries a provenance
+# attestation. Prerequisite, done once on npmjs.com: package → Settings → Publishing access →
+# add a trusted publisher for QwQBiG/dsh-chaoxing, workflow `publish.yml`.
+#
+# The very first version cannot use this: npm refuses to attach a trusted publisher to a package that
+# does not exist yet, so 0.1.0 was published by hand.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  npm:
+    name: publish to npm
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.13"
+          registry-url: "https://registry.npmjs.org"
+
+      # OIDC publishing needs an npm new enough to speak it.
+      - name: Use the latest npm
+        run: npm install -g npm@latest
+
+      - name: Test before publishing anything
+        run: npm test
+
+      - name: Publish
+        run: npm publish --provenance --access public
