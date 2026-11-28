@@ -11,6 +11,7 @@
         attachTimeoutMs: 15000
         decodeGlyphs: true
         downloadImages: true
+        useVerdictCache: true
         dataDir: ''
         checkMode: readback
         minConfidence: 0.75
