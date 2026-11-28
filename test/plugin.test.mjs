@@ -235,6 +235,32 @@ test('a dropped submission target is reported as absent, never as pressed', () =
   assert.doesNotMatch(text, /回读：/)
 })
 
+test('status marks which of several open tabs is the one being driven', () => {
+  const text = renderOf('chaoxing_status')({
+    browser: 'running',
+    port: 9411,
+    version: 'Edg/158.0.4370.45',
+    family: 'edge',
+    url: 'https://mooc1-api.chaoxing.com/mooc-ans/mooc2/work/dowork?x=1',
+    login: 'content',
+    attached: true,
+    pages: [
+      { url: 'https://mooc1-api.chaoxing.com/mooc-ans/mooc2/work/dowork?x=1', title: '作业 - 学习通', attached: true },
+      { url: 'https://mooc1-api.chaoxing.com/mycourse', title: '课程 - 学习通', attached: false },
+      { url: 'https://passport2.chaoxing.com/login', title: '登录', attached: false },
+    ],
+  })
+  assert.match(text, /\* 作业 - 学习通/)
+  assert.match(text, / {2}课程 - 学习通/)
+  assert.match(text, /正在驱动/)
+})
+
+test('status truncates a browser with a dozen tabs and says how many are hidden', () => {
+  const pages = Array.from({ length: 11 }, (_, i) => ({ url: `https://x/${i}`, title: `tab ${i}`, attached: i === 0 }))
+  const text = renderOf('chaoxing_status')({ browser: 'running', port: 9411, pages, login: 'content', attached: true, url: 'https://x/0' })
+  assert.match(text, /还有 3 个/)
+})
+
 test('a paper whose formulas live in images says so instead of answering blind', () => {
   const text = renderOf('chaoxing_read')({
     ...PAPER,
