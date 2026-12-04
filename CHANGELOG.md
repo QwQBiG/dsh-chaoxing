@@ -2,6 +2,26 @@
 
 版本号规则见 [docs/RELEASE.md](docs/RELEASE.md)：修 bug / 改文案走 patch，加功能走 minor，改工具参数或答案格式走 major。
 
+## 0.3.2
+
+三轮全面 review 的结果。行为没变、契约更准、两个缓存不再白转。
+
+**修正**
+
+- **图片缓存第二轮仍然重新下载**：文件名跟 content-type 走，命中检查却按 URL 猜的扩展名找。URL 没有扩展名时（学习通 `…/star3/origin/<hash>` 就是）两次名字永远不一致。现在 `images/index.json` 记住 `url → 文件名`，索引按插入顺序裁到最近 1000 条；旧缓存不需要迁移。
+- **裁决缓存没有上限**：`verdicts.json` 只增不减。现在保留最近 500 条，按 `at` 淘汰最旧的。
+- **`tools/inspect.mjs` 对真实页面满屏 `Cannot find context with specified id`**：导航后立刻遍历上下文列表，拿到的是旧文档的 id。现在等上下文稳定再跑，并新增 `--port`（非默认端口自动用临时 profile），诊断不会把你正在答题的标签页导航走。
+
+**整理**
+
+- 输出 schema 补齐渲染层真正依赖的字段：`status` 的 `port/channel/family/version/exe/lastRead`、`read` 的 `page`、`fill` 的 `partial/planned/unanswered/verdictsSaved`
+- 删掉 `format.mjs` 里零引用的 `TYPE_LABEL`、`countBlanks`；去掉 `session.check({check})` 与 `Page#attachChild(params, parentSession)` 的死参数
+- `docs/02-流程契约.md` 按当前实现重写（考试页、编辑器写入、`|` 只对填空切分、局部补填、幂等差异）
+- `docs/01-选型报告.md` 移到 `research/`：它是实现前调研，里面的"提交"通道并未采用，不该跟着 npm 包发出去
+- 新增测试：每个设置项都必须出现在两份 README 表里；图片索引裁剪；裁决缓存封顶；简答保留 `|`
+
+合计 **93 项单测 + 35 项浏览器回归**。
+
 ## 0.3.1
 
 一次真实作业（4 道计算机组成原理简答）暴露的三个问题，全修在插件里而不是靠人工绕。
