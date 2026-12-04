@@ -178,3 +178,12 @@ test('a partial second pass does not call the rest of the page drift', () => {
   assert.equal(partial.ok, true, JSON.stringify(partial.issues))
   assert.equal(partial.checked, 1)
 })
+
+test('a text answer that differs only in whitespace still counts as applied', () => {
+  const plan = buildPlan([{ qid: '4', answer: '北京 是 首都' }])
+  auditPlan(plan, QUESTIONS, {})
+  const verify = diffVerify(plan, [{ qid: '4', titleKey: 'k4', value: '北京\n是\t首都' }])
+  assert.equal(verify.ok, true, JSON.stringify(verify.issues))
+  const drifted = diffVerify(plan, [{ qid: '4', titleKey: 'k4', value: '上海 是 首都' }])
+  assert.equal(drifted.ok, false, 'a real difference must still be reported')
+})

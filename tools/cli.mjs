@@ -85,7 +85,7 @@ async function main() {
     process.stdout.write(`\n${read.questions.length} questions\n`)
     for (const q of read.questions) {
       const opts = q.options.map((o) => `${o.letter}.${o.text}`).join(' ')
-      process.stdout.write(`${q.number}. [${q.type}] ${q.title}\n   ${opts || `(blank fields: ${q.blanks})`}\n`)
+      process.stdout.write(`${q.number}. [${q.type}] ${q.title}\n   ${opts || `(blank fields: ${q.blanks?.count ?? 0})`}\n`)
     }
     return
   }

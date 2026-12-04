@@ -2,6 +2,21 @@
 
 版本号规则见 [docs/RELEASE.md](docs/RELEASE.md)：修 bug / 改文案走 patch，加功能走 minor，改工具参数或答案格式走 major。
 
+## 0.3.0
+
+**新增**
+
+- **考试页（exam surface）支持**：选项按学生打乱，答案改按 `span.num_option[data]` 的键解析；题型取 `input[name="type<qid>"]`；空数取 `blankNum<qid>`。
+- **UEditor 写入**：填空与简答的编辑区在 iframe 里，`textarea` 只是镜像。新 `pageSetField` 走 `setContent + sync`，并把前导空格写成 `&nbsp;`，代码缩进不再被 HTML 吃掉。
+- `chaoxing_read` 识别到考试页时明确提示「选项被打乱、答案按 data 键走」，不再让模型猜。
+- `docs/EXAM.md` 记录两套 DOM 的差异与三个坑（打乱、UEditor、实体与缩进）。
+
+**修正**
+
+- 回读比对忽略空白差异，并解码 `&quot;` / `&#39;` 等实体：编辑器存的是 HTML，原来会误报不一致。
+- `blanks` 之前是数字而报告层按 `{count}` 读，填空处数从来没显示过；现在统一成 `{count, declared}`。
+- `else` 缺少花括号导致 `z='好'` 无条件执行（第 25 题）——这条写进了 AGENTS.md 的代码题规则：能编译就先编译。
+
 ## 0.2.0
 
 **新增**
