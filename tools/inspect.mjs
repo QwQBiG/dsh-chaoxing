@@ -22,6 +22,8 @@ const flag = (name, fallback = null) => {
 
 const url = flag('url')
 const outDir = path.resolve(flag('out', 'tmp-inspect'))
+// A separate port keeps a diagnostic run from navigating the tab a person is working in.
+const port = Number(flag('port', '9411'))
 const qIndex = Number(flag('q', 0))
 
 if (!url) {
@@ -75,16 +77,42 @@ const DUMP = `(() => {
   }
 })()`
 
+/**
+ * Wait until the execution-context list stops changing.
+ *
+ * The page navigates first, and the old document's contexts die while the new one's appear; iterating
+ * the list captured mid-flight produced "Cannot find context with specified id" for every frame.
+ */
+async function stableContexts(page, timeoutMs = 8000) {
+  let last = -1
+  let since = Date.now()
+  const deadline = Date.now() + timeoutMs
+  while (Date.now() < deadline) {
+    const count = page.contexts.length
+    if (count > 0 && count === last && Date.now() - since > 600) return page.contexts
+    if (count !== last) {
+      last = count
+      since = Date.now()
+    }
+    await new Promise((resolve) => setTimeout(resolve, 150))
+  }
+  return page.contexts
+}
+
 async function main() {
-  await ensureBrowser({ port: 9411 })
-  const page = await attachPage({ port: 9411 })
+  // A second instance cannot share the profile the live browser already holds, so a diagnostic port
+  // gets its own throwaway profile.
+  const profile = port === 9411 ? undefined : path.join(outDir, `profile-`)
+  await ensureBrowser({ port: port, userDataDir: profile })
+  const page = await attachPage({ port: port })
   await page.navigate(url, { settleMs: 1500 })
   await mkdir(outDir, { recursive: true })
 
-  process.stdout.write(`url: ${await page.url()}\ncontexts: ${page.contexts.length}\n\n`)
+  const contexts = await stableContexts(page)
+  process.stdout.write(`url: ${await page.url()}\ncontexts: ${contexts.length}\n\n`)
 
   let holder = null
-  for (const ctx of page.contexts) {
+  for (const ctx of contexts) {
     const info = await page.evaluate(PROBE, { sessionId: ctx.sessionId, contextId: ctx.contextId }).catch((error) => ({ error: error.message }))
     if (info.counts) {
       process.stdout.write(`${ctx.origin}\n  title: ${info.title}\n  counts: ${JSON.stringify(info.counts)}\n  types: ${JSON.stringify(info.types)}\n`)
@@ -100,10 +128,12 @@ async function main() {
     return
   }
 
-  const dump = await page.evaluate(DUMP, { sessionId: holder.sessionId, contextId: holder.contextId })
+  // Re-resolve the frame right before dumping: a context id captured above can already be gone.
+  const fresh = (await stableContexts(page)).find((ctx) => ctx.origin === holder.origin) ?? holder
+  const dump = await page.evaluate(DUMP, { sessionId: fresh.sessionId, contextId: fresh.contextId })
   const file = path.join(outDir, `question-${qIndex}.html`)
   await writeFile(file, dump.html ?? dump.error ?? '(none)', 'utf8')
-  process.stdout.write(`question frame: ${holder.origin}\n`)
+  process.stdout.write(`question frame: ${fresh.origin}\n`)
   process.stdout.write(`question[${qIndex}] ${dump.id} typename=${dump.typename} bytes=${dump.length}\n`)
   process.stdout.write(`wrote ${file}\n`)
 }

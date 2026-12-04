@@ -47,3 +47,13 @@ test('the intro users read is one line, and the detail page it names exists', ()
     assert.ok(existsSync(new URL(`../${meta.detail}`, import.meta.url)), `meta.detail ${meta.detail} does not exist`)
   }
 })
+
+test('every setting appears in both README tables, so the docs cannot drift from the form', () => {
+  // The settings table is what a person reads before touching anything: a knob that exists but is not
+  // listed there is invisible, and a listed knob that no longer exists is a lie.
+  for (const file of ['README.md', 'README.en.md']) {
+    const text = read(file)
+    const missing = [...declared].filter((key) => !text.includes(`| \`${key}\` |`))
+    assert.deepEqual(missing, [], `${file} does not document: ${missing.join(', ')}`)
+  }
+})

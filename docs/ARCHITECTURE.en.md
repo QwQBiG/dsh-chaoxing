@@ -17,6 +17,8 @@ lib/guard.mjs       gates: plan audit, readback diff (pure)
 lib/format.mjs      type codes, answer normalisation and validation (pure)
 lib/model.mjs       stem normalisation, question identity, SimHash (pure)
 lib/paths.mjs       every path the plugin writes to
+lib/images.mjs      stem images: download and content-addressed cache (`downloadImages`)
+lib/verdicts.mjs    verdict cache: reuse a decided answer per stem (`useVerdictCache`)
 lib/cdp.mjs         minimal DevTools socket wrapper
 lib/host.mjs        resolve packages that ship with the Harness instead of the bundle
 ```
