@@ -226,6 +226,8 @@ z = '好';
 | `frames` 里所有帧都是 0 题 | 页面不是题目页 / 未登录 | 检查 URL，`chaoxing_open` 重新导航 |
 | 页面明明有题，`read` 却报 0 题 | 作业页在 load 之后才异步渲染试卷（已修：默认轮询 6 秒） | 仍为 0 就把设置里的 `readWaitMs` 调大（最大 30000）再读 |
 | `fill` 报 `NO_PAGE` | 页面刚导航或重载，执行上下文还没建立 | 重试一次；再失败就 `chaoxing_read` 重新挂页 |
+| 回读报**每一题**都"不一致"，但页面上内容明明在 | 合并回读结果时被 UEditor iframe 的 `missing` 行遮蔽（已修） | 老版本升级到 0.3.3+；仍出现就贴 `chaoxing_check` 的输出 |
+| 报 "tab … is stuck: accepted the connection but never answered" | 那个标签页的渲染进程挂了，CDP 连得上但不回话 | 关掉那个标签页或整个自动化浏览器窗口，下一次 `chaoxing_read` 会重开（登录态在独立 profile 里） |
 | `page.review === true` | 已批阅的回顾页 | 停下，说明这不是可答页 |
 | `verdict: 'drifted'` | 点击没落地或题干变了 | 看 `verify.issues`；`TITLE_DRIFT` 说明页面重载过，重新 read 再填 |
 | `MISSING_ANSWER` 拦截 | 有题没答案且未开 `allowBlank` | 补答案，或显式 `allowBlank: true` |
@@ -260,14 +262,14 @@ z = '好';
 | `fixtures/exam.html` | 考试页 DOM 样本：打乱选项、UEditor 镜像、blankNum |
 | `fixtures/slow-paper.html` | 晚渲染页面：load 之后 2.5 秒才注入题目 |
 | `docs/EXAM.md` | 考试页与作业页的差异、三个坑、还没验证的部分 |
-| `test/` | 单测 93 项 + 浏览器回归 35 项 |
+| `test/` | 单测 96 项 + 浏览器回归 35 项 |
 
 ## 改代码时
 
 工具 schema 的 `type` 只写单个字符串。写成 `type: ['string', 'null']` 这种联合类型，DSH 注册时直接抛 `JsonSchemaError: schema.properties.<x>.type must be a single type string`，整个插件激活失败、6 个工具全部消失。可空字段用空字符串 / 空对象表达，别用 null。
 
 ```powershell
-npm test           # 纯函数 + 配置面检查，93 项，秒级
+npm test           # 纯函数 + 配置面检查，96 项，秒级
 npm run test:e2e   # 浏览器回归，35 项，四套夹具，独立端口 + 临时 profile
 npm run probe      # 一次冒烟：读→填→校验
 ```

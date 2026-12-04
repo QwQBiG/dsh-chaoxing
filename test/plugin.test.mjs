@@ -306,3 +306,30 @@ test('the exam surface is called out, with the shuffled-key warning', () => {
   assert.match(text, /打乱/)
   assert.match(text, /data 键/)
 })
+
+test('a refused fill renders without a verify object', () => {
+  const render = renderOf('chaoxing_fill')
+  for (const verify of [null, undefined, {}]) {
+    const text = render({
+      verdict: 'refused',
+      applied: { clicks: 0, texts: 0, skipped: 0 },
+      issues: [{ code: 'NO_PAGE', severity: 'blocker' }],
+      unanswered: [],
+      verify,
+    })
+    assert.match(text, /被拦下/)
+    assert.doesNotMatch(text, /回读：/, 'a refusal must not claim a readback result')
+  }
+})
+
+test('a dry run reports the plan and says the page was untouched', () => {
+  const text = renderOf('chaoxing_fill')({
+    verdict: 'dry-run',
+    planned: { clicks: 3, texts: 2, skipped: 1 },
+    applied: { clicks: 0, texts: 0, skipped: 0 },
+    issues: [],
+    unanswered: [],
+  })
+  assert.match(text, /已点 3 处、填 2 处/)
+  assert.match(text, /只算计划，页面没动/)
+})

@@ -1,0 +1,12 @@
+import { attachPage } from '../lib/browser.mjs'
+const flat = (h) => String(h == null ? '' : h)
+  .replace(/<\s*br\s*\/?>/gi, ' ').replace(/<\s*\/\s*p\s*>/gi, ' ')
+  .replace(/<[^>]*>/g, '').replace(/&nbsp;/gi, ' ').replace(/&quot;/gi, '"')
+  .replace(/&#0*39;|&#x0*27;/gi, "'").replace(/&lt;/gi, '<').replace(/&gt;/gi, '>').replace(/&amp;/gi, '&')
+  .replace(/\s+/g, ' ').trim()
+const page = await attachPage({ port: 9411, timeoutMs: 20000 })
+const html = await page.evaluate('document.querySelector(\'textarea[name="answer406112182"]\').value')
+const got = flat(html)
+console.log('stored html len', html.length, 'flat len', got.length)
+console.log('tail:', JSON.stringify(got.slice(-120)))
+console.log('p count:', (html.match(/<p>/g) || []).length)
