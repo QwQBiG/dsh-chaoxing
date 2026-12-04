@@ -1,6 +1,6 @@
 {
   "name": "dsh-chaoxing",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "description": "Reads a whole Chaoxing (Xuexitong) assignment, answers it, fills the options and blanks, then stops before Submit.",
   "exports": {

@@ -40,12 +40,12 @@ DSH 插件。答题用的是你正在对话的模型，不需要另外配 API ke
 
 ## 安装
 
-**① GitHub Release（现在就能装）**——下载 [0.2.0 的 tgz](https://github.com/QwQBiG/dsh-chaoxing/releases/tag/0.2.0)，然后：
+**① GitHub Release（现在就能装）**——下载 [0.3.0 的 tgz](https://github.com/QwQBiG/dsh-chaoxing/releases/tag/0.3.0)，然后：
 
 ```
 plugin_manager
   action: install_bundle
-  target: file:<你下载的完整路径>\dsh-chaoxing-0.2.0.tgz
+  target: file:<你下载的完整路径>\dsh-chaoxing-0.3.0.tgz
 ```
 
 **② npm**——包名 `dsh-chaoxing`，首版发布后会出现在这里：
@@ -53,7 +53,7 @@ plugin_manager
 ```
 plugin_manager
   action: install_bundle
-  target: dsh-chaoxing@0.2.0
+  target: dsh-chaoxing@0.3.0
 ```
 
 **③ 插件市场**——DSH Go 市场收录之后，在市场里搜「学习通」或 `chaoxing` 即可。
@@ -247,6 +247,8 @@ npm run test:e2e
 
 - 选择器跟平台改版：学习通有三代页面（`mooc2-ans` / `mooc-ans` / 老 `mycourse`），换版后抽取器可能要跟着修。`chaoxing_read` 的 `frames` 字段会告诉你是哪一帧读到的。
 - 图片题、公式题：题干里的图片会下载到 `~/.dsh/chaoxing/images/`（按 URL 内容寻址，重复读不重复下），`chaoxing_read` 返回本地路径；下载失败的那几张保留原始 URL，报告里会标出来。
+- **考试页已支持**（`exam-ans/.../exam/preview`）：选项按人打乱，答案按 `span.num_option[data]` 的键解析；填空与简答走 UEditor，换行和代码缩进会保留。细节与坑见 [docs/EXAM.md](docs/EXAM.md)。
+- 考试页点选即保存（每题的自动提交），所以**点之前先算好**；交卷按钮同样不碰。
 - 主观题（简答/论述）：能填，但真实页面里的富文本编辑器（`contenteditable`）没有端到端验证过，只在 fixture 上验过 `input`/`textarea`。
 - 题型码覆盖 0–7：0 单选 / 1 多选 / 2 填空 / 3 判断 / 4 简答 / 5 名词解释 / 6 论述 / 7 计算。5–7 一律按长答案处理（格式校验按文本，按项目规则不往页面里打字）。
 - 桌面客户端（`cxstudy.exe`）里打开的节点不支持，只支持网页版。
