@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>作业作答（晚渲染）</title>
+</head>
+<body>
+<!--
+  The homework page renders its paper from its own XHR after `load`, so `readyState === 'complete'`
+  says nothing about whether questions exist. This fixture reproduces that: the question is injected
+  2.5s after the document is ready, which is exactly the window `chaoxing_read` used to read too early.
+-->
+<div id="paper"></div>
+<button type="button" onclick="window.__submitted = true">提交</button>
+<script>
+  window.__submitted = false
+  setTimeout(function () {
+    document.getElementById('paper').innerHTML = [
+      '<div class="padBom50 questionLi fontLabel singleQuesId" typename="单选题" data="900100">',
+      '  <h3 class="mark_name colorDeep"><span class="colorShallow">(单选题)</span><p>晚到的题目：Java 中定义接口的关键字是</p></h3>',
+      '  <div class="stem_answer">',
+      '    <div class="answerBg" qid="900100" qtype="0"><span class="num_option">A</span><div class="answer_p"><p>class</p></div></div>',
+      '    <div class="answerBg" qid="900100" qtype="0"><span class="num_option">B</span><div class="answer_p"><p>interface</p></div></div>',
+      '  </div>',
+      '</div>',
+    ].join('')
+  }, 2500)
+</script>
+</body>
+</html>

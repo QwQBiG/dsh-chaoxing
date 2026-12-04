@@ -224,6 +224,8 @@ z = '好';
 | `textDecode: 'pending'` 且 `glyphs.png` 有值 | 字体加密未解码 | 打开 PNG，按从左到右、从上到下读出字符，`chaoxing_glyphs {pairs:[{h,ch}]}`，再 read |
 | `glyphs.cells` 为空但 `font.encrypted` 为真 | 字体没渲染出来 | 报告 `font-not-rendered`，转人工截图 |
 | `frames` 里所有帧都是 0 题 | 页面不是题目页 / 未登录 | 检查 URL，`chaoxing_open` 重新导航 |
+| 页面明明有题，`read` 却报 0 题 | 作业页在 load 之后才异步渲染试卷（已修：默认轮询 6 秒） | 仍为 0 就把设置里的 `readWaitMs` 调大（最大 30000）再读 |
+| `fill` 报 `NO_PAGE` | 页面刚导航或重载，执行上下文还没建立 | 重试一次；再失败就 `chaoxing_read` 重新挂页 |
 | `page.review === true` | 已批阅的回顾页 | 停下，说明这不是可答页 |
 | `verdict: 'drifted'` | 点击没落地或题干变了 | 看 `verify.issues`；`TITLE_DRIFT` 说明页面重载过，重新 read 再填 |
 | `MISSING_ANSWER` 拦截 | 有题没答案且未开 `allowBlank` | 补答案，或显式 `allowBlank: true` |
@@ -254,16 +256,19 @@ z = '好';
 | `lib/model.mjs` | 题干归一化、选题身份、SimHash |
 | `lib/format.mjs` | 题型码、答案格式归一化与校验 |
 | `lib/guard.mjs` | 闸门：计划审计、回读比对 |
-| `fixtures/paper.html` | 真实试卷 DOM（`tools/capture-fixture.mjs` 抓的） |
-| `test/` | 单测 87 项 + 浏览器回归 25 项 |
+| `fixtures/paper.html` | 真实作业页 DOM（`tools/capture-fixture.mjs` 抓的） |
+| `fixtures/exam.html` | 考试页 DOM 样本：打乱选项、UEditor 镜像、blankNum |
+| `fixtures/slow-paper.html` | 晚渲染页面：load 之后 2.5 秒才注入题目 |
+| `docs/EXAM.md` | 考试页与作业页的差异、三个坑、还没验证的部分 |
+| `test/` | 单测 90 项 + 浏览器回归 35 项 |
 
 ## 改代码时
 
 工具 schema 的 `type` 只写单个字符串。写成 `type: ['string', 'null']` 这种联合类型，DSH 注册时直接抛 `JsonSchemaError: schema.properties.<x>.type must be a single type string`，整个插件激活失败、6 个工具全部消失。可空字段用空字符串 / 空对象表达，别用 null。
 
 ```powershell
-npm test           # 纯函数 + 配置面检查，87 项，秒级
-npm run test:e2e   # 浏览器回归，25 项，用 9412 端口和临时 profile，不碰你的登录态
+npm test           # 纯函数 + 配置面检查，90 项，秒级
+npm run test:e2e   # 浏览器回归，35 项，四套夹具，独立端口 + 临时 profile
 npm run probe      # 一次冒烟：读→填→校验
 ```
 

@@ -133,3 +133,18 @@ test('nothing on the exam page ever presses its submit button', async () => {
   const page = await session.page()
   assert.equal(await page.evaluate('window.__submitted'), false)
 })
+
+test('an essay keeps pipes that would split a blank answer', async () => {
+  // Blanks use `|` as the separator between empty fields; an essay must not be treated the same way,
+  // or `OP(4位) | A1(4位)` is truncated to its first segment.
+  const text = 'OP(4位) | A1(4位) | A2(4位)'
+  const result = await session.fill({
+    answers: [{ qid: '900003', answer: text, confidence: 0.9 }],
+    allowBlank: true,
+    check: 'readback',
+  })
+  assert.equal(result.verdict, 'verified', JSON.stringify(result.verify?.issues))
+
+  const stored = await session.page().then((page) => page.evaluate('document.querySelector(\'textarea[name="answer900003"]\').value'))
+  assert.match(stored, /OP\(4位\) \| A1\(4位\) \| A2\(4位\)/, 'the whole answer must land, pipes included')
+})
