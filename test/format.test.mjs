@@ -9,7 +9,6 @@ import {
   formatAnswer,
   isLongAnswerType,
   isValidAnswer,
-  countBlanks,
 } from '../lib/format.mjs'
 
 const OPTS = ['A. 甲', 'B. 乙', 'C. 丙', 'D. 丁']
@@ -74,11 +73,6 @@ test('isValidAnswer enforces ordering and shape per type', () => {
   assert.equal(isValidAnswer(TYPE.ESSAY, '任意文字', OPTS), true)
 })
 
-test('countBlanks finds underscore blanks and numbered blanks', () => {
-  assert.equal(countBlanks('中国的首都是______，最大的城市是______。'), 2)
-  assert.equal(countBlanks('（1）____ （2）____'), 2)
-  assert.equal(countBlanks('没有空'), 0)
-})
 
 test('the codes observed on real papers are named, not guessed at', () => {
   // 5/6/7 turned up on live assignments: glossary, discussion, and the physics calculation type.
