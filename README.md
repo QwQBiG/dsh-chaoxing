@@ -40,12 +40,12 @@ DSH 插件。答题用的是你正在对话的模型，不需要另外配 API ke
 
 ## 安装
 
-**① GitHub Release（现在就能装）**——下载 [0.3.0 的 tgz](https://github.com/QwQBiG/dsh-chaoxing/releases/tag/0.3.0)，然后：
+**① GitHub Release（现在就能装）**——下载 [0.3.1 的 tgz](https://github.com/QwQBiG/dsh-chaoxing/releases/tag/0.3.1)，然后：
 
 ```
 plugin_manager
   action: install_bundle
-  target: file:<你下载的完整路径>\dsh-chaoxing-0.3.0.tgz
+  target: file:<你下载的完整路径>\dsh-chaoxing-0.3.1.tgz
 ```
 
 **② npm**——包名 `dsh-chaoxing`，首版发布后会出现在这里：
@@ -53,7 +53,7 @@ plugin_manager
 ```
 plugin_manager
   action: install_bundle
-  target: dsh-chaoxing@0.3.0
+  target: dsh-chaoxing@0.3.1
 ```
 
 **③ 插件市场**——DSH Go 市场收录之后，在市场里搜「学习通」或 `chaoxing` 即可。
@@ -160,6 +160,8 @@ chaoxing_fill { answers: [ {qid: "…", answer: "…", confidence: 0.95} ],
 | `attachTimeoutMs` | `15000` | 连 DevTools 的等待上限。超时报错而不是卡死 |
 | `decodeGlyphs` | `true` | 自动解析字体加密的乱码文字并导出字形图 |
 | `downloadImages` | `true` | 把题干里的图片/公式下载到本地，read 返回本地路径；关掉只给原始 URL |
+| `useVerdictCache` | `true` | 复用之前决定过的答案，命中时明确标注 |
+| `readWaitMs` | `6000` | 读题时等页面把题目渲染出来的上限（毫秒）。有些作业页导航完成后才异步填试卷 |
 | `dataDir` | 空 | 字形缓存和字形图目录，留空用 `~/.dsh/chaoxing` |
 | `checkMode` | `readback` | 默认校验强度：`none` / `readback` / `strict` |
 | `minConfidence` | `0.75` | 低于这个置信度的题只报警告，不拦截 |
@@ -228,8 +230,8 @@ macOS / Linux 的浏览器路径已有测试覆盖，但没在真机上跑过完
 ## 开发
 
 ```powershell
-npm test          # 纯函数 + 配置面 + 分层守卫，87 项，不需要浏览器
-npm run test:e2e  # 浏览器回归，25 项，起本地 fixture，独立端口 + 临时 profile
+npm test          # 纯函数 + 配置面 + 分层守卫，90 项，不需要浏览器
+npm run test:e2e  # 浏览器回归，35 项，起本地 fixture，独立端口 + 临时 profile
 npm run probe     # 手工跑一遍 读→填→校验，打 JSON 报告
 ```
 
