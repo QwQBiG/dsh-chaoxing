@@ -138,9 +138,24 @@ export function apply(ctx, rawConfig = {}) {
       additionalProperties: true,
       properties: {
         browser: { type: 'string' },
+        port: { type: 'integer', description: '调试端口。' },
+        channel: { type: 'string', description: '设置里要的浏览器：auto / edge / chrome。' },
+        family: { type: 'string', description: '实际占着这个端口的浏览器：edge / chrome / other。' },
+        version: { type: 'string' },
+        exe: { type: 'string', description: '解析出来的浏览器可执行文件；没找到时是空字符串。' },
         url: { type: 'string', description: '没挂页面时是空字符串。' },
         login: { type: 'string' },
         attached: { type: 'boolean' },
+        lastRead: {
+          type: 'object',
+          additionalProperties: true,
+          description: '上一次读取的时间和题目数；没读过时是 null。',
+          properties: {
+            at: { type: 'string' },
+            url: { type: 'string' },
+            questionCount: { type: 'integer' },
+          },
+        },
         pages: {
           type: 'array',
           description: '打开的页面；attached 为 true 的那个就是当前正在驱动的。',
@@ -207,6 +222,17 @@ export function apply(ctx, rawConfig = {}) {
         login: { type: 'string', description: 'content 表示已登录；login-page 表示停在登录页，需要在浏览器窗口里登录。' },
         questionCount: { type: 'integer' },
         textDecode: { type: 'string' },
+        page: {
+          type: 'object',
+          additionalProperties: true,
+          description: '页面级判断：review 是已批改的回顾页，exam 是考试页（选项按人打乱）。',
+          properties: {
+            review: { type: 'boolean' },
+            exam: { type: 'boolean' },
+            hasSubmit: { type: 'boolean' },
+            questionCount: { type: 'integer' },
+          },
+        },
         questions: { type: 'array', items: { type: 'object', additionalProperties: true } },
         glyphs: { type: 'object', additionalProperties: true, description: '一直有值；页面是明文时 unknown 为 0。' },
       },
@@ -309,7 +335,23 @@ export function apply(ctx, rawConfig = {}) {
       additionalProperties: true,
       properties: {
         verdict: { type: 'string' },
+        partial: { type: 'boolean', description: '是不是局部补填：为真时其他题没有被碰过。' },
+        planned: { type: 'object', additionalProperties: true, description: 'dryRun 时算出来的计划。' },
         applied: { type: 'object', additionalProperties: true },
+        unanswered: {
+          type: 'array',
+          description: '这一轮没填的题（局部补填时就是留在页面上的那些）。',
+          items: {
+            type: 'object',
+            additionalProperties: true,
+            properties: {
+              qid: { type: 'string' },
+              number: { type: 'integer' },
+              type: { type: 'integer' },
+            },
+          },
+        },
+        verdictsSaved: { type: 'integer', description: '写进裁决缓存的条数。' },
         issues: { type: 'array', items: ISSUE },
         verify: { type: 'object', additionalProperties: true, description: '一定会返回；没做校验时 checked 是 0。' },
       },

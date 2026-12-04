@@ -17,6 +17,8 @@ lib/guard.mjs       闸门：计划审计、回读比对（纯函数）
 lib/format.mjs      题型码、答案格式归一化与校验（纯函数）
 lib/model.mjs       题干归一化、选题身份、SimHash（纯函数）
 lib/paths.mjs       所有落盘路径
+lib/images.mjs      题干图片：下载 + 按 URL 内容寻址缓存（`downloadImages`）
+lib/verdicts.mjs    裁决缓存：同题干复用上次决定（`useVerdictCache`）
 lib/cdp.mjs         DevTools socket 的最小封装
 lib/host.mjs        从 Host 安装目录解析 Harness 自带包
 ```

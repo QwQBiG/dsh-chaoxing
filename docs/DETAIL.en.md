@@ -47,7 +47,7 @@ The model gives every question a confidence level. The contested ones (a wording
 
 ## Settings
 
-**Settings → Plugins → dsh-chaoxing**, 15 knobs, applied immediately. The three you are likely to touch:
+**Settings → Plugins → dsh-chaoxing**, 18 knobs, applied immediately. The three you are likely to touch:
 
 - Which browser (Edge / Chrome / auto-detect)
 - Default verification strength (read back / read back and require every question answered / no readback)
