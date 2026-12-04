@@ -230,7 +230,7 @@ macOS / Linux 的浏览器路径已有测试覆盖，但没在真机上跑过完
 ## 开发
 
 ```powershell
-npm test          # 纯函数 + 配置面 + 分层守卫，90 项，不需要浏览器
+npm test          # 纯函数 + 配置面 + 分层守卫，93 项，不需要浏览器
 npm run test:e2e  # 浏览器回归，35 项，起本地 fixture，独立端口 + 临时 profile
 npm run probe     # 手工跑一遍 读→填→校验，打 JSON 报告
 ```

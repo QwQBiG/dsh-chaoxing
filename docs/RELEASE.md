@@ -39,7 +39,7 @@
 
 ```powershell
 npm whoami                                  # 必须先能返回用户名
-npm test                                    # 90 项，秒级
+npm test                                    # 93 项，秒级
 npm pack --dry-run                          # 看一眼内容：12 个文件，不该有 fixtures/
 npm publish --access public                 # 非 scoped 包不需要 --access，写上无害
 npm view dsh-chaoxing@0.3.1 dist.tarball    # 确认能查到，市场会去下这个 tarball

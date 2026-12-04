@@ -260,14 +260,14 @@ z = '好';
 | `fixtures/exam.html` | 考试页 DOM 样本：打乱选项、UEditor 镜像、blankNum |
 | `fixtures/slow-paper.html` | 晚渲染页面：load 之后 2.5 秒才注入题目 |
 | `docs/EXAM.md` | 考试页与作业页的差异、三个坑、还没验证的部分 |
-| `test/` | 单测 90 项 + 浏览器回归 35 项 |
+| `test/` | 单测 93 项 + 浏览器回归 35 项 |
 
 ## 改代码时
 
 工具 schema 的 `type` 只写单个字符串。写成 `type: ['string', 'null']` 这种联合类型，DSH 注册时直接抛 `JsonSchemaError: schema.properties.<x>.type must be a single type string`，整个插件激活失败、6 个工具全部消失。可空字段用空字符串 / 空对象表达，别用 null。
 
 ```powershell
-npm test           # 纯函数 + 配置面检查，90 项，秒级
+npm test           # 纯函数 + 配置面检查，93 项，秒级
 npm run test:e2e   # 浏览器回归，35 项，四套夹具，独立端口 + 临时 profile
 npm run probe      # 一次冒烟：读→填→校验
 ```
