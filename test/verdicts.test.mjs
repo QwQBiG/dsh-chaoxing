@@ -71,3 +71,15 @@ test('a hit is attached as cached, and questions without one stay untouched', ()
   assert.equal(questions[1].cached, undefined)
   assert.equal(questions[2].cached, undefined, 'no titleKey means no lookup, not a guess')
 })
+
+test('the cache keeps the newest 500 decisions and drops the rest', () => {
+  let data = {}
+  for (let i = 0; i < 520; i += 1) {
+    const at = new Date(Date.UTC(2026, 0, 1, 0, 0, i)).toISOString()
+    data = rememberVerdicts(data, [{ titleKey: `k${i}`, value: 'A' }], at).data
+  }
+  const keys = Object.keys(data)
+  assert.equal(keys.length, 500, 'the cache must stay bounded')
+  assert.equal(data.k519.answer, 'A', 'the newest decision is still there')
+  assert.equal(data.k0, undefined, 'the oldest decision was dropped')
+})

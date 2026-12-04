@@ -95,3 +95,35 @@ test('questions get local paths, keep the original URLs, and say the stem needs 
   assert.equal(questions[1].needsVision, undefined, 'a text-only question must not be flagged')
   assert.equal(questions[2].images, undefined)
 })
+
+test('a cache hit survives the extension coming from the content type', async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'cx-img-'))
+  let calls = 0
+  const fetchImpl = stubFetch(() => { calls += 1; return response(PNG, { type: 'image/png' }) })
+  try {
+    const first = await downloadImages(['https://x/no-extension-here'], { dir, fetchImpl })
+    assert.equal(first[0].ok, true)
+    assert.equal(first[0].reason, 'downloaded')
+    assert.match(first[0].file, /\.png$/, 'the extension must come from the content type')
+
+    const second = await downloadImages(['https://x/no-extension-here'], { dir, fetchImpl })
+    assert.equal(second[0].reason, 'cached', 'a read that already has the bytes must not fetch again')
+    assert.equal(calls, 1)
+  } finally {
+    await rm(dir, { recursive: true, force: true })
+  }
+})
+
+test('the image index stays bounded, keeping the most recent mappings', async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'cx-img-idx-'))
+  const fetchImpl = stubFetch(() => response(PNG, { type: 'image/png' }))
+  try {
+    const urls = Array.from({ length: 1005 }, (_, i) => `https://x/img-${i}`)
+    for (const url of urls) await downloadImages([url], { dir, fetchImpl })
+    const index = JSON.parse(await readFile(path.join(dir, 'index.json'), 'utf8'))
+    assert.ok(Object.keys(index).length <= 1000, `index must stay bounded, got ${Object.keys(index).length}`)
+    assert.equal(index['https://x/img-1004'] !== undefined, true, 'the newest mapping survives')
+  } finally {
+    await rm(dir, { recursive: true, force: true })
+  }
+})
