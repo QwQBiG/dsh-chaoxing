@@ -40,12 +40,12 @@ Day to day it is one sentence:
 
 ## Install
 
-**1. GitHub Release (works today)** — download the [0.3.0 tarball](https://github.com/QwQBiG/dsh-chaoxing/releases/tag/0.3.0), then:
+**1. GitHub Release (works today)** — download the [0.3.1 tarball](https://github.com/QwQBiG/dsh-chaoxing/releases/tag/0.3.1), then:
 
 ```
 plugin_manager
   action: install_bundle
-  target: file:<full path to the download>\dsh-chaoxing-0.3.0.tgz
+  target: file:<full path to the download>\dsh-chaoxing-0.3.1.tgz
 ```
 
 **2. npm** — package `dsh-chaoxing`, available once the first version is published:
@@ -53,7 +53,7 @@ plugin_manager
 ```
 plugin_manager
   action: install_bundle
-  target: dsh-chaoxing@0.3.0
+  target: dsh-chaoxing@0.3.1
 ```
 
 **3. Plugin market** — once the DSH Go market lists it, search “学习通” or `chaoxing`.
@@ -160,6 +160,8 @@ Everything lives in **Settings → Plugins → dsh-chaoxing** and applies immedi
 | `attachTimeoutMs` | `15000` | DevTools attach deadline; fails loudly instead of hanging |
 | `decodeGlyphs` | `true` | Decode font-obfuscated text and export a sprite |
 | `downloadImages` | `true` | Cache stem images/formulas locally so `read` returns local paths; off means raw URLs only |
+| `useVerdictCache` | `true` | Reuse a decided answer for the same stem, labelled as a cache hit |
+| `readWaitMs` | `6000` | How long `read` waits for a paper that renders after load (ms) |
 | `dataDir` | empty | Glyph cache directory; defaults to `~/.dsh/chaoxing` |
 | `checkMode` | `readback` | Default verification: `none` / `readback` / `strict` |
 | `minConfidence` | `0.75` | Below this, questions are flagged but not blocked |
@@ -228,8 +230,8 @@ macOS and Linux browser paths are covered by tests but have not been exercised e
 ## Development
 
 ```powershell
-npm test          # pure logic + config surface + layering guards, 87 tests, no browser
-npm run test:e2e  # browser regression, 25 tests, local fixture, dedicated port and temp profile
+npm test          # pure logic + config surface + layering guards, 90 tests, no browser
+npm run test:e2e  # browser regression, 35 tests, local fixture, dedicated port and temp profile
 npm run probe     # one manual read → fill → verify run, prints JSON
 ```
 
