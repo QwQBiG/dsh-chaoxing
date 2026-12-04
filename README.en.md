@@ -40,12 +40,12 @@ Day to day it is one sentence:
 
 ## Install
 
-**1. GitHub Release (works today)** — download the [0.3.1 tarball](https://github.com/QwQBiG/dsh-chaoxing/releases/tag/0.3.1), then:
+**1. GitHub Release (works today)** — download the [0.3.2 tarball](https://github.com/QwQBiG/dsh-chaoxing/releases/tag/0.3.2), then:
 
 ```
 plugin_manager
   action: install_bundle
-  target: file:<full path to the download>\dsh-chaoxing-0.3.1.tgz
+  target: file:<full path to the download>\dsh-chaoxing-0.3.2.tgz
 ```
 
 **2. npm** — package `dsh-chaoxing`, available once the first version is published:
@@ -53,7 +53,7 @@ plugin_manager
 ```
 plugin_manager
   action: install_bundle
-  target: dsh-chaoxing@0.3.1
+  target: dsh-chaoxing@0.3.2
 ```
 
 **3. Plugin market** — once the DSH Go market lists it, search “学习通” or `chaoxing`.
