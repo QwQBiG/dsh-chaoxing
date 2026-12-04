@@ -40,12 +40,12 @@ Day to day it is one sentence:
 
 ## Install
 
-**1. GitHub Release (works today)** — download the [0.2.0 tarball](https://github.com/QwQBiG/dsh-chaoxing/releases/tag/0.2.0), then:
+**1. GitHub Release (works today)** — download the [0.3.0 tarball](https://github.com/QwQBiG/dsh-chaoxing/releases/tag/0.3.0), then:
 
 ```
 plugin_manager
   action: install_bundle
-  target: file:<full path to the download>\dsh-chaoxing-0.2.0.tgz
+  target: file:<full path to the download>\dsh-chaoxing-0.3.0.tgz
 ```
 
 **2. npm** — package `dsh-chaoxing`, available once the first version is published:
@@ -53,7 +53,7 @@ plugin_manager
 ```
 plugin_manager
   action: install_bundle
-  target: dsh-chaoxing@0.2.0
+  target: dsh-chaoxing@0.3.0
 ```
 
 **3. Plugin market** — once the DSH Go market lists it, search “学习通” or `chaoxing`.
@@ -247,6 +247,8 @@ npm run test:e2e
 
 - Selectors track the platform: Chaoxing has three generations of pages (`mooc2-ans` / `mooc-ans` / the old `mycourse`), and a redesign may need extractor fixes. The `frames` field in `chaoxing_read` tells you which frame actually matched.
 - Image and formula questions: stem images are cached under `~/.dsh/chaoxing/images/` (content-addressed by URL, so a repeated read downloads nothing) and `chaoxing_read` returns local paths; any image that failed to download keeps its original URL and is counted in the report.
+- **Exam pages are supported** (`exam-ans/.../exam/preview`): options are shuffled per student, so the answer is read from `span.num_option[data]`; blanks and essays go through UEditor, and line breaks plus code indentation are preserved. Details and traps: [docs/EXAM.md](docs/EXAM.md).
+- An exam saves each question as soon as it is clicked, so compute first and click second; the submit button is still never touched.
 - Essays: fillable, but the real page's rich-text editor (`contenteditable`) is not covered end to end — only `input`/`textarea` are.
 - Type codes 0–7 are all recognised: single, multiple, blank, judge, essay, glossary, discussion, calculation. 5–7 are long answers — validated as free text, and by project policy not typed into the page.
 - The desktop client (`cxstudy.exe`) is not supported; web pages only.

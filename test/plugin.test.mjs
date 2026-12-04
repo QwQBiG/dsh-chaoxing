@@ -295,3 +295,14 @@ test('a partial fill names what is left and sends the big ones to handwriting', 
   assert.match(text, /没填的 1 题/)
   assert.match(text, /handwrite-page/)
 })
+
+test('the exam surface is called out, with the shuffled-key warning', () => {
+  const text = renderOf('chaoxing_read')({
+    ...PAPER,
+    page: { exam: true },
+    questions: [{ number: 1, qid: 'q1', type: 0, title: '下列哪个叙述是正确的', options: [{ letter: 'B', display: 'A', text: '输出 0' }], current: { selected: '' } }],
+  })
+  assert.match(text, /考试页/)
+  assert.match(text, /打乱/)
+  assert.match(text, /data 键/)
+})
