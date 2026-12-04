@@ -102,3 +102,9 @@ test('long-answer types take free text and never go through letter parsing', () 
     assert.equal(isLongAnswerType(type), false, `type ${type} is not a long answer`)
   }
 })
+
+test('an essay keeps its pipe characters; only a blank splits on them', () => {
+  const essay = 'OP(4位) | A1(4位) | A2(4位)'
+  assert.deepEqual(formatAnswer(TYPE.ESSAY, essay), { ok: true, value: essay })
+  assert.deepEqual(formatAnswer(TYPE.BLANK, 'a|b'), { ok: true, value: 'a|b' })
+})
