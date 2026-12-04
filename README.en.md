@@ -230,7 +230,7 @@ macOS and Linux browser paths are covered by tests but have not been exercised e
 ## Development
 
 ```powershell
-npm test          # pure logic + config surface + layering guards, 90 tests, no browser
+npm test          # pure logic + config surface + layering guards, 93 tests, no browser
 npm run test:e2e  # browser regression, 35 tests, local fixture, dedicated port and temp profile
 npm run probe     # one manual read → fill → verify run, prints JSON
 ```
