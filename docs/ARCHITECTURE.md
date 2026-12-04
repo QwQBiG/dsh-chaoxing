@@ -88,8 +88,9 @@ chaoxing_fill
 index.js              注册面
 lib/                  全部逻辑（见上）
 tools/                命令行等价物：cli / inspect / capture-fixture / probe
-fixtures/paper.html   真实试卷 DOM，e2e 用
+fixtures/              四套夹具：作业页 / 考试页 / 字体加密 / 晚渲染
 test/                 单测（无浏览器）与 test/e2e（真浏览器，独立端口 + 临时 profile）
-docs/                 DETAIL（给用户）与本文件
+docs/                 DETAIL（给用户）、EXAM（考试页）、RELEASE（发布）、本文件
+research/             实现前的调研（历史文档，不随 npm 包发布）
 locale/               插件标题与简介
 ```

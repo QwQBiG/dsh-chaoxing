@@ -85,8 +85,9 @@ The functions in `page-scripts.mjs` depend only on the DOM and `window`, not on 
 index.js              registration surface
 lib/                  all logic (above)
 tools/                CLI equivalents: cli / inspect / capture-fixture / probe
-fixtures/paper.html   real assignment DOM, used by e2e
+fixtures/             four fixtures: homework / exam / obfuscated font / late render
 test/                 unit tests (no browser) and test/e2e (real browser, dedicated port + temp profile)
-docs/                 DETAIL (for users) and this file
+docs/                 DETAIL (for users), EXAM (exam surface), RELEASE (publishing), this file
+research/             pre-implementation research (historical, not published to npm)
 locale/               plugin title and description
 ```
