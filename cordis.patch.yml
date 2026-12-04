@@ -12,6 +12,7 @@
         decodeGlyphs: true
         downloadImages: true
         useVerdictCache: true
+        readWaitMs: 6000
         dataDir: ''
         checkMode: readback
         minConfidence: 0.75
