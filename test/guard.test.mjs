@@ -187,3 +187,16 @@ test('a text answer that differs only in whitespace still counts as applied', ()
   const drifted = diffVerify(plan, [{ qid: '4', titleKey: 'k4', value: '上海 是 首都' }])
   assert.equal(drifted.ok, false, 'a real difference must still be reported')
 })
+
+test('a missing row from another frame never shadows the real one', () => {
+  // Editor iframes answer `missing: true` for a question they do not hold; those rows used to land
+  // first in the merged readback and make every answer look unapplied.
+  const plan = { items: [{ qid: '7', type: 4, value: '答案正文', titleKey: 'k7', confidence: 1 }] }
+  const observed = [
+    { qid: '7', missing: true },
+    { qid: '7', missing: true },
+    { qid: '7', titleKey: 'k7', value: '答案正文' },
+  ]
+  const verify = diffVerify(plan, observed)
+  assert.equal(verify.ok, true, JSON.stringify(verify.issues))
+})
