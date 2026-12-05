@@ -1,5 +1,8 @@
 node_modules/
-tmp-inspect/
+tmp-*/
+tmp-*.png
+tmp-*.jpg
+tmp-*.json
 tmp-glyph/
 out/
 runs/
