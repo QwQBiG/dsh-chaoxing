@@ -51,33 +51,38 @@ lib/
 - 判断题与填空题在这套 UI 上的选项/输入形态（本次卷子全是单选）
 - 交卷按钮识别：`提交作业` 必须在报告里报"存在但未触碰"
 
-## 智慧树单选：一个还没解开的坑（2026-12-05 实测）
+## 智慧树：怎么读是清楚的，"存住没有"是未知的（2026-12-05 实测，含一次错误结论的纠正）
 
-同一份卷子里，**多选能自动化、单选不能**：
+**先说纠正。** 我一度写下"多选能自动化、单选不能"，依据是行图标在 `e7778644…` 和 `39942f89…` 之间变化。这条结论**是错的**：这两个文件是 **radio 的空圈 / checkbox 的空圈**——题型不同而已，跟"答没答"无关。拿它判断状态，方向正好反了。
 
-| | 多选 | 单选 |
-|---|---|---|
-| 选项输入 | `input[type=checkbox]` | `input[type=radio]`（`display:none`） |
-| 真实鼠标点击后 | `input.checked = true`，行图标变成 `39942f89…` | 只有行图标变成 `134c9fe7…`（截图里就是蓝点），`input.checked` 仍为 `false` |
-| 点「下一题」后刷新 | **答案保住**（`39942f89…` 仍在） | 答案丢失，回到 `e7778644…` |
-| 试过并失败的做法 | — | 点圆圈 / 点字母 / 点文字 / 点 `.label` 自身、完整 `mouseMoved→Pressed→Released` 序列、直接置 `radio.checked` + 派发 `change`/`input` |
+能确认的事实：
 
-已确认点击事件真的到达页面（`e.isTrusted === true`，目标元素为 `IMG.flagChecked` / `DIV.label`），且标签页在前台（`Page.bringToFront`）。所以问题在平台自己的提交时机或读取字段，不在点击是否送达。
+| 事实 | 依据 |
+|---|---|
+| 5 题题干在 closed shadow root 里，穿透可读、明文 | CDP `DOM.getDocument({pierce:true})`，0 个 PUA 字符 |
+| 选项文本在普通 DOM 里，可读；每次刷新**顺序都会变** | `.node_detail` 的 textContent |
+| 每点一次选项，`img.flagChecked` 变成 `134c9fe7…`（单选的高亮态） | 点击前后对比 |
+| 单选点击后 `input[type=radio].checked` 仍是 `false`；多选点击后 `input[type=checkbox].checked` 变 `true` | 逐次读 `checked` |
+| 点「下一题」会发保存请求，返回 `rt.status=1` | `POST …/answer/saveStudentAnswer` 的响应 |
+| 刷新后**五题都不显示任何选中**（单选多选一样） | 重新加载后逐题读图标与 `checked` |
+| 无法在不提交的前提下确认服务端到底存了什么 | `doHomework` 里 `result` 全为 null；`hasAnswer` 返回 `rt: 0` |
 
-下一步候选：抓 `下一题` 触发的保存请求（Network 面板）看它传的字段；或找出持有答案的 Vue 组件（生产构建里 `__vueParentComponent` 不可见）。在解开之前，**单选答案只能由人点一下**，或在插件里对该平台标成"不可自动作答"。
+**所以正确的说法是**：保存接口每次都回成功，但页面上没有任何回读证据能证明答案被带上；之前那条"多选已保存"是我误读图标得出的，不成立。在半解码式的猜里打转没有意义——**实现适配器前必须先拿到一个可信回读**。
 
-### 保存接口也堵死了"补一个请求"这条路
+### 可信回读的候选（下一步按顺序试）
 
-点「下一题」实际发出的请求：
+1. `Page.addScriptToEvaluateOnNewDocument` 在页面加载前挂钩 `window.fetch`/`XMLHttpRequest`，把保存请求**解密前的明文**记下来（密钥在 bundle 里，但运行时就在页面上），从而知道 `saveStudentAnswer` 的实际入参形状。
+2. 在同一个钩子里记录 `doHomework` 的响应，看服务端是否回传 `answerList` 一类的字段（当前 `result` 恒为 null，说明读接口不是这里）。
+3. 实在拿不到，就在该平台把"选择题自动作答"标为不可用，只做读题 + 给出答案，人点。
+
+### 保存接口长什么样（已抓）
 
 ```
 POST https://studentexam-api.zhihuishu.com/studentExam/gateway/t/v1/answer/saveStudentAnswer
 secretStr=hi7cPP8CbeHM2IP7SkqAXFzpy%2FTIIoiq...   ← 整个 body 就这一个加密字段
 ```
 
-密文密钥在页面 bundle 里，外部无法伪造请求。也就是说：**答案能否被平台接受，取决于它自己点击处理器写进模型的值**，插件只能把页面状态做对，然后靠平台的保存动作带走。
-
-真正能走通的下一条路：用 `Page.addScriptToEvaluateOnNewDocument` 在页面加载前挂探针，抓它点击处理器写入的字段名与加密函数入参，再按同一形状写值。这条留到实现适配器时做。
+密文密钥在页面 bundle 里，外部无法伪造请求。想弄清它接受什么，只能在页面里挂钩子（`Page.addScriptToEvaluateOnNewDocument` 包住 `fetch`/`XMLHttpRequest`），把加密**之前**的明文参数记下来。这条是实现适配器的前置条件，不解决就不做自动作答。
 
 
 ## 新增一个平台要做什么
