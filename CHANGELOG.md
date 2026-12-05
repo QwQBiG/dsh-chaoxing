@@ -2,6 +2,27 @@
 
 版本号规则见 [docs/RELEASE.md](docs/RELEASE.md)：修 bug / 改文案走 patch，加功能走 minor，改工具参数或答案格式走 major。
 
+## 0.5.0
+
+智慧树（知到）接进通用流程：`quiz_read` / `quiz_fill` / `quiz_check` 三个工具直接可用，`quiz_open` 换链接即可。
+
+**新增**
+
+- **智慧树表面**（`onlineexamh5new.zhihuishu.com`）：一次只渲染一题、靠「上一题 / 下一题」翻页、翻页时平台保存当前题。适配器做法：
+  - 读：一次性读出全部 5 题的题型、选项、当前已选（题目块全在 DOM 里，只有一块可见）
+  - 填：按 `qid` 定到题号 → 点选项 → 翻页（翻页即保存），最后停在「提交作业」前面
+  - 查：用同一份状态读回，逐题核对
+- `Page.shadowTexts(selector)`：CDP `DOM.getDocument({pierce:true})` 穿透 closed shadow root 取文本，用于读题干
+- 工具返回值统一过一遍 JSON（`jsonSafe`）：插件返回里只要有一个 `undefined`/稀疏数组，宿主就报 `value is not lossless JSON` 并丢掉整个结果
+
+**已知限制**
+
+- 第三章那份卷子的题干在 DOM 里读不到（`.subject_describe` 为空，shadow root 也不在这几个块的子树里），报告里显示为「第 N 题」。下一步是抓 `doHomework` 接口响应里的题干，而不是靠 DOM。
+
+**测试**
+
+- 97 项单测 + 43 项浏览器回归不变；智慧树的验证靠真实页面（本 CHANGELOG 上方的记录）。
+
 ## 0.4.0
 
 仓库改名 + 多平台定位。

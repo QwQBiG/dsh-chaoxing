@@ -1,6 +1,6 @@
 {
   "name": "dsh-quiz",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "type": "module",
   "description": "Reads a whole online quiz page (Chaoxing / Zhihuishu), answers it, fills options and blanks, then stops before Submit. 学习通 / 智慧树 答题填充，永不提交。",
   "exports": {
