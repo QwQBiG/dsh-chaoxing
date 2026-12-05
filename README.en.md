@@ -11,7 +11,7 @@ A DSH plugin. Answers come from the model you are already talking to, so there i
 | Platform | Status |
 |---|---|
 | Chaoxing / Xuexitong (assignment and exam pages) | Supported and exercised on real papers (a 27-question exam and a 4-question essay assignment) |
-| Zhihuishu / Zhidao (chapter quizzes, assignments) | Adapter in progress: the live structure is mapped in [docs/PLATFORMS.md](docs/PLATFORMS.md) (paged answering, answers in hidden inputs, stem inside a closed shadow root) |
+| Zhihuishu / Zhidao (chapter quizzes, assignments) | Supported: reads type/options/current answer, answers page by page (the platform saves on next), verifies by reading back; **stems** come from DOM piercing and some papers do not expose them (see [docs/PLATFORMS.md](docs/PLATFORMS.md)) |
 
 One pipeline, several platform surfaces: read, plan, apply, verify, and "stop before submit" exist once; platform differences live only in how a page is recognised and how answers are written into it.
 
