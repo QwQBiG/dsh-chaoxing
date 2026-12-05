@@ -1,12 +1,19 @@
-# dsh-chaoxing · 学习通答题填充
+# dsh-quiz · 网课答题填充（学习通 / 智慧树）
 
-[![test](https://github.com/QwQBiG/dsh-chaoxing/actions/workflows/test.yml/badge.svg)](https://github.com/QwQBiG/dsh-chaoxing/actions/workflows/test.yml)
+[![test](https://github.com/QwQBiG/dsh-quiz/actions/workflows/test.yml/badge.svg)](https://github.com/QwQBiG/dsh-quiz/actions/workflows/test.yml)
 
 **中文** ｜ [English](README.en.md)
 
-打开一页学习通作业，读完全部题目，把答案点好、填好，**停在「提交」前面**让你自己决定交不交。
+打开一页网课作业／考试／章节小测，读完全部题目，把答案点好、填好，**停在「提交」前面**让你自己决定交不交。
 
 DSH 插件。答题用的是你正在对话的模型，不需要另外配 API key；读数是真读数，点击是真点击，回读比对的是页面自己的状态。
+
+| 平台 | 状态 |
+|---|---|
+| 超星 / 学习通（作业页、考试页） | 完整支持，真实卷子跑过（27 题考试 + 4 题简答作业） |
+| 智慧树 / 知到（章节小测、作业） | 适配器开发中：现场结构已摸清并写进 [docs/PLATFORMS.md](docs/PLATFORMS.md)（分页作答、隐藏 input 存答案、题干在 closed shadow root 里） |
+
+一份流程、多个平台表面：读 → 计划 → 落地 → 校验 → 停在提交前只有一份实现，平台差异只出现在"怎么认题目、怎么写进去"这一层。
 
 ---
 
@@ -29,8 +36,8 @@ DSH 插件。答题用的是你正在对话的模型，不需要另外配 API ke
 ## 三步上手
 
 1. **装**：见下面「安装」。
-2. **读**：让模型调 `chaoxing_read`。第一次会自动开一个浏览器窗口，在里面登录一次学习通，之后登录态一直留着。
-3. **填**：让模型调 `chaoxing_fill`。逐题点选项、填文字，然后回读确认。
+2. **读**：让模型调 `quiz_read`。第一次会自动开一个浏览器窗口，在里面登录一次学习通，之后登录态一直留着。
+3. **填**：让模型调 `quiz_fill`。逐题点选项、填文字，然后回读确认。
 
 没有别的步骤。所有配置都有默认值，不配也能用。
 
@@ -40,20 +47,20 @@ DSH 插件。答题用的是你正在对话的模型，不需要另外配 API ke
 
 ## 安装
 
-**① GitHub Release（现在就能装）**——下载 [0.3.5 的 tgz](https://github.com/QwQBiG/dsh-chaoxing/releases/tag/0.3.5)，然后：
+**① GitHub Release（现在就能装）**——下载 [0.3.5 的 tgz](https://github.com/QwQBiG/dsh-quiz/releases/tag/0.3.5)，然后：
 
 ```
 plugin_manager
   action: install_bundle
-  target: file:<你下载的完整路径>\dsh-chaoxing-0.3.5.tgz
+  target: file:<你下载的完整路径>\dsh-quiz-0.3.5.tgz
 ```
 
-**② npm**——包名 `dsh-chaoxing`，首版发布后会出现在这里：
+**② npm**——包名 `dsh-quiz`，首版发布后会出现在这里：
 
 ```
 plugin_manager
   action: install_bundle
-  target: dsh-chaoxing@0.3.5
+  target: dsh-quiz@0.3.5
 ```
 
 **③ 插件市场**——DSH Go 市场收录之后，在市场里搜「学习通」或 `chaoxing` 即可。
@@ -63,7 +70,7 @@ plugin_manager
 ```
 plugin_manager
   action: install_bundle
-  target: link:D:\Projects\MyDsh\dsh-chaoxing
+  target: link:D:\Projects\MyDsh\dsh-quiz
 ```
 
 装完立即生效：六个 `chaoxing_*` 工具和 `/chaoxing` 命令。改了插件源码要 `set_bundle` 关一次再开一次才重载。
@@ -72,9 +79,9 @@ plugin_manager
 
 | 报错 | 真正的原因 | 处理 |
 |---|---|---|
-| `EPERM ... rename '...dsh-chaoxing_tmp_...' -> '...dsh-chaoxing'` | 旧的安装条目还占着这个目录，常见于从本地 link 换成 npm / 市场安装 | 删掉 `<profile>\node_modules\dsh-chaoxing` 再重试。提示里的"修权限"是误导 |
+| `EPERM ... rename '...dsh-quiz_tmp_...' -> '...dsh-quiz'` | 旧的安装条目还占着这个目录，常见于从本地 link 换成 npm / 市场安装 | 删掉 `<profile>\node_modules\dsh-quiz` 再重试。提示里的"修权限"是误导 |
 | 找不到 `pnpm.mjs` | 发行版把 `resources/runtime/primary-runtime/dependencies` 清空了 | 见下面折叠段 |
-| 装完工具没出现 | 插件装了但没启用，或本会话没重载 | `set_bundle` 关一次再开一次；仍没有就 `plugin_manager list_plugins` 看有没有 `dsh-chaoxing` |
+| 装完工具没出现 | 插件装了但没启用，或本会话没重载 | `set_bundle` 关一次再开一次；仍没有就 `plugin_manager list_plugins` 看有没有 `dsh-quiz` |
 
 <details>
 <summary>如果 <code>install_bundle</code> 报 pnpm 缺失</summary>
@@ -85,10 +92,10 @@ plugin_manager
 $p = "$env:USERPROFILE\.dsh\profiles\desktop"   # 换成你的 profile
 Copy-Item "$p\package.json" "$p\package.json.bak"
 # package.json 加两处：
-#   dependencies: "dsh-chaoxing": "link:D:/Projects/MyDsh/dsh-chaoxing"
-#   dsh.profile.bundles 末尾追加 "dsh-chaoxing"
-New-Item -ItemType Junction -Path "$p\node_modules\dsh-chaoxing" `
-  -Target "D:\Projects\MyDsh\dsh-chaoxing"
+#   dependencies: "dsh-quiz": "link:D:/Projects/MyDsh/dsh-quiz"
+#   dsh.profile.bundles 末尾追加 "dsh-quiz"
+New-Item -ItemType Junction -Path "$p\node_modules\dsh-quiz" `
+  -Target "D:\Projects\MyDsh\dsh-quiz"
 ```
 
 重启 DSH 生效。卸载就删掉联接和 `package.json` 里那两处。
@@ -97,25 +104,25 @@ New-Item -ItemType Junction -Path "$p\node_modules\dsh-chaoxing" `
 
 ## 工具
 
-只记两个就够：**`chaoxing_read` 读题，`chaoxing_fill` 落地**。其余是排查用的可选步骤。
+只记两个就够：**`quiz_read` 读题，`quiz_fill` 落地**。其余是排查用的可选步骤。
 
 | 工具 | 作用 |
 |---|---|
-| `chaoxing_read` | 读全页题目（题干、选项、当前已选、qid）。第一次调用会自动把浏览器拉起来 |
-| `chaoxing_fill` | 逐题点选项/填文字 + 回读确认。**不点提交**，也不点暂时保存 |
-| `chaoxing_status` | 可选：浏览器/页面/登录状态 |
-| `chaoxing_open` | 可选：换页面，或第一次扫码登录 |
-| `chaoxing_glyphs` | 可选：字体加密时回来填「字形 → 字符」 |
-| `chaoxing_check` | 可选：独立回读，报每题有没有答案 |
+| `quiz_read` | 读全页题目（题干、选项、当前已选、qid）。第一次调用会自动把浏览器拉起来 |
+| `quiz_fill` | 逐题点选项/填文字 + 回读确认。**不点提交**，也不点暂时保存 |
+| `quiz_status` | 可选：浏览器/页面/登录状态 |
+| `quiz_open` | 可选：换页面，或第一次扫码登录 |
+| `quiz_glyphs` | 可选：字体加密时回来填「字形 → 字符」 |
+| `quiz_check` | 可选：独立回读，报每题有没有答案 |
 
 `/chaoxing` 命令是不经过模型的自查入口：
 
 ```
-/chaoxing                 浏览器在不在、当前页、登录态、开着几个标签
-/chaoxing open <url>       导航过去，并告诉你登没登录
-/chaoxing read             读一次，报题量和题型分布
-/chaoxing check            每题有没有答案
-/chaoxing stop             断开调试连接（浏览器窗口保留，登录态保留）
+/quiz                 浏览器在不在、当前页、登录态、开着几个标签
+/quiz open <url>       导航过去，并告诉你登没登录
+/quiz read             读一次，报题量和题型分布
+/quiz check            每题有没有答案
+/quiz stop             断开调试连接（浏览器窗口保留，登录态保留）
 ```
 
 ## 两遍：第一遍快，第二遍准（可选）
@@ -125,7 +132,7 @@ New-Item -ItemType Junction -Path "$p\node_modules\dsh-chaoxing" `
 想更稳就做第二遍，只针对那几题：自己去查依据（搜规范、写几行代码让编译器验证、翻课程材料都行），查完只对这几题再调一次：
 
 ```
-chaoxing_fill { answers: [ {qid: "…", answer: "…", confidence: 0.95} ],
+quiz_fill { answers: [ {qid: "…", answer: "…", confidence: 0.95} ],
                 allowBlank: true, check: "readback" }
 ```
 
@@ -147,7 +154,7 @@ chaoxing_fill { answers: [ {qid: "…", answer: "…", confidence: 0.95} ],
 
 ## 设置
 
-全部参数都在 **设置 → 插件 → dsh-chaoxing** 的表单里，改完即生效（脚本改动才要重新加载插件）。
+全部参数都在 **设置 → 插件 → dsh-quiz** 的表单里，改完即生效（脚本改动才要重新加载插件）。
 
 | 参数 | 默认 | 作用 |
 |---|---|---|
@@ -170,7 +177,7 @@ chaoxing_fill { answers: [ {qid: "…", answer: "…", confidence: 0.95} ],
 | `settleMs` | `350` | 填完到回读之间的等待 |
 | `maxQuestions` | `200` | 单页题目上限，超过直接拒绝 |
 
-单次调用还能覆盖：`chaoxing_read {includeGlyphs}`、`chaoxing_fill {check, allowBlank, minConfidence, dryRun}`。
+单次调用还能覆盖：`quiz_read {includeGlyphs}`、`quiz_fill {check, allowBlank, minConfidence, dryRun}`。
 
 ### 用哪个浏览器
 
@@ -182,7 +189,7 @@ chaoxing_fill { answers: [ {qid: "…", answer: "…", confidence: 0.95} ],
 
 Chrome 用独立目录，**登录态和 Edge 分开**：切到 Chrome 要单独扫码一次，切回 Edge 原来的登录还在。
 
-一个端口只能被一个浏览器占。配置写 `chrome` 但端口已被 Edge 占着时，`chaoxing_status` 第一行会写明，避免以为在用 Chrome 其实在点 Edge。
+一个端口只能被一个浏览器占。配置写 `chrome` 但端口已被 Edge 占着时，`quiz_status` 第一行会写明，避免以为在用 Chrome 其实在点 Edge。
 
 也可以直接写 `cordis.patch.yml`：
 
@@ -200,8 +207,8 @@ Chrome 用独立目录，**登录态和 Edge 分开**：切到 Chrome 要单独�
 
 | 现象 | 原因 | 怎么办 |
 |---|---|---|
-| `chaoxing_read` 说「这个浏览器还没登录学习通」，当前页是 `passport2.chaoxing.com/...` | 会话过期，或那个浏览器窗口被关过 | 在那个窗口里扫码一次，然后直接再读一次 |
-| `chaoxing_status` 报 `login-page`，但窗口里看起来已经登录 | 页面还在跳转链上就被读了 | 等页面停稳再看；`chaoxing_open` 会等 URL 稳定才返回 |
+| `quiz_read` 说「这个浏览器还没登录学习通」，当前页是 `passport2.chaoxing.com/...` | 会话过期，或那个浏览器窗口被关过 | 在那个窗口里扫码一次，然后直接再读一次 |
+| `quiz_status` 报 `login-page`，但窗口里看起来已经登录 | 页面还在跳转链上就被读了 | 等页面停稳再看；`quiz_open` 会等 URL 稳定才返回 |
 | Edge 里登录着，切到 Chrome 又要登录 | 两个浏览器各用一份配置目录 | 设计如此。换回 Edge 原来的登录还在；只想登一次就把 `browser` 固定成那个浏览器 |
 
 **别关那个浏览器窗口。** 关掉之后非持久化的会话 cookie 会丢，下次要重扫。`headless: true` 首次登录时看不到窗口，也会卡在这一步。
@@ -225,7 +232,7 @@ Chrome 用独立目录，**登录态和 Edge 分开**：切到 Chrome 要单独�
 | Node | **22.13+**（用到全局 `WebSocket`） |
 | 其它 | 运行时零依赖：不装 npm 包、不装 Python 包 |
 
-macOS / Linux 的浏览器路径已有测试覆盖，但没在真机上跑过完整流程，见 [issues](https://github.com/QwQBiG/dsh-chaoxing/issues)。
+macOS / Linux 的浏览器路径已有测试覆盖，但没在真机上跑过完整流程，见 [issues](https://github.com/QwQBiG/dsh-quiz/issues)。
 
 ## 开发
 
@@ -247,8 +254,8 @@ npm run test:e2e
 
 ## 已知限制
 
-- 选择器跟平台改版：学习通有三代页面（`mooc2-ans` / `mooc-ans` / 老 `mycourse`），换版后抽取器可能要跟着修。`chaoxing_read` 的 `frames` 字段会告诉你是哪一帧读到的。
-- 图片题、公式题：题干里的图片会下载到 `~/.dsh/chaoxing/images/`（按 URL 内容寻址，重复读不重复下），`chaoxing_read` 返回本地路径；下载失败的那几张保留原始 URL，报告里会标出来。
+- 选择器跟平台改版：学习通有三代页面（`mooc2-ans` / `mooc-ans` / 老 `mycourse`），换版后抽取器可能要跟着修。`quiz_read` 的 `frames` 字段会告诉你是哪一帧读到的。
+- 图片题、公式题：题干里的图片会下载到 `~/.dsh/chaoxing/images/`（按 URL 内容寻址，重复读不重复下），`quiz_read` 返回本地路径；下载失败的那几张保留原始 URL，报告里会标出来。
 - **考试页已支持**（`exam-ans/.../exam/preview`）：选项按人打乱，答案按 `span.num_option[data]` 的键解析；填空与简答走 UEditor，换行和代码缩进会保留。细节与坑见 [docs/EXAM.md](docs/EXAM.md)。
 - 考试页点选即保存（每题的自动提交），所以**点之前先算好**；交卷按钮同样不碰。
 - 主观题（简答/论述）：能填，但真实页面里的富文本编辑器（`contenteditable`）没有端到端验证过，只在 fixture 上验过 `input`/`textarea`。

@@ -55,13 +55,13 @@ editor.sync()   // 把内容写回镜像 textarea，表单才拿得到
 
 ## 操作顺序（考试页）
 
-1. `chaoxing_read <url>` —— 认题。考试页会显示「27 题（单选 20 / 填空 5 / 简答 2）」。
+1. `quiz_read <url>` —— 认题。考试页会显示「27 题（单选 20 / 填空 5 / 简答 2）」。
 2. 代码题**先用编译器跑**（本机 JDK：`D:\Projects\MyAPK\.toolchains\jdk\jdk-17.0.20+8`，
    可用 `where /R "C:\Program Files" javac.exe` 之类再找一次；PowerShell 里 JVM 参数要写成
    `'-Dfile.encoding=UTF-8'`，否则会被拆成 `.encoding=UTF-8` 报 ClassNotFound）。
-3. `chaoxing_fill { answers, allowBlank: true, check: 'readback' }` —— 只填你算出来的；
+3. `quiz_fill { answers, allowBlank: true, check: 'readback' }` —— 只填你算出来的；
    考试页点选即保存，所以**不要 dryRun 之后又手改页面**。
-4. `chaoxing_check` —— 确认每题都有答案。
+4. `quiz_check` —— 确认每题都有答案。
 5. **不要交卷。** 插件没有交卷代码路径，`submitButton` 只报告按钮存在。
 
 ## 已验证的事实（2026-12-04 期中测试）

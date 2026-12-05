@@ -5,7 +5,7 @@
 七层？不。四层，单向依赖，每一层都能单独测。
 
 ```
-index.js            注册面：工具 schema、/chaoxing 命令、Config
+index.js            注册面：工具 schema、/quiz 命令、Config
   ↓
 lib/report.mjs      给人/给模型看的文字（纯函数，输入结果对象，输出字符串）
 lib/session.mjs     编排：读 → 解码 → 计划 → 落地 → 校验
@@ -38,11 +38,11 @@ lib/host.mjs        从 Host 安装目录解析 Harness 自带包
 ## 数据流
 
 ```
-chaoxing_read
+quiz_read
   session.read() → pageExtract（每个 frame 跑一遍）→ 取题目最多的 frame
   → glyph 解码（字形图片 + 缓存）→ questions[]
 
-chaoxing_fill
+quiz_fill
   ensureRead() → auditPlan（纯）→ pagePlanFill（算出点击/输入差集）
   → 逐个 rect/focus + 点击/insertText → pageVerify（回读）→ diffVerify（纯）→ verdict
 ```
