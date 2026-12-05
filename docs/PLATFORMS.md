@@ -51,6 +51,35 @@ lib/
 - 判断题与填空题在这套 UI 上的选项/输入形态（本次卷子全是单选）
 - 交卷按钮识别：`提交作业` 必须在报告里报"存在但未触碰"
 
+## 智慧树单选：一个还没解开的坑（2026-12-05 实测）
+
+同一份卷子里，**多选能自动化、单选不能**：
+
+| | 多选 | 单选 |
+|---|---|---|
+| 选项输入 | `input[type=checkbox]` | `input[type=radio]`（`display:none`） |
+| 真实鼠标点击后 | `input.checked = true`，行图标变成 `39942f89…` | 只有行图标变成 `134c9fe7…`（截图里就是蓝点），`input.checked` 仍为 `false` |
+| 点「下一题」后刷新 | **答案保住**（`39942f89…` 仍在） | 答案丢失，回到 `e7778644…` |
+| 试过并失败的做法 | — | 点圆圈 / 点字母 / 点文字 / 点 `.label` 自身、完整 `mouseMoved→Pressed→Released` 序列、直接置 `radio.checked` + 派发 `change`/`input` |
+
+已确认点击事件真的到达页面（`e.isTrusted === true`，目标元素为 `IMG.flagChecked` / `DIV.label`），且标签页在前台（`Page.bringToFront`）。所以问题在平台自己的提交时机或读取字段，不在点击是否送达。
+
+下一步候选：抓 `下一题` 触发的保存请求（Network 面板）看它传的字段；或找出持有答案的 Vue 组件（生产构建里 `__vueParentComponent` 不可见）。在解开之前，**单选答案只能由人点一下**，或在插件里对该平台标成"不可自动作答"。
+
+### 保存接口也堵死了"补一个请求"这条路
+
+点「下一题」实际发出的请求：
+
+```
+POST https://studentexam-api.zhihuishu.com/studentExam/gateway/t/v1/answer/saveStudentAnswer
+secretStr=hi7cPP8CbeHM2IP7SkqAXFzpy%2FTIIoiq...   ← 整个 body 就这一个加密字段
+```
+
+密文密钥在页面 bundle 里，外部无法伪造请求。也就是说：**答案能否被平台接受，取决于它自己点击处理器写进模型的值**，插件只能把页面状态做对，然后靠平台的保存动作带走。
+
+真正能走通的下一条路：用 `Page.addScriptToEvaluateOnNewDocument` 在页面加载前挂探针，抓它点击处理器写入的字段名与加密函数入参，再按同一形状写值。这条留到实现适配器时做。
+
+
 ## 新增一个平台要做什么
 
 1. `lib/platforms/<name>.mjs`：导出 `detect(url, document)`、`extract()`、`planFill()`、`verify()` 四个注入页面的函数（自包含，走 `toString()` 注入）。
