@@ -1,4 +1,4 @@
-# dsh-chaoxing
+# dsh-quiz
 
 [中文](DETAIL.md) ｜ **English**
 
@@ -10,8 +10,8 @@ Opens a Chaoxing assignment page, reads every question, clicks the answers and f
 
 **Every time after, two steps**:
 
-1. `chaoxing_read` — read this page
-2. `chaoxing_fill` — apply the answers
+1. `quiz_read` — read this page
+2. `quiz_fill` — apply the answers
 
 That is it. Browser, port and verification strength all have defaults; nothing needs configuring first.
 
@@ -47,7 +47,7 @@ The model gives every question a confidence level. The contested ones (a wording
 
 ## Settings
 
-**Settings → Plugins → dsh-chaoxing**, 18 knobs, applied immediately. The three you are likely to touch:
+**Settings → Plugins → dsh-quiz**, 18 knobs, applied immediately. The three you are likely to touch:
 
 - Which browser (Edge / Chrome / auto-detect)
 - Default verification strength (read back / read back and require every question answered / no readback)

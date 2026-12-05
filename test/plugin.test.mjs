@@ -49,7 +49,7 @@ test('all six tools register with a valid model-facing shape', () => {
   const tools = load()
   assert.deepEqual(
     tools.map((t) => t.name).sort(),
-    ['chaoxing_check', 'chaoxing_fill', 'chaoxing_glyphs', 'chaoxing_open', 'chaoxing_read', 'chaoxing_status'],
+    ['quiz_check', 'quiz_fill', 'quiz_glyphs', 'quiz_open', 'quiz_read', 'quiz_status'],
   )
   for (const tool of tools) {
     assert.equal(typeof tool.description, 'string')
@@ -91,7 +91,7 @@ test('no tool can submit the paper', () => {
 })
 
 test('the filler advertises the promise the user asked for', () => {
-  const fill = load().find((t) => t.name === 'chaoxing_fill')
+  const fill = load().find((t) => t.name === 'quiz_fill')
   assert.match(fill.description, /不点提交/)
   assert.match(fill.description, /暂时保存/)
   assert.deepEqual(fill.parameters.properties.check.enum, ['none', 'readback', 'strict'])
@@ -106,8 +106,8 @@ test('every tool description is written for the person reading it', () => {
 })
 
 test('the reader tells the model to decode glyphs before answering', () => {
-  const read = load().find((t) => t.name === 'chaoxing_read')
-  assert.match(read.description, /chaoxing_glyphs/)
+  const read = load().find((t) => t.name === 'quiz_read')
+  assert.match(read.description, /quiz_glyphs/)
 })
 
 test('the plugin closes its browser session when it unloads', () => {
@@ -118,7 +118,7 @@ test('the plugin closes its browser session when it unloads', () => {
   assert.doesNotThrow(() => disposers[0]())
 })
 
-test('a /chaoxing command is registered when the profile has a command adapter', () => {
+test('a /quiz command is registered when the profile has a command adapter', () => {
   const { ctx, commands, injected } = fakeContext()
   apply(ctx, {})
   assert.deepEqual(injected.map((entry) => entry.deps).flat(), ['commands'])
@@ -174,27 +174,27 @@ const PAPER = {
 }
 
 test('an empty read sends the user to the login window, not into a guessing game', () => {
-  const render = renderOf('chaoxing_read')
+  const render = renderOf('quiz_read')
   const wall = render({ questionCount: 0, url: 'https://passport2.chaoxing.com/login?refer=x', login: 'unknown', glyphs: {} })
   assert.match(wall, /扫码登录/)
   const blank = render({ questionCount: 0, url: 'about:blank', login: 'content', glyphs: {} })
-  assert.match(blank, /chaoxing_open/)
+  assert.match(blank, /quiz_open/)
 })
 
 test('the read summary names the paper mix and every option letter', () => {
-  const text = renderOf('chaoxing_read')(PAPER)
+  const text = renderOf('quiz_read')(PAPER)
   assert.match(text, /2 题（单选 1 \/ 判断 1）/)
   assert.match(text, /A class \| B interface/)
   assert.match(text, /q1/)
 })
 
 test('a graded review page is called out before anything is filled', () => {
-  const text = renderOf('chaoxing_read')({ ...PAPER, page: { review: true } })
+  const text = renderOf('quiz_read')({ ...PAPER, page: { review: true } })
   assert.match(text, /已批改/)
 })
 
 test('a partial fill says it once instead of nagging about the other questions', () => {
-  const text = renderOf('chaoxing_fill')({
+  const text = renderOf('quiz_fill')({
     verdict: 'verified',
     partial: true,
     applied: { clicks: 1, texts: 0, skipped: 0 },
@@ -211,7 +211,7 @@ test('a partial fill says it once instead of nagging about the other questions',
 })
 
 test('a low-confidence run carries the calibration reminder the last run needed', () => {
-  const text = renderOf('chaoxing_fill')({
+  const text = renderOf('quiz_fill')({
     verdict: 'verified',
     applied: { clicks: 25, texts: 0, skipped: 0 },
     issues: [{ code: 'LOW_CONFIDENCE', severity: 'warn', qid: 'q18' }],
@@ -224,7 +224,7 @@ test('a low-confidence run carries the calibration reminder the last run needed'
 })
 
 test('a dropped submission target is reported as absent, never as pressed', () => {
-  const text = renderOf('chaoxing_fill')({
+  const text = renderOf('quiz_fill')({
     verdict: 'filled',
     applied: { clicks: 0, texts: 0, skipped: 0 },
     issues: [],
@@ -236,7 +236,7 @@ test('a dropped submission target is reported as absent, never as pressed', () =
 })
 
 test('status marks which of several open tabs is the one being driven', () => {
-  const text = renderOf('chaoxing_status')({
+  const text = renderOf('quiz_status')({
     browser: 'running',
     port: 9411,
     version: 'Edg/158.0.4370.45',
@@ -257,12 +257,12 @@ test('status marks which of several open tabs is the one being driven', () => {
 
 test('status truncates a browser with a dozen tabs and says how many are hidden', () => {
   const pages = Array.from({ length: 11 }, (_, i) => ({ url: `https://x/${i}`, title: `tab ${i}`, attached: i === 0 }))
-  const text = renderOf('chaoxing_status')({ browser: 'running', port: 9411, pages, login: 'content', attached: true, url: 'https://x/0' })
+  const text = renderOf('quiz_status')({ browser: 'running', port: 9411, pages, login: 'content', attached: true, url: 'https://x/0' })
   assert.match(text, /还有 3 个/)
 })
 
 test('a paper whose formulas live in images says so instead of answering blind', () => {
-  const text = renderOf('chaoxing_read')({
+  const text = renderOf('quiz_read')({
     ...PAPER,
     questionCount: 1,
     questions: [{ number: 1, qid: 'q1', type: 7, title: '一质点在平面上运动，运动方程为', images: ['https://x/f1.png'], current: {} }],
@@ -272,7 +272,7 @@ test('a paper whose formulas live in images says so instead of answering blind',
 })
 
 test('big questions come with the do-not-type rule and the handwriting pointer', () => {
-  const text = renderOf('chaoxing_read')({
+  const text = renderOf('quiz_read')({
     ...PAPER,
     questionCount: 1,
     questions: [{ number: 1, qid: 'q1', type: 4, title: '写出对应的原码、补码和反码', current: {} }],
@@ -283,7 +283,7 @@ test('big questions come with the do-not-type rule and the handwriting pointer',
 })
 
 test('a partial fill names what is left and sends the big ones to handwriting', () => {
-  const text = renderOf('chaoxing_fill')({
+  const text = renderOf('quiz_fill')({
     verdict: 'verified',
     partial: true,
     applied: { clicks: 3, texts: 0, skipped: 0 },
@@ -297,7 +297,7 @@ test('a partial fill names what is left and sends the big ones to handwriting', 
 })
 
 test('the exam surface is called out, with the shuffled-key warning', () => {
-  const text = renderOf('chaoxing_read')({
+  const text = renderOf('quiz_read')({
     ...PAPER,
     page: { exam: true },
     questions: [{ number: 1, qid: 'q1', type: 0, title: '下列哪个叙述是正确的', options: [{ letter: 'B', display: 'A', text: '输出 0' }], current: { selected: '' } }],
@@ -308,7 +308,7 @@ test('the exam surface is called out, with the shuffled-key warning', () => {
 })
 
 test('a refused fill renders without a verify object', () => {
-  const render = renderOf('chaoxing_fill')
+  const render = renderOf('quiz_fill')
   for (const verify of [null, undefined, {}]) {
     const text = render({
       verdict: 'refused',
@@ -323,7 +323,7 @@ test('a refused fill renders without a verify object', () => {
 })
 
 test('a dry run reports the plan and says the page was untouched', () => {
-  const text = renderOf('chaoxing_fill')({
+  const text = renderOf('quiz_fill')({
     verdict: 'dry-run',
     planned: { clicks: 3, texts: 2, skipped: 1 },
     applied: { clicks: 0, texts: 0, skipped: 0 },
@@ -336,7 +336,7 @@ test('a dry run reports the plan and says the page was untouched', () => {
 
 test('an essay already on the page is shown as plain text, truncated', () => {
   const long = '采用4位操作码逐级扩展，三地址指令取0000～0111，二地址指令用保留码扩展，一地址指令再扩展。'.repeat(4)
-  const text = renderOf('chaoxing_read')({
+  const text = renderOf('quiz_read')({
     url: 'x',
     questionCount: 1,
     textDecode: 'plain',

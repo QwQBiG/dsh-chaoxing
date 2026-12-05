@@ -1,8 +1,8 @@
 {
-  "name": "dsh-chaoxing",
-  "version": "0.3.5",
+  "name": "dsh-quiz",
+  "version": "0.4.0",
   "type": "module",
-  "description": "Reads a whole Chaoxing (Xuexitong) assignment, answers it, fills the options and blanks, then stops before Submit.",
+  "description": "Reads a whole online quiz page (Chaoxing / Zhihuishu), answers it, fills options and blanks, then stops before Submit. 学习通 / 智慧树 答题填充，永不提交。",
   "exports": {
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json",
@@ -38,20 +38,23 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/QwQBiG/dsh-chaoxing.git"
+    "url": "git+https://github.com/QwQBiG/dsh-quiz.git"
   },
-  "homepage": "https://github.com/QwQBiG/dsh-chaoxing#readme",
+  "homepage": "https://github.com/QwQBiG/dsh-quiz#readme",
   "bugs": {
-    "url": "https://github.com/QwQBiG/dsh-chaoxing/issues"
+    "url": "https://github.com/QwQBiG/dsh-quiz/issues"
   },
   "keywords": [
     "dsh-plugin",
     "dsh",
     "chaoxing",
     "xuexitong",
+    "zhihuishu",
     "学习通",
+    "智慧树",
+    "知到",
+    "quiz",
     "browser-automation",
-    "cdp",
-    "playwright-free"
+    "cdp"
   ]
 }
