@@ -2,6 +2,8 @@
 // from pixels when the page refuses to expose it in the DOM.
 import { attachPage } from '../lib/browser.mjs'
 import { writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
 
 const target = process.argv[2] || '459274'
 const page = await attachPage({ port: 9411, urlMatch: target, timeoutMs: 20000 })
@@ -44,7 +46,8 @@ for (let q = 1; q <= 10; q += 1) {
   })()`)
   if (!rect) { console.log('q', q, 'no stem box'); break }
   const png = await page.screenshot({ clip: rect })
-  await writeFile(`tmp-stem-${q}.png`, png)
+  // Never inside the repository: a screenshot of a logged-in page is personal data.
+  await writeFile(path.join(tmpdir(), dsh-quiz-stem-.png), png)
   console.log('q', q, 'bytes', png.length)
   if (q < 10) {
     await clickLabel('下一题')
