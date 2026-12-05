@@ -47,7 +47,7 @@ for (let q = 1; q <= 10; q += 1) {
   if (!rect) { console.log('q', q, 'no stem box'); break }
   const png = await page.screenshot({ clip: rect })
   // Never inside the repository: a screenshot of a logged-in page is personal data.
-  await writeFile(path.join(tmpdir(), dsh-quiz-stem-.png), png)
+  await writeFile(path.join(tmpdir(), 'dsh-quiz-stem-' + q + '.png'), png)
   console.log('q', q, 'bytes', png.length)
   if (q < 10) {
     await clickLabel('下一题')
