@@ -229,6 +229,7 @@ z = '好';
 | 回读报**每一题**都"不一致"，但页面上内容明明在 | 合并回读结果时被 UEditor iframe 的 `missing` 行遮蔽（已修） | 老版本升级到 0.3.3+；仍出现就贴 `chaoxing_check` 的输出 |
 | 报 "tab … is stuck: accepted the connection but never answered" | 那个标签页的渲染进程挂了，CDP 连得上但不回话 | 关掉那个标签页或整个自动化浏览器窗口，下一次 `chaoxing_read` 会重开（登录态在独立 profile 里） |
 | `page.review === true` | 已批阅的回顾页 | 停下，说明这不是可答页 |
+| `PAGE_RELOADED` 拦截 | 页面在"算计划"和"点下去"之间被整个换掉，连换两次 | 重新 `chaoxing_read` 再填；页面为什么反复刷新要先查清（登录跳转、平台自动重载） |
 | `verdict: 'drifted'` | 点击没落地或题干变了 | 看 `verify.issues`；`TITLE_DRIFT` 说明页面重载过，重新 read 再填 |
 | `MISSING_ANSWER` 拦截 | 有题没答案且未开 `allowBlank` | 补答案，或显式 `allowBlank: true` |
 | 选择题选项数 < 2 | 抽取可能失配 | 报告该 qid，不要硬填 |
@@ -262,8 +263,9 @@ z = '好';
 | `fixtures/exam.html` | 考试页 DOM 样本：打乱选项、UEditor 镜像、blankNum |
 | `fixtures/slow-paper.html` | 晚渲染页面：load 之后 2.5 秒才注入题目 |
 | `fixtures/homework-blank.html` | 作业页填空（裸 `input[type=text]`，一题两空）+ 判断题 |
+| `test/e2e/reload-race.test.mjs` | 「计划→点击」之间被整页替换的确定性复现（MutationObserver 触发 reload） |
 | `docs/EXAM.md` | 考试页与作业页的差异、三个坑、还没验证的部分 |
-| `test/` | 单测 97 项 + 浏览器回归 41 项 |
+| `test/` | 单测 97 项 + 浏览器回归 43 项 |
 
 ## 改代码时
 
@@ -271,7 +273,7 @@ z = '好';
 
 ```powershell
 npm test           # 纯函数 + 配置面检查，97 项，秒级
-npm run test:e2e   # 浏览器回归，41 项，五套夹具，独立端口 + 临时 profile
+npm run test:e2e   # 浏览器回归，43 项，六套夹具，独立端口 + 临时 profile
 npm run probe      # 一次冒烟：读→填→校验
 ```
 
