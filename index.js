@@ -114,6 +114,9 @@ function tool(name, description, parameters, outputSchema, report, execute) {
   }
 }
 
+/** Tool results must survive a JSON round-trip: the host rejects values it cannot represent. */
+const jsonSafe = (value) => JSON.parse(JSON.stringify(value ?? null))
+
 export function apply(ctx, rawConfig = {}) {
   const config = { ...DEFAULTS, ...(rawConfig ?? {}) }
   const session = new ChaoxingSession(config)
@@ -240,7 +243,7 @@ export function apply(ctx, rawConfig = {}) {
     readReport,
     async (args) => {
       const read = await session.read({ url: args.url, includeGlyphs: args.includeGlyphs ?? config.decodeGlyphs !== false })
-      return {
+      return jsonSafe({
         url: read.url,
         login: read.login ?? '',
         at: read.at,
@@ -267,7 +270,7 @@ export function apply(ctx, rawConfig = {}) {
           reviewed: q.reviewed,
           titleKey: q.titleKey,
         })),
-      }
+      })
     },
   ))
 
