@@ -6,21 +6,47 @@ on:
   pull_request:
 
 jobs:
+  leak-guard:
+    name: no personal data or stray binaries
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: nothing that belongs on the clipboard
+        shell: bash
+        run: |
+          set -e
+          fail=0
+
+          # Screenshots and archives are not source. One probe screenshot of a logged-in page is
+          # enough to leak a course, an account and a real name — keep them out of the tree.
+          stray=$(git ls-files | grep -Ei '(^|/)(tmp-|shot)[^/]*\.(png|jpe?g|webp|gif|pdf|zip|tgz)$' || true)
+          if [ -n "$stray" ]; then
+            echo "::error::binary or temporary files must not be committed:"
+            echo "$stray"
+            fail=1
+          fi
+
+          # Account-linked identifiers in committed text (fixtures, docs, tests).
+          leaks=$(git grep -n -I -E '(cpi=[0-9]{6,}|standardEnc=[0-9a-f]{16,}|realName"?[:=])' -- . \
+            ':!*.lock' ':!.github/workflows/test.yml' || true)
+          if [ -n "$leaks" ]; then
+            echo "::error::account-linked identifiers found; replace them with placeholders:"
+            echo "$leaks"
+            fail=1
+          fi
+
+          exit $fail
+
   unit:
-    name: unit (${{ matrix.os }}, node ${{ matrix.node }})
+    name: unit (${{ matrix.os }}, node 22.13)
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-        node: ["22.13"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node }}
-      - name: Show runtime
-        run: node --version
-      # The plugin has no dependencies, so there is nothing to install.
-      - name: Unit tests
-        run: npm test
+          node-version: '22.13'
+      - run: npm test
