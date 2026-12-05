@@ -2,6 +2,20 @@
 
 版本号规则见 [docs/RELEASE.md](docs/RELEASE.md)：修 bug / 改文案走 patch，加功能走 minor，改工具参数或答案格式走 major。
 
+## 0.4.0
+
+仓库改名 + 多平台定位。
+
+**改名**
+
+- 仓库与包名：`dsh-chaoxing` → **`dsh-quiz`**（GitHub 旧链接自动重定向）
+- 六个工具：`chaoxing_read/fill/check/status/open/glyphs` → **`quiz_*`**；命令 `/chaoxing` → `/quiz`
+
+**新增**
+
+- `docs/PLATFORMS.md`：平台适配规格。超星（作业 / 考试两个表面）已实现；**智慧树现场探测完成**——一次只渲染一题（靠「下一题」翻页且翻页即保存）、答案存在隐藏 `input[type=radio|checkbox]`、**题干在 closed shadow root 里**（CDP `pierce` 可读，实测明文、0 个 PUA 字符，不需要截图或 OCR）
+- README 中英双版加「平台支持」表
+
 ## 0.3.5
 
 issue #38 收口：**计划与点击之间的整页替换**不再靠运气。
@@ -29,7 +43,7 @@ issue #38 收口：**计划与点击之间的整页替换**不再靠运气。
 
 **新增**
 
-- `chaoxing_read` 的 `page` 里多一个 `surface: "homework" | "exam"`，与 `exam` 布尔并存。作业和考试**共用一条流程**，这个字段只是让人（和模型）知道现在在哪种表面。差异全部在抽取/写入适配器里，见 `docs/ARCHITECTURE.md` 的「一套流程，两个表面」。
+- `quiz_read` 的 `page` 里多一个 `surface: "homework" | "exam"`，与 `exam` 布尔并存。作业和考试**共用一条流程**，这个字段只是让人（和模型）知道现在在哪种表面。差异全部在抽取/写入适配器里，见 `docs/ARCHITECTURE.md` 的「一套流程，两个表面」。
 - 新夹具 `fixtures/homework-blank.html` + 6 项 e2e：作业页填空（一题两空、裸 `input[type=text]`，`北京|上海` 要拆成两格）、判断题选中、以及"静态页面刷新后确实为空"这条现实。
 
 **修正**
@@ -53,7 +67,7 @@ issue #38 收口：**计划与点击之间的整页替换**不再靠运气。
 
 - **回读全部报"不一致"，其实内容已经在页面上**：回读会把**每个**执行上下文的结果合并，而 UEditor 的 8 个 iframe 对同一个 qid 各回一条 `missing`。`Map` 后写覆盖先写，真实那一行被 `missing` 行盖掉，于是每题都判"没落地"。现在合并时丢弃 `missing` 行（`session` 与 `guard` 两层都过滤），并用单测钉住。
 - **卡死的标签页要等 15 秒才报一句泛泛的超时**：页面渲染进程挂住时，WebSocket 连得上、但 `Page.enable` 永远不回。现在握手每步 4 秒上限，失败直接指名是哪个标签页（"作业作答"）并给出处置办法，不再干等。
-- **`chaoxing_status` 输出校验失败**（`value.lastRead must be an object`）：上一版给 `lastRead` 声明的类型是 object，但没读过时返回的是 `null`。现在没读过就不带这个字段；`url` 也统一成空字符串，与文档描述一致。
+- **`quiz_status` 输出校验失败**（`value.lastRead must be an object`）：上一版给 `lastRead` 声明的类型是 object，但没读过时返回的是 `null`。现在没读过就不带这个字段；`url` 也统一成空字符串，与文档描述一致。
 - 被拒绝或干跑时不再返回 `verify: null`，报告层改成 `value.verify?.checked`，拒绝路径不会因为读 `null` 而崩。
 
 **测试**
@@ -107,7 +121,7 @@ issue #38 收口：**计划与点击之间的整页替换**不再靠运气。
 
 - **考试页（exam surface）支持**：选项按学生打乱，答案改按 `span.num_option[data]` 的键解析；题型取 `input[name="type<qid>"]`；空数取 `blankNum<qid>`。
 - **UEditor 写入**：填空与简答的编辑区在 iframe 里，`textarea` 只是镜像。新 `pageSetField` 走 `setContent + sync`，并把前导空格写成 `&nbsp;`，代码缩进不再被 HTML 吃掉。
-- `chaoxing_read` 识别到考试页时明确提示「选项被打乱、答案按 data 键走」，不再让模型猜。
+- `quiz_read` 识别到考试页时明确提示「选项被打乱、答案按 data 键走」，不再让模型猜。
 - `docs/EXAM.md` 记录两套 DOM 的差异与三个坑（打乱、UEditor、实体与缩进）。
 
 **修正**
@@ -121,14 +135,14 @@ issue #38 收口：**计划与点击之间的整页替换**不再靠运气。
 **新增**
 
 - **题型表覆盖 0–7**：除单选 / 多选 / 填空 / 判断 / 简答，还把真实卷子上见到的 `5 名词解释`、`6 论述`、`7 计算` 纳入类型表；5–7 一律按长答案处理（格式按文本校验，按规则不往页面里打字）。
-- **题干公式图片本地缓存**：`<img>` 里的公式下载到 `~/.dsh/chaoxing/images/`（按 URL 内容寻址，重复读不重复下），`chaoxing_read` 返回本地路径；每题带 `needsVision` 和未下载成功的张数。新设置 `downloadImages`（默认开）。
+- **题干公式图片本地缓存**：`<img>` 里的公式下载到 `~/.dsh/chaoxing/images/`（按 URL 内容寻址，重复读不重复下），`quiz_read` 返回本地路径；每题带 `needsVision` 和未下载成功的张数。新设置 `downloadImages`（默认开）。
 - **裁决缓存**：决定过的答案按题干身份（`titleKey`）存进 `verdicts.json`，下次遇到同题干直接复用，并在结果里标明"这是缓存，不是本次推理"。新设置 `useVerdictCache`（默认开）。
-- **`chaoxing_status` 列出每个标签的标题**，并用 `*` 标出当前正在驱动的那一个。
+- **`quiz_status` 列出每个标签的标题**，并用 `*` 标出当前正在驱动的那一个。
 
 **修正**
 
 - 从 link 安装切到 npm / 市场安装时的 `EPERM`：真正的成因是旧安装条目占着目录，文档里给出了处理办法（管理器提示的"修权限"是误导）。
-- `chaoxing_read` 的登录页判定同时看 URL 和登录态，跳转链中途不再误报。
+- `quiz_read` 的登录页判定同时看 URL 和登录态，跳转链中途不再误报。
 
 **工程**
 

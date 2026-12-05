@@ -5,7 +5,7 @@
 Four layers, one-way dependencies, every layer testable on its own.
 
 ```
-index.js            registration surface: tool schemas, /chaoxing command, Config
+index.js            registration surface: tool schemas, /quiz command, Config
   ↓
 lib/report.mjs      the text a model or a person reads (pure: result object in, string out)
 lib/session.mjs     orchestration: read → decode → plan → apply → verify
@@ -37,11 +37,11 @@ Dependencies only point down. Nothing in `lib/` may import `index.js`, `tools/` 
 ## Data flow
 
 ```
-chaoxing_read
+quiz_read
   session.read() → pageExtract (once per frame) → keep the frame with the most questions
   → glyph decode (sprite + cache) → questions[]
 
-chaoxing_fill
+quiz_fill
   ensureRead() → auditPlan (pure) → pagePlanFill (computes the click/typing diff)
   → rect/focus + click/insertText per item → pageVerify (readback) → diffVerify (pure) → verdict
 ```

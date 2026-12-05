@@ -32,7 +32,7 @@
 不要推 `v*` tag，否则只会多一条红色的运行记录。
 
 首版发成功后的一次性配置：npmjs.com → 包 → Settings → Publishing access → Add trusted publisher，
-填 GitHub 仓库 `QwQBiG/dsh-chaoxing`、workflow `publish.yml`。之后 `.github/workflows/publish.yml`
+填 GitHub 仓库 `QwQBiG/dsh-quiz`、workflow `publish.yml`。之后 `.github/workflows/publish.yml`
 接管，`v*` tag 一推就发，带 provenance 证明。
 
 ## 1. 发 npm
@@ -42,14 +42,14 @@ npm whoami                                  # 必须先能返回用户名
 npm test                                    # 96 项，秒级
 npm pack --dry-run                          # 看一眼内容：12 个文件，不该有 fixtures/
 npm publish --access public                 # 非 scoped 包不需要 --access，写上无害
-npm view dsh-chaoxing@0.3.5 dist.tarball    # 确认能查到，市场会去下这个 tarball
+npm view dsh-quiz@0.3.5 dist.tarball    # 确认能查到，市场会去下这个 tarball
 ```
 
 发布后这两条应该都对：
 
 ```powershell
-npm view dsh-chaoxing version               # 0.3.5
-npm view dsh-chaoxing license               # Apache-2.0
+npm view dsh-quiz version               # 0.3.5
+npm view dsh-quiz license               # Apache-2.0
 ```
 
 ## 2. 上市场
@@ -57,11 +57,11 @@ npm view dsh-chaoxing license               # Apache-2.0
 市场：DSH Go 插件市场，仓库 `ccch1mneyyy/dsh-go-market`。
 规则摘要：**一个 PR 只加/改一个条目**，条目里写精确版本，不写 `tier`、风险、完整性或审核结论。
 
-条目文件路径：`plugins/dsh-chaoxing.json`（非 scoped 包用 `<包名>.json`）
+条目文件路径：`plugins/dsh-quiz.json`（非 scoped 包用 `<包名>.json`）
 
 ```json
 {
-  "name": "dsh-chaoxing",
+  "name": "dsh-quiz",
   "version": "0.3.5",
   "title": {
     "zh": "学习通答题填充",
@@ -73,7 +73,7 @@ npm view dsh-chaoxing license               # Apache-2.0
   },
   "category": "productivity",
   "screenshots": [],
-  "homepage": "https://github.com/QwQBiG/dsh-chaoxing"
+  "homepage": "https://github.com/QwQBiG/dsh-quiz"
 }
 ```
 
@@ -81,13 +81,13 @@ npm view dsh-chaoxing license               # Apache-2.0
 
 ```powershell
 gh repo fork ccch1mneyyy/dsh-go-market --clone
-# 在 fork 里：新增 plugins/dsh-chaoxing.json，内容如上
-git checkout -b add/dsh-chaoxing
-git add plugins/dsh-chaoxing.json
-git commit -m "add dsh-chaoxing 0.3.5"
-git push -u origin add/dsh-chaoxing
-gh pr create --repo ccch1mneyyy/dsh-go-market --base main --head <你的账号>:add/dsh-chaoxing \
-  --title "add dsh-chaoxing 0.3.5" --body "Chaoxing (Xuexitong) assignment filler for DSH. $npm 包 dsh-chaoxing@0.3.5，Apache-2.0。"
+# 在 fork 里：新增 plugins/dsh-quiz.json，内容如上
+git checkout -b add/dsh-quiz
+git add plugins/dsh-quiz.json
+git commit -m "add dsh-quiz 0.3.5"
+git push -u origin add/dsh-quiz
+gh pr create --repo ccch1mneyyy/dsh-go-market --base main --head <你的账号>:add/dsh-quiz \
+  --title "add dsh-quiz 0.3.5" --body "Chaoxing (Xuexitong) assignment filler for DSH. $npm 包 dsh-quiz@0.3.5，Apache-2.0。"
 ```
 
 市场的自动检查会：重新下载 npm tarball、核对 SHA-512、读包内真实 `package.json` 与 bundle patch、查 npm 公告。**不会执行包内脚本**。全部通过后自动合并，无需人工审批。
@@ -102,10 +102,10 @@ gh pr create --repo ccch1mneyyy/dsh-go-market --base main --head <你的账号>:
 # 从 npm 装一遍（不是 link），确认能起来
 plugin_manager
   action: install_bundle
-  target: dsh-chaoxing@0.3.5
+  target: dsh-quiz@0.3.5
 ```
 
-然后 `chaoxing_status` 有返回、`/chaoxing` 能列状态。切回开发链接见 README 的安装段。
+然后 `quiz_status` 有返回、`/chaoxing` 能列状态。切回开发链接见 README 的安装段。
 
 ## 版本号
 

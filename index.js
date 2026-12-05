@@ -78,7 +78,7 @@ const ANSWER_ITEM = {
   type: 'object',
   additionalProperties: false,
   properties: {
-    qid: { type: 'string', description: '题目 id，照抄 chaoxing_read 返回的原值，不要自己编。' },
+    qid: { type: 'string', description: '题目 id，照抄 quiz_read 返回的原值，不要自己编。' },
     answer: {
       type: 'string',
       description: '单选给一个字母如 "B"；多选给字母如 "C,A"（顺序随意）；判断给 true 或 false；填空多空用 "|" 分开；简答给正文。',
@@ -130,7 +130,7 @@ export function apply(ctx, rawConfig = {}) {
   ctx.effect(() => () => session.close(), 'chaoxing: close browser session')
 
   ctx.tools.register(tool(
-    'chaoxing_status',
+    'quiz_status',
     '看浏览器在不在、当前在哪个页面、有没有登录、这次会话读过几题。排查问题时用；正常答题不需要先调它。',
     { type: 'object', additionalProperties: false, properties: {} },
     {
@@ -179,13 +179,13 @@ export function apply(ctx, rawConfig = {}) {
   ))
 
   ctx.tools.register(tool(
-    'chaoxing_open',
-    '打开学习通页面。第一次用、要人工扫码登录时用它；之后再读题登录态会自己留着。不带 url 就只报告当前页面。',
+    'quiz_open',
+    '打开网课答题页（学习通 / 智慧树）。第一次用、要人工扫码登录时用它；之后再读题登录态会自己留着。不带 url 就只报告当前页面。',
     {
       type: 'object',
       additionalProperties: false,
       properties: {
-        url: { type: 'string', description: '要打开的学习通页面地址。省略就只报告当前页面。' },
+        url: { type: 'string', description: '要打开的页面地址。省略就只报告当前页面。' },
       },
     },
     {
@@ -204,8 +204,8 @@ export function apply(ctx, rawConfig = {}) {
   ))
 
   ctx.tools.register(tool(
-    'chaoxing_read',
-    '一次读完页面上所有题目：题干、选项、当前已选、填空处数、题目 id。读到加密字体时会返回一张字形图片，先用 chaoxing_glyphs 认字再读一次。第一次调用会把浏览器拉起来，所以通常直接用它就行，不用先 status 或 open。',
+    'quiz_read',
+    '一次读完页面上所有题目：题干、选项、当前已选、填空处数、题目 id。读到加密字体时会返回一张字形图片，先用 quiz_glyphs 认字再读一次。第一次调用会把浏览器拉起来，所以通常直接用它就行，不用先 status 或 open。',
     {
       type: 'object',
       additionalProperties: false,
@@ -272,7 +272,7 @@ export function apply(ctx, rawConfig = {}) {
   ))
 
   ctx.tools.register(tool(
-    'chaoxing_glyphs',
+    'quiz_glyphs',
     '把字形图片里的形状认成真正的字：每个 g001 这样的编号给一个字符。认过的形状会缓存，同一门课只需认一次。',
     {
       type: 'object',
@@ -285,7 +285,7 @@ export function apply(ctx, rawConfig = {}) {
             type: 'object',
             additionalProperties: false,
             properties: {
-              h: { type: 'string', description: 'chaoxing_read 返回的形状编号，例如 "g007"。' },
+              h: { type: 'string', description: 'quiz_read 返回的形状编号，例如 "g007"。' },
               ch: { type: 'string', description: '这个形状实际渲染成的字。认不出来就写 "?"。' },
             },
             required: ['h', 'ch'],
@@ -312,7 +312,7 @@ export function apply(ctx, rawConfig = {}) {
   ))
 
   ctx.tools.register(tool(
-    'chaoxing_fill',
+    'quiz_fill',
     '按题目 id 逐题点选项、填文字，然后回读确认。不点提交，也不点暂时保存。答案格式不对、或者 id 不在页面上，整批拒绝，不会只填一半。',
     {
       type: 'object',
@@ -372,7 +372,7 @@ export function apply(ctx, rawConfig = {}) {
   ))
 
   ctx.tools.register(tool(
-    'chaoxing_check',
+    'quiz_check',
     '单独回读一遍：每题有没有答案、题干有没有变。填完之后、或者手动改过页面之后，用它核对。',
     { type: 'object', additionalProperties: false, properties: {} },
     {
@@ -398,7 +398,7 @@ export function apply(ctx, rawConfig = {}) {
   if (typeof ctx.inject === 'function') ctx.inject(['commands'], (scoped) => {
     scoped.commands.register({
       name: 'chaoxing',
-      description: '学习通答题：看状态、读题、核对、打开页面（不会提交）',
+      description: '网课答题（学习通 / 智慧树）：看状态、读题、核对、打开页面（不会提交）',
       input: { hint: '[status|read|check|open <url>|stop]' },
       handler: async (invocation) => {
         const raw = String(invocation?.rawInput ?? '').trim()
@@ -411,7 +411,7 @@ export function apply(ctx, rawConfig = {}) {
 
           if (action === 'open') {
             const url = rest.join(' ')
-            if (!url) return { kind: 'error', text: '用法：/chaoxing open <url>' }
+            if (!url) return { kind: 'error', text: '用法：/quiz open <url>' }
             const page = await session.page({ url })
             return { kind: 'success', text: commandOpenReport(await page.url(), await page.loginState()) }
           }
@@ -434,7 +434,7 @@ export function apply(ctx, rawConfig = {}) {
 
           return { kind: 'error', text: `未知子命令：${action}\n可用：status|read|check|open <url>|stop` }
         } catch (error) {
-          return { kind: 'error', text: `${error?.message ?? error}\n先 /chaoxing status 看看浏览器和页面状态。` }
+          return { kind: 'error', text: `${error?.message ?? error}\n先 /quiz status 看看浏览器和页面状态。` }
         }
       },
     })

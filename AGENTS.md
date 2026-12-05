@@ -4,7 +4,9 @@
 
 ## 这是什么
 
-DSH 插件：读学习通页面上的全部题目 → 一次答完 → 点选项、填文字 → 回读校验 → **停在提交按钮前**。
+DSH 插件：读网课页面上的全部题目 → 一次答完 → 点选项、填文字 → 回读校验 → **停在提交按钮前**。
+
+已支持超星（学习通）的作业页与考试页；智慧树（知到）的适配器开发中，现场结构见 [docs/PLATFORMS.md](docs/PLATFORMS.md)。
 
 答题用的是**当前 DSH 会话的模型**，不需要额外的 API key。读数、点击、填写都是本机浏览器上的真实操作。
 
@@ -24,29 +26,29 @@ DSH 插件：读学习通页面上的全部题目 → 一次答完 → 点选项
 两步。就这样：
 
 ```
-chaoxing_read                读全页 → 题目（带 qid、选项、当前已选）
-chaoxing_fill {answers}      逐题点选项/填文字，回读确认，停在提交按钮前
+quiz_read                读全页 → 题目（带 qid、选项、当前已选）
+quiz_fill {answers}      逐题点选项/填文字，回读确认，停在提交按钮前
 ```
 
-`chaoxing_read` 自己会把浏览器拉起来，所以不用先 `status`、也不用先 `open`——除非要换页面或者要人工扫码（那时 `chaoxing_open {url}`）。
-`chaoxing_fill` 自己会在没有读取记录时先读一次，不会因为换了进程就报"先调用 read"。
+`quiz_read` 自己会把浏览器拉起来，所以不用先 `status`、也不用先 `open`——除非要换页面或者要人工扫码（那时 `quiz_open {url}`）。
+`quiz_fill` 自己会在没有读取记录时先读一次，不会因为换了进程就报"先调用 read"。
 
 <details>
 <summary>可选步骤（不是每次都需要的）</summary>
 
 ```
-chaoxing_status                             排查：浏览器在不在、登录没有、读过几题
-chaoxing_open {url}                         首次登录、或换页面
+quiz_status                             排查：浏览器在不在、登录没有、读过几题
+quiz_open {url}                         首次登录、或换页面
   └─ textDecode === 'pending' →
-     chaoxing_glyphs {pairs}  →  chaoxing_read 再来一次
-chaoxing_fill {answers, dryRun: true}       只看点击计划，不动页面
-chaoxing_fill {answers, check: 'strict'}    回读且每题都必须有答案
-chaoxing_check                              独立复核：每题有没有答案、题干变没变
+     quiz_glyphs {pairs}  →  quiz_read 再来一次
+quiz_fill {answers, dryRun: true}       只看点击计划，不动页面
+quiz_fill {answers, check: 'strict'}    回读且每题都必须有答案
+quiz_check                              独立复核：每题有没有答案、题干变没变
 ```
 
 </details>
 
-`chaoxing_read` 返回的每题都有 `qid`——**答案必须按 qid 回传**，不按题号。页面可能乱序，按序号会串题。
+`quiz_read` 返回的每题都有 `qid`——**答案必须按 qid 回传**，不按题号。页面可能乱序，按序号会串题。
 
 ## 低置信度的题：第一遍别查，第二遍再查（可选）
 
@@ -55,9 +57,9 @@ chaoxing_check                              独立复核：每题有没有答案
 想更稳再做第二遍，只针对那几题：
 
 1. 自己去查依据——`web_search` 查规范/官方文档，或写几行代码用编译器验证，或翻课程材料。
-2. 查完只对这几题再调一次 `chaoxing_fill`，**带 `allowBlank: true`，`check` 用 `readback`**：
+2. 查完只对这几题再调一次 `quiz_fill`，**带 `allowBlank: true`，`check` 用 `readback`**：
    ```
-   chaoxing_fill { answers: [ {qid: "403572690", answer: "true", confidence: 0.95, reason: "查了 JLS 9.4"} ],
+   quiz_fill { answers: [ {qid: "403572690", answer: "true", confidence: 0.95, reason: "查了 JLS 9.4"} ],
                    allowBlank: true, check: "readback" }
    ```
    只动这几题，其他题一次都不点；`strict` 在这里会拒绝（它要求整页都有答案），别用。
@@ -77,12 +79,12 @@ node tools/cli.mjs shot   --out shot.png
 
 | 情形 | 做法 |
 |---|---|
-| 题型 2（填空），答案是短的一行（≤ 40 字）、纯文本能打出来 | 直接 `chaoxing_fill` 填 |
+| 题型 2（填空），答案是短的一行（≤ 40 字）、纯文本能打出来 | 直接 `quiz_fill` 填 |
 | 数学/物理填空但是纯数字或短表达式（`-13/64`、`2πr²`） | 同样直接填，不必手写 |
 | 题型 4 / 7（简答、论述、编程、物理大题），或答案里有分式、上下标、矩阵、箭头、公式、代码 | **不要往页面里打字**：先在对话里给出完整正文，再按下面生成手写页 |
 | 拿不准 | 按长答案处理，先给人看 |
 
-填其余题时用 `allowBlank: true` + `check: readback`。`chaoxing_fill` 会把没填的题列出来，那些就是需要手写的；`strict` 在这里会拒绝。
+填其余题时用 `allowBlank: true` + `check: readback`。`quiz_fill` 会把没填的题列出来，那些就是需要手写的；`strict` 在这里会拒绝。
 
 ### 大块内容：只提示，不执行
 
@@ -103,7 +105,7 @@ node tools/cli.mjs shot   --out shot.png
 
 别把仓库下载到 `.agents/skills/` 或 `~/.dsh/skills/` —— 装了也跑不起来，只会让人以为能用。
 
-`chaoxing_read` 遇到题干里有图片/公式时会明说「含图片/公式」并列出来源 URL——那些题先看图再答，看不清就列为待人工确认，不要猜。
+`quiz_read` 遇到题干里有图片/公式时会明说「含图片/公式」并列出来源 URL——那些题先看图再答，看不清就列为待人工确认，不要猜。
 
 
 
@@ -132,7 +134,7 @@ z = '好';
 
 
 
-`chaoxing_fill` 的 `answers[].answer` 是字符串：
+`quiz_fill` 的 `answers[].answer` 是字符串：
 
 | 题型 | 格式 | 例 |
 |---|---|---|
@@ -221,15 +223,15 @@ z = '好';
 
 | 现象 | 判定 | 动作 |
 |---|---|---|
-| `textDecode: 'pending'` 且 `glyphs.png` 有值 | 字体加密未解码 | 打开 PNG，按从左到右、从上到下读出字符，`chaoxing_glyphs {pairs:[{h,ch}]}`，再 read |
+| `textDecode: 'pending'` 且 `glyphs.png` 有值 | 字体加密未解码 | 打开 PNG，按从左到右、从上到下读出字符，`quiz_glyphs {pairs:[{h,ch}]}`，再 read |
 | `glyphs.cells` 为空但 `font.encrypted` 为真 | 字体没渲染出来 | 报告 `font-not-rendered`，转人工截图 |
-| `frames` 里所有帧都是 0 题 | 页面不是题目页 / 未登录 | 检查 URL，`chaoxing_open` 重新导航 |
+| `frames` 里所有帧都是 0 题 | 页面不是题目页 / 未登录 | 检查 URL，`quiz_open` 重新导航 |
 | 页面明明有题，`read` 却报 0 题 | 作业页在 load 之后才异步渲染试卷（已修：默认轮询 6 秒） | 仍为 0 就把设置里的 `readWaitMs` 调大（最大 30000）再读 |
-| `fill` 报 `NO_PAGE` | 页面刚导航或重载，执行上下文还没建立 | 重试一次；再失败就 `chaoxing_read` 重新挂页 |
-| 回读报**每一题**都"不一致"，但页面上内容明明在 | 合并回读结果时被 UEditor iframe 的 `missing` 行遮蔽（已修） | 老版本升级到 0.3.3+；仍出现就贴 `chaoxing_check` 的输出 |
-| 报 "tab … is stuck: accepted the connection but never answered" | 那个标签页的渲染进程挂了，CDP 连得上但不回话 | 关掉那个标签页或整个自动化浏览器窗口，下一次 `chaoxing_read` 会重开（登录态在独立 profile 里） |
+| `fill` 报 `NO_PAGE` | 页面刚导航或重载，执行上下文还没建立 | 重试一次；再失败就 `quiz_read` 重新挂页 |
+| 回读报**每一题**都"不一致"，但页面上内容明明在 | 合并回读结果时被 UEditor iframe 的 `missing` 行遮蔽（已修） | 老版本升级到 0.3.3+；仍出现就贴 `quiz_check` 的输出 |
+| 报 "tab … is stuck: accepted the connection but never answered" | 那个标签页的渲染进程挂了，CDP 连得上但不回话 | 关掉那个标签页或整个自动化浏览器窗口，下一次 `quiz_read` 会重开（登录态在独立 profile 里） |
 | `page.review === true` | 已批阅的回顾页 | 停下，说明这不是可答页 |
-| `PAGE_RELOADED` 拦截 | 页面在"算计划"和"点下去"之间被整个换掉，连换两次 | 重新 `chaoxing_read` 再填；页面为什么反复刷新要先查清（登录跳转、平台自动重载） |
+| `PAGE_RELOADED` 拦截 | 页面在"算计划"和"点下去"之间被整个换掉，连换两次 | 重新 `quiz_read` 再填；页面为什么反复刷新要先查清（登录跳转、平台自动重载） |
 | `verdict: 'drifted'` | 点击没落地或题干变了 | 看 `verify.issues`；`TITLE_DRIFT` 说明页面重载过，重新 read 再填 |
 | `MISSING_ANSWER` 拦截 | 有题没答案且未开 `allowBlank` | 补答案，或显式 `allowBlank: true` |
 | 选择题选项数 < 2 | 抽取可能失配 | 报告该 qid，不要硬填 |
@@ -249,7 +251,7 @@ z = '好';
 
 | 路径 | 作用 |
 |---|---|
-| `index.js` | Host 插件注册面：6 个 `chaoxing_*` 工具、`/chaoxing` 命令、`Config` schema（不放文案） |
+| `index.js` | Host 插件注册面：6 个 `quiz_*` 工具、`/quiz` 命令、`Config` schema（不放文案） |
 | `lib/report.mjs` | 给模型和用户看的全部文字，纯函数，直接可测 |
 | `lib/paths.mjs` | 浏览器配置目录与字形缓存的唯一出处 |
 | `lib/host.mjs` | 从 Host 安装目录解析 Harness 自带包（profile 里的 bundle 解析不到它们） |
@@ -265,6 +267,7 @@ z = '好';
 | `fixtures/homework-blank.html` | 作业页填空（裸 `input[type=text]`，一题两空）+ 判断题 |
 | `test/e2e/reload-race.test.mjs` | 「计划→点击」之间被整页替换的确定性复现（MutationObserver 触发 reload） |
 | `docs/EXAM.md` | 考试页与作业页的差异、三个坑、还没验证的部分 |
+| `docs/PLATFORMS.md` | 平台适配规格：超星已实现、智慧树探测结果（closed shadow root、分页、隐藏 input） |
 | `test/` | 单测 97 项 + 浏览器回归 43 项 |
 
 ## 改代码时

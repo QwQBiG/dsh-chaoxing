@@ -1,6 +1,6 @@
 - insert:
     - id: chaoxing
-      name: dsh-chaoxing
+      name: dsh-quiz
       config:
         edgePort: 9411
         browser: auto
