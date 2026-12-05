@@ -73,6 +73,20 @@ host ───┤
 
 The functions in `page-scripts.mjs` depend only on the DOM and `window`, not on CDP; a different host changes how they are injected, not what they do. What actually needs rewriting is turning a plan into actions: `Input.dispatchMouseEvent` on the desktop, synthetic events or the page's own click handler in a WebView.
 
+## One pipeline, two surfaces
+
+Homework pages (`mooc-ans/work/dowork`) and exam pages (`exam-ans/.../exam/preview`) are **not two pipelines**: they are one flow plus a set of DOM adapters. Read, plan, apply, verify, and "stop before submit" exist once; every difference lives in the extractor and the writer.
+
+| Stage | Shared | Surface difference (adapters only) |
+|---|---|---|
+| Read | frame walk, qid de-duplication, stem normalisation | option container `div.answerBg`; answer key `span.num_option[data]` (exam options are shuffled per student); type from `input[name="type<qid>"]`; blank arity from `blankNum<qid>`; `page.surface` says homework or exam |
+| Plan | diff clicks, skip what is already selected, `\|` splits blanks only | none |
+| Apply | real mouse events, real keyboard, configurable delay | text fields go through the editor (`setContent + sync`, UEditor) and fall back to typing |
+| Verify | compare per qid, drop `missing` rows, ignore whitespace | compares the `data` key rather than the visible letter; editor HTML is entity-decoded and tag-stripped first |
+| Submit | never touched | none |
+
+**Why not split them**: divergence is what bit us — `optionNodes` once existed in both `pagePlanFill` and `pageVerify`, so adapting the exam surface meant editing two places, and missing one produced "options are read but nothing gets filled". Differences are therefore allowed only where the DOM is read; the flow stays single, and a new surface means a new adapter, not a copied pipeline.
+
 ## Lines that must not be crossed
 
 - **No submit path.** `pageSubmitHint` only reads whether the button exists; a test asserts `window.__submitted === false`.

@@ -70,7 +70,9 @@ before(async () => {
   await new Promise((resolve) => server.listen(8793, '127.0.0.1', resolve))
   target = 'http://127.0.0.1:8793/paper.html'
   session = new ChaoxingSession({
-    edgePort: 9412,
+    // Its own port: sharing the paper suite's port meant the two browsers raced each other's
+  // shutdown and every fill in the shared suite started failing under a full run.
+  edgePort: 9419,
     userDataDir: profileDir,
     settleMs: 200,
     clickDelayMs: 15,
