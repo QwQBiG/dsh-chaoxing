@@ -333,3 +333,25 @@ test('a dry run reports the plan and says the page was untouched', () => {
   assert.match(text, /已点 3 处、填 2 处/)
   assert.match(text, /只算计划，页面没动/)
 })
+
+test('an essay already on the page is shown as plain text, truncated', () => {
+  const long = '采用4位操作码逐级扩展，三地址指令取0000～0111，二地址指令用保留码扩展，一地址指令再扩展。'.repeat(4)
+  const text = renderOf('chaoxing_read')({
+    url: 'x',
+    questionCount: 1,
+    textDecode: 'plain',
+    questions: [{
+      number: 1,
+      qid: 'q1',
+      type: 4,
+      title: '某机主存容量为4M×16位',
+      options: [],
+      blanks: { count: 1 },
+      current: { raw: long },
+      images: [],
+    }],
+  })
+  assert.doesNotMatch(text, /<p>/, 'editor markup must never reach the report')
+  assert.match(text, /已作答 \d+ 字/)
+  assert.match(text, /…/, 'a long essay is truncated, not pasted whole')
+})
