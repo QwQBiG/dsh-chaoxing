@@ -76,6 +76,20 @@ chaoxing_fill
 `page-scripts.mjs` 里的函数不依赖 CDP，只依赖 DOM 和 `window`；换宿主时注入方式不同，函数体不用改。
 真正需要重写的只有"怎么把计划变成动作"：桌面是 `Input.dispatchMouseEvent`，WebView 是合成事件或直接调页面自己的点击处理。
 
+## 一套流程，两个表面
+
+作业页（`mooc-ans/work/dowork`）和考试页（`exam-ans/…/exam/preview`）**不是两条流水线**，是同一条流程加一组 DOM 适配器。分层上，"读→计划→落地→校验→停在提交前"只有一份实现；差异全部落在最底层的抽取器与写入器里：
+
+| 环节 | 共用 | 表面差异（只在适配器里） |
+|---|---|---|
+| 抽取 | 遍历 frame、按 qid 去重、题干归一化 | 选项容器 `div.answerBg`；答案键 `span.num_option[data]`（考试页选项按人打乱）；题型 `input[name="type<qid>"]`；空数 `blankNum<qid>`；`page.surface` 标注 homework / exam |
+| 计划 | 差集点击、已选跳过、`\|` 只切填空 | 无 |
+| 落地 | 真实鼠标事件、真实键盘、间隔可控 | 文本字段优先走编辑器 `setContent + sync`（UEditor），拿不到才退回输入 |
+| 校验 | 按 qid 比对、丢弃 `missing` 行、忽略空白 | 比的是 `data` 键而不是屏幕上的字母；编辑器内容先解码实体再去标签 |
+| 提交 | 永不点 | 无 |
+
+**为什么不分两套**：这次的教训就是分叉会漂移——`optionNodes` 曾经在 `pagePlanFill` 和 `pageVerify` 里各写一份，考试页适配必须改两处，漏一处就出"读到选项但填不进去"。所以差异只允许出现在**读 DOM 的地方**，流程本身共用一份；新增表面（比如某天出现第三种题型页）只加适配器，不复制流程。
+
 ## 不可越过的线
 
 - **没有提交路径**。`pageSubmitHint` 只读按钮存在性；测试断言页面里 `__submitted === false`。

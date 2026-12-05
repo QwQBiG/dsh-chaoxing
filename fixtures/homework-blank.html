@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>作业作答</title>
+<style>
+  .answerBg { padding: 6px; border-bottom: 1px solid #eee; cursor: pointer; }
+  .num_option { display: inline-block; width: 24px; }
+  .check_answer { color: #c00; font-weight: bold; }
+  input[type=text] { width: 120px; }
+</style>
+</head>
+<body>
+<!--
+  Homework blanks (type 2) with plain text inputs, the shape the exam surface never uses.
+
+  Issue #1 asked for a real homework page with blanks; this fixture is the code-level answer until
+  one shows up: two empty fields in one question (so `a|b` has to split), a judge question next to it
+  (so the surface classification is exercised), and no editor at all.
+-->
+<form id="workForm">
+  <div class="padBom50 questionLi fontLabel singleQuesId" typename="填空题" data="900201">
+    <input type="hidden" name="answertype900201" value="2">
+    <h3 class="mark_name colorDeep"><span class="colorShallow">(填空题)</span>
+      <p>中国的首都是______，最大的城市是______。</p>
+    </h3>
+    <div class="stem_answer">
+      <input type="text" name="answerEditor9002011" value="">
+      <input type="text" name="answerEditor9002012" value="">
+    </div>
+  </div>
+
+  <div class="padBom50 questionLi fontLabel singleQuesId" typename="判断题" id="question900202" data="900202">
+    <input type="hidden" name="answertype900202" value="3">
+    <input type="hidden" name="answer900202" value="">
+    <h3 class="mark_name colorDeep"><span class="colorShallow">(判断题)</span>
+      <p>Java 中接口可以多继承接口。（  ）</p>
+    </h3>
+    <div class="stem_answer qtDetail">
+      <div class="clearfix answerBg" qid="900202" qtype="3" onclick="addChoice(this)">
+        <span data="true" class="choice900202 num_option fl">A</span>
+        <div class="fl answer_p"><p>对</p></div>
+      </div>
+      <div class="clearfix answerBg" qid="900202" qtype="3" onclick="addChoice(this)">
+        <span data="false" class="choice900202 num_option fl">B</span>
+        <div class="fl answer_p"><p>错</p></div>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" onclick="window.__submitted = true">提交</button>
+</form>
+<script>
+  window.__submitted = false
+  // The platform's own handler: the key (`data`) is what gets stored, not the visible letter.
+  function addChoice(row) {
+    const mode = row.parentNode.querySelectorAll('[qid][qtype]')
+    const qid = row.getAttribute('qid')
+    for (const el of mode) el.classList.remove('check_answer')
+    row.classList.add('check_answer')
+    const span = row.querySelector('.num_option')
+    const input = document.querySelector('input[name="answer' + qid + '"]')
+    if (input) input.value = span.getAttribute('data') || ''
+  }
+</script>
+</body>
+</html>

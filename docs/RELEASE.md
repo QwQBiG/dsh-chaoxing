@@ -42,13 +42,13 @@ npm whoami                                  # 必须先能返回用户名
 npm test                                    # 96 项，秒级
 npm pack --dry-run                          # 看一眼内容：12 个文件，不该有 fixtures/
 npm publish --access public                 # 非 scoped 包不需要 --access，写上无害
-npm view dsh-chaoxing@0.3.3 dist.tarball    # 确认能查到，市场会去下这个 tarball
+npm view dsh-chaoxing@0.3.4 dist.tarball    # 确认能查到，市场会去下这个 tarball
 ```
 
 发布后这两条应该都对：
 
 ```powershell
-npm view dsh-chaoxing version               # 0.3.3
+npm view dsh-chaoxing version               # 0.3.4
 npm view dsh-chaoxing license               # Apache-2.0
 ```
 
@@ -62,7 +62,7 @@ npm view dsh-chaoxing license               # Apache-2.0
 ```json
 {
   "name": "dsh-chaoxing",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "title": {
     "zh": "学习通答题填充",
     "en": "Chaoxing answer filler"
@@ -84,10 +84,10 @@ gh repo fork ccch1mneyyy/dsh-go-market --clone
 # 在 fork 里：新增 plugins/dsh-chaoxing.json，内容如上
 git checkout -b add/dsh-chaoxing
 git add plugins/dsh-chaoxing.json
-git commit -m "add dsh-chaoxing 0.3.3"
+git commit -m "add dsh-chaoxing 0.3.4"
 git push -u origin add/dsh-chaoxing
 gh pr create --repo ccch1mneyyy/dsh-go-market --base main --head <你的账号>:add/dsh-chaoxing \
-  --title "add dsh-chaoxing 0.3.3" --body "Chaoxing (Xuexitong) assignment filler for DSH. $npm 包 dsh-chaoxing@0.3.3，Apache-2.0。"
+  --title "add dsh-chaoxing 0.3.4" --body "Chaoxing (Xuexitong) assignment filler for DSH. $npm 包 dsh-chaoxing@0.3.4，Apache-2.0。"
 ```
 
 市场的自动检查会：重新下载 npm tarball、核对 SHA-512、读包内真实 `package.json` 与 bundle patch、查 npm 公告。**不会执行包内脚本**。全部通过后自动合并，无需人工审批。
@@ -102,7 +102,7 @@ gh pr create --repo ccch1mneyyy/dsh-go-market --base main --head <你的账号>:
 # 从 npm 装一遍（不是 link），确认能起来
 plugin_manager
   action: install_bundle
-  target: dsh-chaoxing@0.3.3
+  target: dsh-chaoxing@0.3.4
 ```
 
 然后 `chaoxing_status` 有返回、`/chaoxing` 能列状态。切回开发链接见 README 的安装段。
